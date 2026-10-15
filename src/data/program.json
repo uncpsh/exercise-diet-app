@@ -1,0 +1,789 @@
+{
+  "schemaVersion": 1,
+  "id": "bball-2026-fall",
+  "name": "篮球专项训练",
+  "startDate": "2026-09-21",
+  "endDate": "2026-11-01",
+  "gameDate": "2026-11-01",
+  "notes": [
+    "组数均不含热身组。",
+    "RPE 7 ≈ 还能做 3 次；RPE 8 ≈ 还能做 2 次。不力竭。",
+    "时间不足先删辅助动作，不压缩冲刺休息。",
+    "可靠计时下，冲刺连续两次慢约 3-5%，或落地、制动明显失控：结束该项目。RSA 下降约 5% 即提前停组。",
+    "突然锐痛、肿胀或持续加重疼痛需停止并评估。",
+    "最后较重下肢训练在 W5；最后硬体能在 W5 周六。比赛周不补课、不测极限。",
+    "每课记「分钟数 + session RPE + 腿部酸痛」；每晚争取睡 8-9 小时。",
+    "篮球跳跃增加时先删独立跳跃；不额外加深度跳或 HIIT。"
+  ],
+
+  "exercises": {
+    "pogo": { "name": "双脚 Pogo 低幅弹跳", "type": "plyo", "jumpContacts": 1 },
+    "cmj": { "name": "CMJ 反向纵跳", "type": "plyo", "jumpContacts": 1, "cues": ["每次重置"] },
+    "broad_jump_stick": { "name": "立定跳远 + 落地定住", "type": "plyo", "jumpContacts": 1, "cues": ["落地定住 2 秒"] },
+    "lateral_jump_stick": { "name": "侧向跳 + 定住", "type": "plyo", "perSide": true, "jumpContacts": 1, "cues": ["稳住 2 秒"] },
+    "single_leg_hop_stick": { "name": "单腿小幅前跳 + 定住", "type": "plyo", "perSide": true, "jumpContacts": 1, "cues": ["低幅"] },
+    "jump_land_rejump": {
+      "name": "起跳 → 落地 → 二次起跳",
+      "type": "plyo",
+      "jumpContacts": 2,
+      "cues": ["二次起跳失稳时，改成两次独立纵跳，中间重置 2 秒"]
+    },
+    "approach_single_leg_takeoff": { "name": "2-3 步助跑单脚起跳", "type": "plyo", "perSide": true, "jumpContacts": 1 },
+
+    "split_stance_start": { "name": "分腿站姿启动", "type": "sprint", "cues": ["左右前脚交替", "终点后留足缓冲区，逐渐减速"] },
+    "accel_10m": { "name": "10 m 加速", "type": "sprint", "cues": ["终点后留足缓冲区，逐渐减速"] },
+    "accel_20m": { "name": "20 m 加速", "type": "sprint", "cues": ["终点后留足缓冲区，逐渐减速"] },
+    "rsa_15m": {
+      "name": "重复冲刺 RSA（15 m）",
+      "type": "sprint",
+      "tags": ["rsa"],
+      "cues": ["技术后、对抗前做", "直线跑后逐渐减速", "下降约 5% 即提前停组"]
+    },
+
+    "run_in_stop": {
+      "name": "跑入后急停",
+      "type": "cod",
+      "cues": [
+        "跑入距离不含制动区；先留约 3-4 m 制动区，区外再留缓冲，允许多步停下",
+        "提前降重心、髋膝共同屈曲，不锁膝、不用膝内扣换急停",
+        "提高跑入速度时，不同时缩短制动区"
+      ]
+    },
+    "planned_cut": { "name": "预定切入", "type": "cod" },
+    "reactive_cut": { "name": "左右信号反应变向", "type": "cod", "requiresPartner": true, "cues": ["同伴随机给左/右信号"] },
+    "closeout_shuffle": { "name": "Closeout 接近 → 横移", "type": "cod" },
+
+    "back_squat": { "name": "杠铃深蹲", "type": "strength", "bodyRegion": "lower", "autoProgress": true, "requiresEquipment": ["barbell", "rack"] },
+    "romanian_deadlift": { "name": "罗马尼亚硬拉", "type": "strength", "bodyRegion": "lower", "autoProgress": true, "requiresEquipment": ["barbell"] },
+    "standing_calf_raise": { "name": "站姿提踵", "type": "strength", "bodyRegion": "lower", "autoProgress": true },
+    "chest_supported_row": { "name": "胸托划船", "type": "strength", "bodyRegion": "upper", "autoProgress": true },
+    "dead_bug": { "name": "Dead Bug 死虫式", "type": "strength", "bodyRegion": "core", "perSide": true, "isBodyweight": true, "cues": ["控制呼气"] },
+    "hex_bar_deadlift": { "name": "六角杠硬拉", "type": "strength", "bodyRegion": "lower", "autoProgress": true, "requiresEquipment": ["hex_bar"] },
+    "barbell_deadlift": { "name": "杠铃硬拉", "type": "strength", "bodyRegion": "lower", "autoProgress": true, "requiresEquipment": ["barbell"] },
+    "bulgarian_split_squat": {
+      "name": "保加利亚分腿蹲",
+      "type": "strength",
+      "bodyRegion": "lower",
+      "perSide": true,
+      "autoProgress": true,
+      "requiresEquipment": ["dumbbell", "bench"],
+      "weightNote": "填单只哑铃重量",
+      "cues": ["两侧完成后再休息"]
+    },
+    "leg_curl": { "name": "腿弯举", "type": "strength", "bodyRegion": "lower", "autoProgress": true, "requiresEquipment": ["leg_curl_machine"] },
+    "db_bench_press": {
+      "name": "哑铃卧推",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "autoProgress": true,
+      "requiresEquipment": ["dumbbell", "bench"],
+      "weightNote": "填单只哑铃重量"
+    },
+    "suitcase_carry": {
+      "name": "单侧负重行走",
+      "type": "strength",
+      "bodyRegion": "core",
+      "perSide": true,
+      "requiresEquipment": ["dumbbell"],
+      "weightNote": "填单只哑铃 / 壶铃重量",
+      "cues": ["躯干稳定"]
+    },
+    "bench_press": { "name": "杠铃卧推", "type": "strength", "bodyRegion": "upper", "autoProgress": true, "requiresEquipment": ["barbell", "bench", "rack"] },
+    "pull_up": { "name": "引体向上", "type": "strength", "bodyRegion": "upper", "isBodyweight": true, "requiresEquipment": ["pullup_bar"] },
+    "lat_pulldown": { "name": "高位下拉", "type": "strength", "bodyRegion": "upper", "autoProgress": true, "requiresEquipment": ["cable"] },
+    "db_shoulder_press": {
+      "name": "哑铃肩推",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "autoProgress": true,
+      "requiresEquipment": ["dumbbell"],
+      "weightNote": "填单只哑铃重量"
+    },
+    "pallof_press": {
+      "name": "Pallof 抗旋转推",
+      "type": "strength",
+      "bodyRegion": "core",
+      "perSide": true,
+      "requiresEquipment": ["cable_or_band"]
+    },
+    "side_plank": { "name": "侧桥", "type": "strength", "bodyRegion": "core", "perSide": true, "isBodyweight": true },
+
+    "bike": { "name": "单车", "type": "conditioning", "requiresEquipment": ["bike"] },
+    "small_sided_game": {
+      "name": "2v2 / 3v3 对抗",
+      "type": "conditioning",
+      "requiresPartner": true,
+      "requiresEquipment": ["basketball"],
+      "tags": ["scrimmage"]
+    },
+    "solo_ball_intervals": {
+      "name": "无同伴有球间歇",
+      "type": "conditioning",
+      "requiresEquipment": ["basketball"],
+      "cues": ["每段做「15 秒有球移动 + 15 秒走动」循环", "不做疲劳下极限折返"]
+    },
+
+    "handling_then_shooting": { "name": "控球 → 投篮", "type": "skill", "requiresEquipment": ["basketball", "hoop"] },
+    "footwork_finishing_then_ft": { "name": "脚步与终结 → 罚球", "type": "skill", "requiresEquipment": ["basketball", "hoop"] },
+    "handling_passing_finishing": { "name": "控球、传接与终结", "type": "skill", "requiresEquipment": ["basketball", "hoop"] },
+    "light_handling_passing_shooting": { "name": "轻控球、传球、定点投篮", "type": "skill", "requiresEquipment": ["basketball", "hoop"] },
+    "tactical_walkthrough": { "name": "慢速战术走位", "type": "skill" },
+    "light_shooting": { "name": "轻投篮", "type": "skill", "requiresEquipment": ["basketball", "hoop"] },
+
+    "ankle_hip_mobility": { "name": "踝、髋活动度", "type": "mobility" },
+    "mobility": { "name": "活动度", "type": "mobility" }
+  },
+
+  "days": {
+    "A": {
+      "kind": "training",
+      "label": "A 日",
+      "title": "弹跳 + 加速 + 力量",
+      "loadType": "high",
+      "durationMin": [80, 90],
+      "src": "p1",
+      "warmup": {
+        "durationMin": [12, 15],
+        "steps": [
+          "慢跑或单车 2 分钟",
+          "踝前移、内收肌后坐、弓步转体各 6 次/侧",
+          "臀桥 10 次、侧走 8 步/侧、提踵 10 次",
+          "A-march 2×10 m、墙面抬膝 2×5/侧",
+          "不离地下沉定姿 2×3、10 m 渐进跑 2 次（60%、75%）"
+        ]
+      },
+      "slots": [
+        {
+          "id": "pogo", "exerciseId": "pogo", "priority": "main", "src": "p1",
+          "prescription": { "sets": 2, "reps": 8, "intensity": { "text": "轻快" }, "restSec": [45, 60] }
+        },
+        {
+          "id": "cmj", "exerciseId": "cmj", "priority": "main", "src": "p1",
+          "prescription": { "sets": 3, "reps": 2, "intensity": { "text": "高意图" }, "restSec": [75, 90], "repRestSec": [15, 20] }
+        },
+        {
+          "id": "broad_jump", "exerciseId": "broad_jump_stick", "priority": "main", "src": "p1",
+          "prescription": { "sets": 2, "reps": 2, "intensity": { "percent": [85, 90] }, "restSec": 90 }
+        },
+        {
+          "id": "split_start", "exerciseId": "split_stance_start", "priority": "main", "src": "p1",
+          "prescription": { "sets": 4, "distanceM": 5, "intensity": { "percent": [90, 95] }, "restSec": [60, 75] }
+        },
+        {
+          "id": "accel_10", "exerciseId": "accel_10m", "priority": "main", "src": "p1",
+          "prescription": { "sets": 4, "distanceM": 10, "intensity": { "percent": [90, 95] }, "restSec": [90, 120] }
+        },
+        {
+          "id": "accel_20", "exerciseId": "accel_20m", "priority": "main", "enabled": false, "src": "p5-01",
+          "prescription": { "sets": 3, "distanceM": 20, "intensity": { "percent": [95, 100], "text": "意图" }, "restSec": [120, 180] }
+        },
+        {
+          "id": "squat", "exerciseId": "back_squat", "priority": "main", "src": "p1",
+          "prescription": { "sets": 3, "reps": 3, "intensity": { "rpe": [7, 8] }, "restSec": 180 }
+        },
+        {
+          "id": "rdl", "exerciseId": "romanian_deadlift", "priority": "accessory", "src": "p1",
+          "prescription": { "sets": 2, "reps": 5, "intensity": { "rpe": 7 }, "restSec": 120 }
+        },
+        {
+          "id": "calf_raise", "exerciseId": "standing_calf_raise", "priority": "accessory", "src": "p1",
+          "prescription": { "sets": 2, "reps": 8, "intensity": { "rpe": 7 }, "restSec": [60, 90] }
+        },
+        {
+          "id": "row", "exerciseId": "chest_supported_row", "priority": "accessory", "src": "p1",
+          "prescription": { "sets": 2, "reps": 6, "intensity": { "rpe": [7, 8] }, "restSec": 90 }
+        },
+        {
+          "id": "dead_bug", "exerciseId": "dead_bug", "priority": "accessory", "src": "p1",
+          "prescription": { "sets": 2, "reps": 6, "intensity": { "text": "控制呼气" }, "restSec": 45 }
+        }
+      ],
+      "cooldown": ["走路 3-5 分钟，不加 HIIT"],
+      "notes": [
+        "纵跳每次重置，次间休 15-20 秒；跳远落地定住 2 秒。",
+        "启动左右前脚交替。冲刺终点后留足缓冲区，逐渐减速。",
+        "RPE 7 ≈ 还能做 3 次；RPE 8 ≈ 还能做 2 次。不力竭。",
+        "时间不足先删辅助动作，不压缩冲刺休息。"
+      ]
+    },
+
+    "B": {
+      "kind": "training",
+      "label": "B 日",
+      "title": "上肢 + Zone 2",
+      "loadType": "low",
+      "durationMin": [65, 80],
+      "src": "p3",
+      "warmup": {
+        "durationMin": 10,
+        "steps": [
+          "单车 3 分钟",
+          "胸椎旋转、肩绕环各 6-8 次/侧",
+          "肩胛俯卧撑 10 次、弹力带外旋 12 次",
+          "卧推递增热身 3-4 组"
+        ]
+      },
+      "slots": [
+        {
+          "id": "bench", "exerciseId": "bench_press", "priority": "main", "src": "p3",
+          "prescription": { "sets": 3, "reps": 3, "intensity": { "rpe": [7, 8] }, "restSec": [150, 180] }
+        },
+        {
+          "id": "pull", "exerciseId": "pull_up", "name": "引体向上 / 高位下拉", "alternatives": ["lat_pulldown"], "priority": "main", "src": "p3",
+          "prescription": { "sets": 3, "reps": [5, 6], "intensity": { "rpe": [7, 8] }, "restSec": 120 }
+        },
+        {
+          "id": "db_ohp", "exerciseId": "db_shoulder_press", "priority": "accessory", "src": "p3",
+          "prescription": { "sets": 2, "reps": 6, "intensity": { "rpe": 7 }, "restSec": 90 }
+        },
+        {
+          "id": "pallof", "exerciseId": "pallof_press", "priority": "accessory", "src": "p3",
+          "prescription": { "sets": 2, "reps": 8, "intensity": { "text": "稳定" }, "restSec": [45, 60], "note": "停 2 秒" }
+        },
+        {
+          "id": "bike", "exerciseId": "bike", "name": "单车 Zone 2", "priority": "main", "src": "p3",
+          "prescription": { "sets": 1, "durationMin": 25, "intensity": { "rpe": [3, 4], "text": "能完整说话" } }
+        }
+      ],
+      "notes": [
+        "这两天（周二、周五）不额外加跳跃、冲刺或 HIIT。",
+        "不要临时变成激烈全场。"
+      ]
+    },
+
+    "C": {
+      "kind": "training",
+      "label": "C 日",
+      "title": "减速 + 变向 + 单腿",
+      "loadType": "high",
+      "durationMin": [80, 90],
+      "src": "p2",
+      "warmup": {
+        "durationMin": [12, 15],
+        "steps": [
+          "慢跑 2 分钟",
+          "踝前移、侧弓步、髋旋转各 6 次/侧",
+          "侧走 8 步/侧、单腿臀桥 8 次/侧",
+          "横移 2×5 m/方向、后撤 2×5 m",
+          "不离地下沉定姿 2×3、5 m 低速跑入停下 2 次（50-60%）"
+        ]
+      },
+      "slots": [
+        {
+          "id": "lateral_jump", "exerciseId": "lateral_jump_stick", "priority": "main", "src": "p2",
+          "prescription": { "sets": 2, "reps": 2, "intensity": { "text": "稳住 2 秒" }, "restSec": [60, 90] }
+        },
+        {
+          "id": "sl_hop", "exerciseId": "single_leg_hop_stick", "priority": "main", "src": "p2",
+          "prescription": { "sets": 1, "reps": 2, "intensity": { "text": "低幅" }, "restSec": 45, "restNote": "休息在左右两侧之间" }
+        },
+        {
+          "id": "run_in_stop", "exerciseId": "run_in_stop", "priority": "main", "src": "p2",
+          "prescription": { "sets": 4, "distanceM": 5, "intensity": { "percent": 70 }, "restSec": [60, 90], "note": "跑入 5 m，不含制动区" }
+        },
+        {
+          "id": "planned_cut", "exerciseId": "planned_cut", "name": "预定 45° 切入", "priority": "main", "src": "p2",
+          "prescription": { "sets": 4, "segmentsM": [5, 3], "intensity": { "percent": [70, 80] }, "restSec": [75, 90], "note": "左右各 2 次" }
+        },
+        {
+          "id": "reactive_cut", "exerciseId": "reactive_cut", "priority": "main", "enabled": false, "src": "p5-02",
+          "prescription": { "sets": 2, "segmentsM": [5, 5], "intensity": { "percent": [70, 80] }, "restSec": [90, 120], "note": "左右各 1 次" }
+        },
+        {
+          "id": "closeout", "exerciseId": "closeout_shuffle", "priority": "main", "src": "p2",
+          "prescription": { "sets": 2, "segmentsM": [3, 3], "intensity": { "percent": [70, 80] }, "restSec": [75, 90], "note": "左右各 1 次" }
+        },
+        {
+          "id": "hex_dl", "exerciseId": "hex_bar_deadlift", "priority": "main", "src": "p2",
+          "prescription": { "sets": 3, "reps": 3, "intensity": { "rpe": [7, 8] }, "restSec": 180 }
+        },
+        {
+          "id": "bss", "exerciseId": "bulgarian_split_squat", "priority": "main", "src": "p2",
+          "prescription": { "sets": 2, "reps": 5, "intensity": { "rpe": 7 }, "restSec": [90, 120], "restNote": "两侧完成后再休息" }
+        },
+        {
+          "id": "leg_curl", "exerciseId": "leg_curl", "priority": "accessory", "src": "p2",
+          "prescription": { "sets": 2, "reps": [6, 8], "intensity": { "rpe": 7 }, "restSec": 90 }
+        },
+        {
+          "id": "db_bench", "exerciseId": "db_bench_press", "priority": "accessory", "src": "p2",
+          "prescription": { "sets": 2, "reps": 6, "intensity": { "rpe": 7 }, "restSec": 90 }
+        },
+        {
+          "id": "carry", "exerciseId": "suitcase_carry", "priority": "accessory", "src": "p2",
+          "prescription": { "sets": 2, "distanceM": 20, "intensity": { "text": "躯干稳定" }, "restSec": 60 }
+        }
+      ],
+      "notes": [
+        "急停规则：跑入距离不含制动区。先留约 3-4 m 制动区，区外再留缓冲；允许多步停下。",
+        "提前降重心、髋膝共同屈曲，不锁膝、不用膝内扣换急停。提高跑入速度时，不同时缩短制动区。",
+        "切入左右各 2 次；防守组合左右各 1 次。单侧力量两侧完成后再休息。",
+        "没有六角杠时，可换熟悉的杠铃硬拉 3×3、RPE 7。",
+        "当天不加间歇跑。"
+      ]
+    },
+
+    "D": {
+      "kind": "training",
+      "label": "D 日",
+      "title": "技术 + 恢复",
+      "loadType": "low",
+      "durationMin": [55, 70],
+      "src": "p3",
+      "warmup": {
+        "durationMin": [8, 10],
+        "steps": [
+          "轻运球 2 分钟",
+          "踝、髋、胸椎活动各 6 次/侧",
+          "自重深蹲 8 次、提踵 10 次、单腿平衡 20 秒/侧",
+          "轻运球推进 2×半场"
+        ]
+      },
+      "slots": [
+        {
+          "id": "handling_shooting", "exerciseId": "handling_then_shooting", "priority": "main", "src": "p3",
+          "prescription": {
+            "sets": 1, "durationMin": 18,
+            "parts": [{ "label": "控球", "durationMin": 8 }, { "label": "投篮", "durationMin": 10 }],
+            "intensity": { "text": "低速控球，定点或低幅跳投" }
+          }
+        },
+        {
+          "id": "footwork_ft", "exerciseId": "footwork_finishing_then_ft", "priority": "main", "src": "p3",
+          "prescription": {
+            "sets": 1, "durationMin": 12,
+            "parts": [{ "label": "脚步与终结", "durationMin": 6 }, { "label": "罚球", "durationMin": 6 }],
+            "intensity": { "percent": [50, 60], "text": "每次重置" }
+          }
+        },
+        {
+          "id": "bike", "exerciseId": "bike", "name": "单车 Zone 2", "priority": "main", "src": "p3",
+          "prescription": { "sets": 1, "durationMin": 15, "intensity": { "rpe": 3 } }
+        },
+        {
+          "id": "side_plank", "exerciseId": "side_plank", "priority": "accessory", "src": "p3",
+          "prescription": { "sets": 2, "holdSec": [20, 30], "restSec": [30, 45] }
+        },
+        {
+          "id": "mobility", "exerciseId": "ankle_hip_mobility", "priority": "main", "src": "p3",
+          "prescription": { "sets": 1, "durationMin": 5, "intensity": { "text": "舒适幅度" } }
+        }
+      ],
+      "notes": [
+        "这两天（周二、周五）不额外加跳跃、冲刺或 HIIT。",
+        "周五全课 RPE 3-4，避免密集连续上篮。",
+        "不要临时变成激烈全场。"
+      ]
+    },
+
+    "E": {
+      "kind": "training",
+      "label": "E 日",
+      "title": "起跳 + 篮球专项体能",
+      "loadType": "high",
+      "durationMin": [65, 85],
+      "src": "p4",
+      "warmup": {
+        "durationMin": [12, 15],
+        "steps": [
+          "慢跑与轻运球 3 分钟",
+          "动态踝髋活动 3 分钟",
+          "臀桥、侧走、提踵各 1 组",
+          "横移、交叉步、后撤各 2×5 m",
+          "10 m 渐进跑 2 次（60%、80%）、不离地下沉定姿 1×3"
+        ]
+      },
+      "slots": [
+        {
+          "id": "pogo", "exerciseId": "pogo", "name": "低幅双脚 Pogo", "priority": "main", "src": "p4",
+          "prescription": { "sets": 2, "reps": 6, "restSec": [45, 60] }
+        },
+        {
+          "id": "rejump", "exerciseId": "jump_land_rejump", "priority": "main", "src": "p4",
+          "prescription": { "sets": 2, "reps": 2, "repUnit": "对", "restSec": 90, "repRestSec": [20, 30] }
+        },
+        {
+          "id": "sl_takeoff", "exerciseId": "approach_single_leg_takeoff", "priority": "main", "enabled": false, "src": "p4",
+          "prescription": { "sets": 2, "reps": 1, "restSec": [60, 90] }
+        },
+        {
+          "id": "skill", "exerciseId": "handling_passing_finishing", "priority": "main", "src": "p4",
+          "prescription": { "sets": 1, "durationMin": 15, "intensity": { "rpe": [4, 5] } }
+        },
+        {
+          "id": "rsa", "exerciseId": "rsa_15m", "priority": "main", "enabled": false, "src": "p4",
+          "prescription": { "sets": 2, "reps": 4, "distanceM": 15, "repRestSec": [25, 30], "restSec": 180, "note": "技术后、对抗前做" }
+        },
+        {
+          "id": "ssg", "exerciseId": "small_sided_game", "priority": "main", "src": "p4",
+          "prescription": { "sets": 4, "durationMin": 2, "intensity": { "rpe": [7, 8] }, "restSec": 120 }
+        }
+      ],
+      "cooldown": ["轻投篮 10-15 分钟", "走路 5 分钟"],
+      "notes": [
+        "RSA 与对抗随周次替换，不全部叠加。",
+        "Pogo 休 45-60 秒；二次起跳每对间休 20-30 秒、组间 90 秒；单脚跳休 60-90 秒。",
+        "二次起跳失稳时，改成两次独立纵跳，中间重置 2 秒。",
+        "RSA：技术后、对抗前做。每次跑完休 25-30 秒，组间休 3 分钟；直线跑后逐渐减速。",
+        "对抗 RPE 7-8，段间休 2 分钟（W5 休 2-3 分钟）。",
+        "没有同伴：每个对抗段改成「15 秒有球移动 + 15 秒走动」循环，保持相同段长和段间休息；强度约 80-85%，不做疲劳下极限折返。",
+        "已有高强度队训或比赛：替换本日，不追加。若周五已打激烈全场，周六取消 RSA 与对抗，改恢复或休息。"
+      ]
+    },
+
+    "T1": {
+      "kind": "training",
+      "label": "赛前 6 天",
+      "title": "弹跳 + 加速 + 轻力量",
+      "loadType": "taper",
+      "durationMin": [45, 55],
+      "src": "p6-01",
+      "warmup": { "durationMin": 12, "steps": [] },
+      "slots": [
+        {
+          "id": "pogo", "exerciseId": "pogo", "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 1, "reps": 8, "restSec": [45, 60] }
+        },
+        {
+          "id": "cmj", "exerciseId": "cmj", "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 2, "reps": 2, "restSec": 90 }
+        },
+        {
+          "id": "accel_10", "exerciseId": "accel_10m", "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 3, "distanceM": 10, "intensity": { "text": "约 95%" }, "restSec": 120 }
+        },
+        {
+          "id": "squat", "exerciseId": "back_squat", "name": "深蹲", "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 2, "reps": 2, "intensity": { "rpe": [6, 7] }, "restSec": [120, 180] }
+        },
+        {
+          "id": "bench", "exerciseId": "bench_press", "name": "卧推", "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 2, "reps": 3, "intensity": { "rpe": [6, 7] }, "restSec": [120, 180] }
+        },
+        {
+          "id": "row", "exerciseId": "chest_supported_row", "name": "划船", "priority": "accessory", "src": "p6-01",
+          "prescription": { "sets": 2, "reps": 5, "intensity": { "rpe": [6, 7] }, "restSec": [120, 180] }
+        },
+        {
+          "id": "dead_bug", "exerciseId": "dead_bug", "name": "死虫式", "priority": "accessory", "src": "p6-01",
+          "prescription": { "sets": 1, "reps": 6, "restSec": 45 }
+        }
+      ],
+      "notes": ["比赛周不补课、不测极限。"]
+    },
+
+    "T2": {
+      "kind": "training",
+      "label": "赛前 5 天",
+      "title": "上肢 + 轻单车",
+      "loadType": "taper",
+      "durationMin": [30, 40],
+      "src": "p6-01",
+      "warmup": { "durationMin": 8, "steps": [] },
+      "slots": [
+        {
+          "id": "db_bench", "exerciseId": "db_bench_press", "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 1, "reps": 5, "intensity": { "rpe": 6 }, "restSec": 90 }
+        },
+        {
+          "id": "pulldown", "exerciseId": "lat_pulldown", "name": "下拉", "alternatives": ["pull_up"], "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 1, "reps": 5, "intensity": { "rpe": 6 }, "restSec": 90 }
+        },
+        {
+          "id": "pallof", "exerciseId": "pallof_press", "priority": "accessory", "src": "p6-01",
+          "prescription": { "sets": 1, "reps": 8, "restSec": [45, 60] }
+        },
+        {
+          "id": "bike", "exerciseId": "bike", "name": "轻单车", "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 1, "durationMin": 15, "intensity": { "text": "轻" } }
+        },
+        {
+          "id": "mobility", "exerciseId": "mobility", "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 1, "durationMin": 5 }
+        }
+      ],
+      "notes": ["比赛周不补课、不测极限。"]
+    },
+
+    "T4": {
+      "kind": "training",
+      "label": "赛前 72 小时",
+      "title": "轻技术",
+      "loadType": "taper",
+      "durationMin": [25, 35],
+      "src": "p6-01",
+      "warmup": { "durationMin": 8, "steps": [] },
+      "slots": [
+        {
+          "id": "light_skill", "exerciseId": "light_handling_passing_shooting", "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 1, "durationMin": [15, 20] }
+        },
+        {
+          "id": "walkthrough", "exerciseId": "tactical_walkthrough", "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 1, "durationMin": 5, "intensity": { "text": "慢速" } }
+        }
+      ],
+      "notes": ["不对抗，不练体能。", "比赛周不补课、不测极限。"]
+    },
+
+    "T5": {
+      "kind": "training",
+      "label": "赛前 48 小时",
+      "title": "激活",
+      "loadType": "taper",
+      "durationMin": [20, 25],
+      "src": "p6-01",
+      "warmup": { "durationMin": 10, "steps": ["含 2 次渐进跑"] },
+      "slots": [
+        {
+          "id": "cmj", "exerciseId": "cmj", "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 3, "reps": 1, "restSec": [60, 90] }
+        },
+        {
+          "id": "accel_10", "exerciseId": "accel_10m", "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 2, "distanceM": 10, "intensity": { "percent": [90, 95] }, "restSec": 120 }
+        },
+        {
+          "id": "light_shooting", "exerciseId": "light_shooting", "priority": "main", "src": "p6-01",
+          "prescription": { "sets": 1, "durationMin": 5 }
+        }
+      ],
+      "notes": ["比赛周不补课、不测极限。"]
+    },
+
+    "REST": {
+      "kind": "rest",
+      "label": "休息日",
+      "title": "休息",
+      "loadType": "rest",
+      "src": "p3",
+      "notes": ["正常走动与休息，不补课。"]
+    },
+
+    "GAME": {
+      "kind": "game",
+      "label": "比赛日",
+      "title": "比赛",
+      "loadType": "game",
+      "src": "p6-01",
+      "warmup": {
+        "durationMin": [15, 20],
+        "steps": ["逐渐升温", "横移、后撤", "2-3 次递增加速及少量起跳", "再进入球队热身"]
+      },
+      "notes": ["赛前热身 15-20 分钟：逐渐升温、横移后撤、2-3 次递增加速及少量起跳，再进入球队热身。"]
+    }
+  },
+
+  "schedules": {
+    "regular": { "mon": "A", "tue": "B", "wed": "C", "thu": "REST", "fri": "D", "sat": "E", "sun": "REST" },
+    "gameWeek": { "mon": "T1", "tue": "T2", "wed": "REST", "thu": "T4", "fri": "T5", "sat": "REST", "sun": "GAME" }
+  },
+
+  "weeks": [
+    { "week": 1, "startDate": "2026-09-21", "schedule": "regular" },
+    { "week": 2, "startDate": "2026-09-28", "schedule": "regular" },
+    { "week": 3, "startDate": "2026-10-05", "schedule": "regular" },
+    { "week": 4, "startDate": "2026-10-12", "schedule": "regular" },
+    { "week": 5, "startDate": "2026-10-19", "schedule": "regular", "label": "减量周", "notes": ["最后较重下肢训练与最后硬体能都在本周。W5-6 不冲纪录。"] },
+    { "week": 6, "startDate": "2026-10-26", "schedule": "gameWeek", "label": "比赛周", "notes": ["假设 11/1 周日比赛，含比赛共 5 个活动日。比赛周不补课、不测极限。"] }
+  ],
+
+  "weekOverrides": [
+    { "weeks": [3, 4], "dayId": "A", "slotId": "pogo", "prescription": { "reps": 6 }, "src": "p5-01" },
+    { "weeks": [5], "dayId": "A", "slotId": "pogo", "prescription": { "reps": 4 }, "src": "p5-01" },
+    { "weeks": [2, 3, 4], "dayId": "A", "slotId": "cmj", "prescription": { "sets": 4 }, "src": "p5-01" },
+    { "weeks": [2, 3, 4], "dayId": "A", "slotId": "broad_jump", "prescription": { "sets": 3 }, "src": "p5-01" },
+    { "weeks": [3, 4, 5], "dayId": "A", "slotId": "split_start", "enabled": false, "src": "p5-01" },
+    { "weeks": [2], "dayId": "A", "slotId": "accel_10", "prescription": { "sets": 5 }, "src": "p5-01" },
+    { "weeks": [3, 5], "dayId": "A", "slotId": "accel_10", "prescription": { "intensity": { "percent": [95, 100], "text": "意图" } }, "src": "p5-01" },
+    { "weeks": [4], "dayId": "A", "slotId": "accel_10", "prescription": { "sets": 3, "intensity": { "percent": [95, 100], "text": "意图" } }, "src": "p5-01" },
+    { "weeks": [3], "dayId": "A", "slotId": "accel_20", "enabled": true, "prescription": { "sets": 3 }, "src": "p5-01" },
+    { "weeks": [4], "dayId": "A", "slotId": "accel_20", "enabled": true, "prescription": { "sets": 4 }, "src": "p5-01" },
+    { "weeks": [5], "dayId": "A", "slotId": "accel_20", "enabled": true, "prescription": { "sets": 2 }, "src": "p5-01" },
+    { "weeks": [3, 4], "dayId": "A", "slotId": "squat", "prescription": { "sets": 4 }, "src": "p5-01" },
+    { "weeks": [5], "dayId": "A", "slotId": "squat", "prescription": { "sets": 2 }, "src": "p5-01" },
+    { "weeks": [5], "dayId": "A", "slotId": "rdl", "prescription": { "sets": 1 }, "src": "p5-03" },
+    { "weeks": [5], "dayId": "A", "slotId": "calf_raise", "prescription": { "sets": 1 }, "src": "p5-03" },
+
+    { "weeks": [2], "dayId": "B", "slotId": "bike", "prescription": { "durationMin": 30 }, "src": "p5-03" },
+    { "weeks": [5], "dayId": "B", "slotId": "bike", "prescription": { "durationMin": 20 }, "src": "p5-03" },
+
+    { "weeks": [5], "dayId": "C", "slotId": "lateral_jump", "prescription": { "sets": 1 }, "src": "p5-03" },
+    { "weeks": [2], "dayId": "C", "slotId": "run_in_stop", "prescription": { "distanceM": 8, "intensity": { "percent": [75, 80] }, "note": "跑入 8 m，不含制动区" }, "src": "p5-02" },
+    { "weeks": [3, 4], "dayId": "C", "slotId": "run_in_stop", "prescription": { "distanceM": 10, "intensity": { "percent": [80, 85] }, "restSec": [90, 120], "note": "跑入 10 m，不含制动区" }, "src": "p5-02" },
+    { "weeks": [5], "dayId": "C", "slotId": "run_in_stop", "prescription": { "sets": 2, "distanceM": 10, "intensity": { "percent": [85, 90] }, "restSec": [90, 120], "note": "跑入 10 m，不含制动区" }, "src": "p5-02" },
+    { "weeks": [3], "dayId": "C", "slotId": "planned_cut", "name": "预定 45–90° 切入", "prescription": { "segmentsM": [5, 5], "restSec": [90, 120] }, "src": "p5-02" },
+    { "weeks": [4], "dayId": "C", "slotId": "planned_cut", "name": "预定 45–90° 切入", "prescription": { "sets": 2, "segmentsM": [5, 5], "restSec": [90, 120], "note": "左右各 1 次" }, "src": "p5-02" },
+    { "weeks": [5], "dayId": "C", "slotId": "planned_cut", "name": "预定 45–90° 切入", "prescription": { "segmentsM": [5, 5], "intensity": { "percent": [85, 90] }, "restSec": [90, 120] }, "src": "p5-02" },
+    { "weeks": [4], "dayId": "C", "slotId": "reactive_cut", "enabled": true, "src": "p5-02" },
+    { "weeks": [2], "dayId": "C", "slotId": "closeout", "name": "防守组合（closeout → 后撤 → 横移）", "prescription": { "segmentsM": [3, 2, 3], "restSec": 90 }, "src": "p5-02" },
+    { "weeks": [3, 4], "dayId": "C", "slotId": "closeout", "name": "防守组合（closeout → 后撤 → 横移）", "prescription": { "sets": 4, "segmentsM": [3, 2, 3], "restSec": [90, 120], "note": "左右各 2 次" }, "src": "p5-02" },
+    { "weeks": [5], "dayId": "C", "slotId": "closeout", "name": "防守组合（closeout → 后撤 → 横移）", "prescription": { "segmentsM": [3, 2, 3], "restSec": [90, 120] }, "src": "p5-02" },
+    { "weeks": [5], "dayId": "C", "slotId": "hex_dl", "prescription": { "sets": 2 }, "src": "p5-03" },
+    { "weeks": [5], "dayId": "C", "slotId": "bss", "prescription": { "sets": 1 }, "src": "p5-03" },
+    { "weeks": [5], "dayId": "C", "slotId": "leg_curl", "prescription": { "sets": 1 }, "src": "p5-03" },
+
+    { "weeks": [3, 4, 5], "dayId": "E", "slotId": "pogo", "prescription": { "reps": 4 }, "src": "p4-02" },
+    { "weeks": [3, 4, 5], "dayId": "E", "slotId": "sl_takeoff", "enabled": true, "src": "p4-02" },
+    { "weeks": [3], "dayId": "E", "slotId": "rsa", "enabled": true, "src": "p4-03" },
+    { "weeks": [4], "dayId": "E", "slotId": "rsa", "enabled": true, "prescription": { "reps": 5 }, "src": "p4-03" },
+    { "weeks": [2], "dayId": "E", "slotId": "ssg", "prescription": { "sets": 5 }, "src": "p4-03" },
+    { "weeks": [3, 4], "dayId": "E", "slotId": "ssg", "prescription": { "sets": 3 }, "src": "p4-03" },
+    { "weeks": [5], "dayId": "E", "slotId": "ssg", "prescription": { "durationMin": 3, "restSec": [120, 180] }, "src": "p4-03" }
+  ],
+
+  "rules": {
+    "jumpBudget": {
+      "byWeek": { "1": 58, "2": 62, "3": 58, "4": 58, "5": 46 },
+      "countsBasketball": false,
+      "note": "独立跳跃含 Pogo，不含篮球落地。篮球跳跃增加时先删独立跳跃。",
+      "src": "p5-03"
+    },
+
+    "readiness": {
+      "red": { "sorenessAtLeast": 7, "onPainOrLimp": true, "onIllnessOrSevereFatigue": true },
+      "yellow": { "sorenessAtLeast": 4, "onPoorSleep": true, "onHeavyWarmup": true },
+      "descriptions": {
+        "GREEN": "睡眠接近平时、酸痛 0-3/10、热身轻快、无疼痛 → 正常练。",
+        "YELLOW": "睡眠明显不足、酸痛 4-6/10 或热身沉重 → 跳跃/冲刺/COD 减 30-50%；力量减约 1/3 组，RPE ≤ 7；取消 RSA 与对抗。",
+        "RED": "疼痛改变姿势、跛行、生病或严重疲劳 → 停止跑跳、重腿与对抗；无痛可轻骑 15-25 分钟，否则休息。"
+      },
+      "src": "p6-02"
+    },
+
+    "adjustments": {
+      "yellow": {
+        "volume": { "types": ["plyo", "sprint", "cod"], "targetReducePct": 40, "minReducePct": 30, "maxReducePct": 50, "reduceFirst": "sets", "minSets": 1 },
+        "strength": { "setsFactor": 0.6667, "rounding": "nearest", "minSets": 1, "rpeCap": 7 },
+        "cancelTags": ["rsa", "scrimmage"],
+        "unchangedTypes": ["conditioning", "skill", "mobility"]
+      },
+      "red": {
+        "note": "停止跑跳、重腿与对抗。",
+        "options": [
+          {
+            "id": "light_bike",
+            "label": "无痛轻骑 15–25 分钟",
+            "sessionStatus": "completed",
+            "dietLoadType": null,
+            "slots": [
+              {
+                "id": "red_bike", "exerciseId": "bike", "name": "无痛轻骑", "priority": "main",
+                "prescription": { "sets": 1, "durationMin": [15, 25], "intensity": { "text": "轻松，全程无痛" } }
+              }
+            ]
+          },
+          { "id": "rest", "label": "休息", "sessionStatus": "rested", "dietLoadType": "rest", "slots": [] }
+        ]
+      },
+      "src": "p6-02"
+    },
+
+    "toggles": [
+      { "id": "noHexBar", "label": "没有六角杠", "missingEquipment": "hex_bar" },
+      { "id": "noPartner", "label": "没有同伴", "missingPartner": true },
+      { "id": "timeShort", "label": "时间不够", "dropPriority": "accessory", "note": "删掉所有辅助动作，冲刺休息不变。" }
+    ],
+
+    "substitutions": [
+      {
+        "toggle": "noHexBar",
+        "exerciseId": "hex_bar_deadlift",
+        "replaceWith": "barbell_deadlift",
+        "prescription": { "intensity": { "rpe": 7 } },
+        "note": "换熟悉的杠铃硬拉，RPE 7（组数次数沿用当周）。",
+        "src": "p2-03"
+      },
+      {
+        "toggle": "noPartner",
+        "exerciseId": "small_sided_game",
+        "replaceWith": "solo_ball_intervals",
+        "prescription": { "intensity": { "percent": [80, 85] } },
+        "note": "每个对抗段改成「15 秒有球移动 + 15 秒走动」循环，段长和段间休息不变；不做疲劳下极限折返。",
+        "src": "p4-03"
+      },
+      {
+        "toggle": "noPartner",
+        "exerciseId": "reactive_cut",
+        "replaceWith": "planned_cut",
+        "name": "预定 45–90° 切入",
+        "note": "没有同伴继续预定变向。",
+        "src": "p5-02"
+      }
+    ],
+
+    "progression": {
+      "increase": { "maxLastSetRpe": 7, "requireReadiness": "GREEN", "requireAllSetsAtTarget": true },
+      "repRange": { "increaseAt": "max", "holdAt": "min" },
+      "holdLastSetRpe": 8,
+      "decrease": { "minLastSetRpe": 9, "loadPct": 7.5, "options": ["reduceLoad", "dropSet"], "default": "reduceLoad", "roundToIncrement": true },
+      "noIncreaseWeeks": [5, 6],
+      "noIncreaseWhenSetsIncreasedVsPrevWeek": true,
+      "incrementKg": {
+        "upper": { "min": 1, "max": 2.5, "default": 2.5 },
+        "lower": { "min": 2.5, "max": 5, "default": 2.5 }
+      },
+      "src": "p5-03"
+    },
+
+    "sprintStop": {
+      "types": ["sprint"],
+      "consecutive": 2,
+      "slowerThanBestPct": 3,
+      "message": "连续两次比本节最快慢 3% 以上，按计划应结束该项目。",
+      "src": "p6-03"
+    },
+    "rsaStop": {
+      "tag": "rsa",
+      "dropPct": 5,
+      "message": "RSA 下降约 5%，按计划提前停组。",
+      "src": "p6-03"
+    },
+    "lossOfControl": {
+      "types": ["plyo", "sprint", "cod"],
+      "label": "落地或制动失控，结束该项",
+      "src": "p6-03"
+    },
+
+    "basketball": {
+      "types": [
+        { "id": "team_practice", "label": "队训" },
+        { "id": "game", "label": "比赛" },
+        { "id": "pickup", "label": "野球" }
+      ],
+      "replaceTrainingDay": {
+        "types": ["team_practice", "game"],
+        "rpeAtLeast": 7,
+        "orIntenseFullCourt": true,
+        "message": "按计划，替换本日，不追加。",
+        "src": "p4-03"
+      },
+      "intenseFullCourtNextDay": {
+        "triggerWeekday": "fri",
+        "targetWeekday": "sat",
+        "cancelTags": ["rsa", "scrimmage"],
+        "replacementSlots": [
+          {
+            "id": "recovery_bike", "exerciseId": "bike", "name": "单车 Zone 2（恢复）", "priority": "main",
+            "prescription": { "sets": 1, "durationMin": 15, "intensity": { "rpe": 3 } }
+          },
+          {
+            "id": "recovery_mobility", "exerciseId": "ankle_hip_mobility", "priority": "main",
+            "prescription": { "sets": 1, "durationMin": 5, "intensity": { "text": "舒适幅度" } }
+          }
+        ],
+        "message": "周五已打激烈全场：今天取消 RSA 与对抗，改为恢复。",
+        "src": "p4-03"
+      },
+      "plyoWarning": {
+        "withinHours": 24,
+        "rpeAtLeast": 7,
+        "message": "篮球跳跃多，可先删独立跳跃。",
+        "src": "p5-03"
+      },
+      "countsTowardWeeklyLoad": true,
+      "countsTowardJumpBudget": false,
+      "dietLoadType": "high"
+    }
+  }
+}
