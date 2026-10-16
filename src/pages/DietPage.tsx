@@ -1,13 +1,22 @@
-/** 饮食页：按天查看每餐、当天合计 vs 目标，可切换日期（SPEC 5 / 第 6 节） */
+/**
+ * 饮食页（SPEC 6 / 第 9 节）：顶部一周日期条；中间大圆环「还可以吃多少千卡」，左右是已摄入和目标；
+ * 下面蛋白质进度和碳水脂肪；按餐次列出记录，每个餐次可以直接「+」；底部固定快捷栏（拍照 / 文字 / 扫码 / 搜索 / 复用）。
+ * 布局参考 ref/ 的思路，颜色和样式用我们自己的。
+ */
 import { Link, useNavigate, useParams } from 'react-router';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../db';
 import { useToday } from '../hooks/useToday';
 import { useDayData } from '../hooks/useDayData';
-import { useDiet } from '../hooks/useDiet';
-import { addDays, isValidIsoDate, monthDayLabel, weekdayLabel } from '../lib/date';
+import { useDiet, type DietDay } from '../hooks/useDiet';
+import { addDays, isValidIsoDate, parseIsoDate, weekdayIndex } from '../lib/date';
 import { itemTotals, MEAL_LABEL, MEAL_ORDER } from '../domain/diet';
+import { setPendingPhoto } from '../lib/foodData';
 import { ProfileForm } from '../components/ProfileForm';
-import { TargetRings } from '../components/DietSummaryCard';
 import { Button, Card } from '../ui/primitives';
+import type { Meal } from '../schema/userData';
+
+const WEEK = ['一', '二', '三', '四', '五', '六', '日'];
 
 export function DietPage() {
   const params = useParams();
@@ -17,22 +26,21 @@ export function DietPage() {
   const day = useDayData(date, today);
   const diet = useDiet(date, day);
   const go = (d: string) => navigate(d === today ? '/diet' : `/diet/${d}`);
+  const newMeal = (query = '') => navigate(`/diet/${date}/new${query}`, { state: { from: date === today ? '/diet' : `/diet/${date}` } });
+  const p = parseIsoDate(date)!;
 
   return (
-    <main className="space-y-4 px-4 pt-safe pb-4">
-      <header className="flex items-center justify-between gap-2 pt-4">
-        <Button size="sm" variant="ghost" aria-label="前一天" onClick={() => go(addDays(date, -1))}>
-          ‹
-        </Button>
-        <label className="relative flex-1 text-center">
-          <span className="text-xl font-bold text-ink">{date === today ? '今天' : monthDayLabel(date)}</span>
-          <span className="ml-2 text-sm text-slate-500">{weekdayLabel(date)}</span>
+    <main className="space-y-4 px-4 pt-safe" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 150px)' }}>
+      <header className="flex items-center justify-between pt-4">
+        <h1 className="text-2xl font-bold text-ink">饮食</h1>
+        <label className="relative flex min-h-11 items-center gap-1 rounded-xl px-3 text-sm text-slate-600 ring-1 ring-slate-200">
+          {p.y} 年 {p.m} 月
+          <span aria-hidden>▾</span>
           <input type="date" value={date} aria-label="切换日期" onChange={(e) => e.target.value && go(e.target.value)} className="absolute inset-0 opacity-0" />
         </label>
-        <Button size="sm" variant="ghost" aria-label="后一天" onClick={() => go(addDays(date, 1))}>
-          ›
-        </Button>
       </header>
+
+      <WeekStrip date={date} today={today} onPick={go} />
 
       {diet && !diet.settings?.profile && (
         <Card className="space-y-3">
@@ -42,53 +50,204 @@ export function DietPage() {
         </Card>
       )}
 
-      {diet?.target && (
-        <Card className="space-y-2">
-          <TargetRings diet={diet} />
-        </Card>
-      )}
+      {diet?.target && <BigRing diet={diet} />}
 
       {diet?.settings?.profile && (
         <>
-          <Button variant="primary" size="lg" block onClick={() => navigate(`/diet/${date}/new`, { state: { from: date === today ? '/diet' : `/diet/${date}` } })}>
+          <Button variant="primary" size="lg" block onClick={() => newMeal()}>
             记一餐
           </Button>
-          {MEAL_ORDER.map((type) => {
-            const meals = diet.meals.filter((m) => m.mealType === type);
-            if (meals.length === 0) return null;
-            return (
-              <section key={type} className="space-y-2">
-                <h2 className="px-1 text-sm font-semibold text-slate-600">{MEAL_LABEL[type]}</h2>
-                {meals.map((m) => {
-                  const t = itemTotals(m.items);
-                  return (
-                    <Link key={m.id} to={`/meal/${m.id}`} className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200/70 active:bg-slate-50" data-testid="meal-row">
-                      {m.thumbnail ? (
-                        <img src={m.thumbnail} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
-                      ) : (
-                        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-xl" aria-hidden>
-                          🍽
-                        </span>
-                      )}
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate font-medium text-ink">
-                          {m.isFavorite && <span aria-label="已收藏">★ </span>}
-                          {m.items.map((i) => i.name).join('、')}
-                        </span>
-                        <span className="block text-sm text-slate-500 tabular-nums">
-                          {t.kcal} kcal · 蛋白质 {t.proteinG} g
-                        </span>
-                      </span>
-                      <span className="text-slate-400">›</span>
-                    </Link>
-                  );
-                })}
-              </section>
-            );
-          })}
-          {diet.meals.length === 0 && <p className="py-4 text-center text-sm text-slate-500">这天还没有记录。可以随时补记。</p>}
+          {MEAL_ORDER.map((type) => (
+            <MealSection key={type} type={type} meals={diet.meals.filter((m) => m.mealType === type)} onAdd={() => newMeal(`?meal=${type}`)} />
+          ))}
+          <QuickBar
+            onPhoto={(file) => {
+              setPendingPhoto(file);
+              newMeal();
+            }}
+            onMethod={(m) => newMeal(`?method=${m}`)}
+          />
         </>
       )}
     </main>
+  );
+}
+
+function WeekStrip({ date, today, onPick }: { date: string; today: string; onPick: (d: string) => void }) {
+  const start = addDays(date, -weekdayIndex(date));
+  const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
+  const logged = useLiveQuery(async () => new Set((await db.meals.where('date').between(start, days[6]!, true, true).toArray()).map((m) => m.date)), [start]);
+  return (
+    <nav className="flex items-center gap-1" aria-label="选择日期">
+      <button type="button" onClick={() => onPick(addDays(start, -7))} className="min-h-14 w-8 shrink-0 text-xl text-slate-400" aria-label="上一周">
+        ‹
+      </button>
+      <div className="grid flex-1 grid-cols-7 gap-1">
+        {days.map((d, i) => {
+          const selected = d === date;
+          return (
+            <button
+              key={d}
+              type="button"
+              onClick={() => onPick(d)}
+              aria-pressed={selected}
+              aria-label={`${parseIsoDate(d)!.m}月${parseIsoDate(d)!.d}日`}
+              className={`flex min-h-14 flex-col items-center justify-center rounded-xl text-xs ${selected ? 'bg-ink text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200/70'}`}
+            >
+              <span className={selected ? 'text-white/80' : 'text-slate-400'}>{d === today ? '今' : WEEK[i]}</span>
+              <span className="text-base font-semibold tabular-nums">{parseIsoDate(d)!.d}</span>
+              <span className={`mt-0.5 h-1 w-1 rounded-full ${logged?.has(d) ? (selected ? 'bg-white' : 'bg-accent') : 'bg-transparent'}`} aria-hidden />
+            </button>
+          );
+        })}
+      </div>
+      <button type="button" onClick={() => onPick(addDays(start, 7))} className="min-h-14 w-8 shrink-0 text-xl text-slate-400" aria-label="下一周">
+        ›
+      </button>
+    </nav>
+  );
+}
+
+/** 大圆环：还可以吃多少千卡（超过目标也只是满环，写「比目标多」，不用红色） */
+function BigRing({ diet }: { diet: DietDay }) {
+  const t = diet.target!;
+  const eaten = diet.totals.kcal;
+  const left = t.kcal - eaten;
+  const r = 70;
+  const c = 2 * Math.PI * r;
+  const pct = t.kcal > 0 ? Math.min(1, eaten / t.kcal) : 0;
+  const proteinPct = t.proteinG > 0 ? Math.min(100, (diet.totals.proteinG / t.proteinG) * 100) : 0;
+  return (
+    <Card className="space-y-4">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+        <div className="text-center">
+          <div className="text-xs text-slate-500">已摄入</div>
+          <div className="text-xl font-bold tabular-nums text-ink" data-testid="diet-eaten">
+            {eaten}
+          </div>
+          <div className="text-xs text-slate-500">千卡</div>
+        </div>
+        <div className="relative h-44 w-44" data-testid="diet-ring">
+          <svg viewBox="0 0 160 160" className="h-44 w-44 -rotate-90" role="img" aria-label={`还可以吃 ${Math.max(0, left)} 千卡，目标 ${t.kcal}`}>
+            <circle cx="80" cy="80" r={r} fill="none" stroke="#cde2fb" strokeWidth="12" />
+            <circle cx="80" cy="80" r={r} fill="none" stroke="#2a78d6" strokeWidth="12" strokeLinecap="round" strokeDasharray={`${c * pct} ${c}`} />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <span className="text-xs text-slate-500">{left >= 0 ? '还可以吃' : '比目标多'}</span>
+            <span className="text-4xl font-bold text-ink" data-testid="diet-left">
+              {Math.abs(left)}
+            </span>
+            <span className="text-xs text-slate-500">千卡</span>
+          </div>
+        </div>
+        <div className="text-center">
+          <div className="text-xs text-slate-500">目标</div>
+          <div className="text-xl font-bold tabular-nums text-ink" data-testid="diet-target">
+            {t.kcal}
+          </div>
+          <div className="text-xs text-slate-500">千卡</div>
+        </div>
+      </div>
+      <p className="text-center text-sm text-slate-600" data-testid="diet-reason">
+        {t.reason}
+      </p>
+      <div className="space-y-1">
+        <div className="flex justify-between text-sm">
+          <span className="font-medium text-slate-700">蛋白质</span>
+          <span className="tabular-nums text-slate-600" data-testid="diet-protein">
+            {diet.totals.proteinG} / {t.proteinG} g
+          </span>
+        </div>
+        <div className="h-2 overflow-hidden rounded-full bg-[#cde2fb]" role="progressbar" aria-label="蛋白质进度" aria-valuemin={0} aria-valuemax={t.proteinG} aria-valuenow={diet.totals.proteinG}>
+          <div className="h-full rounded-full bg-[#2a78d6]" style={{ width: `${proteinPct}%` }} />
+        </div>
+        <div className="flex gap-4 pt-1 text-xs text-slate-500">
+          <span>碳水 {diet.totals.carbsG} g</span>
+          <span>脂肪 {diet.totals.fatG} g</span>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+function MealSection({ type, meals, onAdd }: { type: Meal['mealType']; meals: Meal[]; onAdd: () => void }) {
+  const kcal = meals.reduce((s, m) => s + itemTotals(m.items).kcal, 0);
+  return (
+    <section className="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70" aria-label={MEAL_LABEL[type]}>
+      <div className="flex items-center justify-between px-4 pt-2">
+        <h2 className="font-semibold text-ink">
+          {MEAL_LABEL[type]}
+          {kcal > 0 && <span className="ml-2 text-sm font-normal text-slate-500 tabular-nums">{kcal} 千卡</span>}
+        </h2>
+        <button type="button" onClick={onAdd} className="min-h-11 min-w-11 rounded-full text-2xl leading-none text-accent" aria-label={`记${MEAL_LABEL[type]}`}>
+          +
+        </button>
+      </div>
+      {meals.length === 0 ? (
+        <p className="px-4 pb-3 text-sm text-slate-400">还没记</p>
+      ) : (
+        <ul className="divide-y divide-slate-100 px-2 pb-2">
+          {meals.map((m) => {
+            const t = itemTotals(m.items);
+            return (
+              <li key={m.id}>
+                <Link to={`/meal/${m.id}`} className="flex items-center gap-3 rounded-xl p-2 active:bg-slate-50" data-testid="meal-row">
+                  {m.thumbnail ? (
+                    <img src={m.thumbnail} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
+                  ) : (
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-lg" aria-hidden>
+                      🍽
+                    </span>
+                  )}
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-medium text-ink">
+                      {m.isFavorite && <span aria-label="已收藏">★ </span>}
+                      {m.items.map((i) => i.name).join('、')}
+                    </span>
+                    <span className="block text-sm text-slate-500 tabular-nums">
+                      {t.kcal} 千卡 · 蛋白质 {t.proteinG} g
+                    </span>
+                  </span>
+                  <span className="text-slate-400">›</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+/** 底部固定快捷栏（在底部导航上方） */
+function QuickBar({ onPhoto, onMethod }: { onPhoto: (f: File) => void; onMethod: (m: 'text' | 'scan' | 'search' | 'reuse') => void }) {
+  const item = 'flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl text-xs text-slate-700 active:bg-slate-100';
+  return (
+    <div className="fixed inset-x-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 57px)' }}>
+      <div className="mx-auto grid max-w-md grid-cols-5 gap-1 px-2 py-1" role="toolbar" aria-label="快捷记录">
+        <label className={`${item} cursor-pointer`}>
+          <span className="text-xl" aria-hidden>
+            📷
+          </span>
+          拍照
+          <input type="file" accept="image/*" capture="environment" className="hidden" aria-label="快捷拍照" data-testid="quick-photo" onChange={(e) => e.target.files?.[0] && onPhoto(e.target.files[0])} />
+        </label>
+        {(
+          [
+            ['text', '✍️', '文字'],
+            ['scan', '▦', '扫码'],
+            ['search', '🔍', '搜索'],
+            ['reuse', '♻️', '复用'],
+          ] as const
+        ).map(([m, icon, text]) => (
+          <button key={m} type="button" className={item} onClick={() => onMethod(m)} aria-label={`快捷${text}`}>
+            <span className="text-xl" aria-hidden>
+              {icon}
+            </span>
+            {text}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -8,7 +8,8 @@ import { program } from '../data/program';
 import { createDefaultSettings } from '../data/defaultSettings';
 import { applyMove } from '../domain/calendar';
 import type { IsoDate } from '../lib/date';
-import type { BasketballLog, DayMove, Meal, ReadinessLog, Session, SetLog, Settings } from '../schema/userData';
+import type { BasketballLog, DayMove, Meal, Nutrition, ReadinessLog, Session, SetLog, Settings } from '../schema/userData';
+import { mergeIntoLibrary, nameKeyOf } from '../domain/nutrition';
 
 export const db = new AppDB();
 
@@ -204,4 +205,38 @@ export async function saveBodyWeight(date: IsoDate, weightKg: number): Promise<v
 
 export async function deleteBodyWeight(date: IsoDate): Promise<void> {
   await db.bodyWeights.delete(date);
+}
+
+// ---------------- 个人食物库 ----------------
+
+/** 保存一条食物时顺带存进个人食物库的额外信息（扫码、营养成分表、内置表给出的准确营养） */
+export interface LibraryExtra {
+  nutrition?: Nutrition;
+  serving?: { label: string; grams: number | null } | null;
+  barcode?: string | null;
+  builtinId?: string | null;
+}
+
+/**
+ * 新记一餐：每条食物存进个人食物库（同名合并、使用次数 +1），并把条目关联到库里那一条，再保存这一餐。
+ * 编辑已有的餐不调用这个（不重复计次）。
+ */
+export async function saveNewMealWithLibrary(
+  meal: Omit<Meal, 'id' | 'createdAt' | 'updatedAt'>,
+  extras: Record<string, LibraryExtra>,
+): Promise<Meal> {
+  const now = Date.now();
+  return db.transaction('rw', db.meals, db.myFoods, async () => {
+    const items = [];
+    for (const item of meal.items) {
+      const byId = item.myFoodId ? await db.myFoods.get(item.myFoodId) : undefined;
+      const existing = byId ?? (await db.myFoods.where('nameKey').equals(nameKeyOf(item.name)).first()) ?? null;
+      const merged = mergeIntoLibrary(existing, item, { id: newId(), now, ...extras[item.id] });
+      await db.myFoods.put(merged);
+      items.push({ ...item, myFoodId: merged.id });
+    }
+    const full: Meal = { ...meal, items, id: newId(), createdAt: now, updatedAt: now };
+    await db.meals.put(full);
+    return full;
+  });
 }

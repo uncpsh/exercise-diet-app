@@ -14,8 +14,8 @@ const goodOutput = {
   stop_reason: 'end_turn',
   parsed_output: {
     items: [
-      { name: '宫保鸡丁盖饭', portion: '1 份（约 450 g）', kcal: 752.4, protein_g: 31.26, carbs_g: 96, fat_g: 24, confidence: 'medium' },
-      { name: '无糖豆浆', portion: '1 杯（约 250 ml）', kcal: 80, protein_g: 7, carbs_g: 3, fat_g: 4, confidence: 'high' },
+      { name: '宫保鸡丁盖饭', portion: '1 份（约 450 g）', grams: 450, kcal: 752.4, protein_g: 31.26, carbs_g: 96, fat_g: 24, confidence: 'medium' },
+      { name: '无糖豆浆', portion: '1 杯（约 250 ml）', grams: 250, kcal: 80, protein_g: 7, carbs_g: 3, fat_g: 4, confidence: 'high' },
     ],
     note: '按常见做法估算',
   },
@@ -44,8 +44,8 @@ describe('estimate-food', () => {
     expect(r.status).toBe(200);
     expect(r.body).toEqual({
       items: [
-        { name: '宫保鸡丁盖饭', portion: '1 份（约 450 g）', kcal: 752, proteinG: 31.3, carbsG: 96, fatG: 24, confidence: 'medium' },
-        { name: '无糖豆浆', portion: '1 杯（约 250 ml）', kcal: 80, proteinG: 7, carbsG: 3, fatG: 4, confidence: 'high' },
+        { name: '宫保鸡丁盖饭', portion: '1 份（约 450 g）', grams: 450, kcal: 752, proteinG: 31.3, carbsG: 96, fatG: 24, confidence: 'medium' },
+        { name: '无糖豆浆', portion: '1 杯（约 250 ml）', grams: 250, kcal: 80, proteinG: 7, carbsG: 3, fatG: 4, confidence: 'high' },
       ],
       note: '按常见做法估算',
     });
@@ -86,4 +86,24 @@ describe('estimate-food', () => {
     });
     expect(await estimateFood({ text: 'x' }, env, timeout.client)).toMatchObject({ status: 504, body: { code: 'timeout' } });
   });
+
+  it('读营养成分表：按表上原样返回（kJ、每份），并标出是否饮品', async () => {
+    const { client, parse } = fakeClient({
+      stop_reason: 'end_turn',
+      parsed_output: { found: true, product_name: '燕麦饮', basis: 'perServing', serving_size: 250, serving_unit: 'ml', energy_value: 690, energy_unit: 'kJ', protein_g: 8, carbs_g: 12, fat_g: 9, note: '请核对每份毫升数' },
+    });
+    const r = await estimateFood({ mode: 'label', image: { data: 'AAAA', mediaType: 'image/jpeg' } }, env, client);
+    expect(r.body).toEqual({
+      label: { productName: '燕麦饮', basis: 'perServing', servingSize: 250, liquid: true, energy: { value: 690, unit: 'kJ' }, proteinG: 8, carbsG: 12, fatG: 9 },
+      note: '请核对每份毫升数',
+    });
+    expect((parse.mock.calls[0]![0] as { system: string }).system).toContain('营养成分表');
+  });
+
+  it('读营养成分表：没有照片 → 400；看不清 → no_label', async () => {
+    expect((await estimateFood({ mode: 'label', text: 'x' }, env, fakeClient({}).client)).status).toBe(400);
+    const unclear = fakeClient({ stop_reason: 'end_turn', parsed_output: { found: false, product_name: '', basis: 'per100g', serving_size: null, serving_unit: null, energy_value: 0, energy_unit: 'kcal', protein_g: 0, carbs_g: 0, fat_g: 0, note: '照片太模糊' } });
+    expect((await estimateFood({ mode: 'label', image: { data: 'A', mediaType: 'image/jpeg' } }, env, unclear.client)).body).toEqual({ code: 'no_label', error: '照片太模糊' });
+  });
 });
+

@@ -66,13 +66,21 @@ npm run test:e2e
    curl http://localhost:5173/api/estimate-food
    ```
 
-4. 用文字试一次（会真实调用 API）：
+4. 试一下扫条码查询（Open Food Facts 公开数据库，不需要 key，不花钱）：
+
+   ```bash
+   curl "http://localhost:5173/api/barcode?code=6901939621257"
+   ```
+
+   注意 Open Food Facts 的数据是网友填写的，个别商品数值可能不准，App 里每次都会显示数值让你核对。
+
+5. 用文字试一次 AI 估算（会真实调用 API）：
 
    ```bash
    curl -X POST http://localhost:5173/api/estimate-food -H 'content-type: application/json' -d '{"text":"一份宫保鸡丁盖饭 + 一杯无糖豆浆"}'
    ```
 
-5. 在浏览器里：饮食 → 记一餐 → 拍照 / 相册 / 文字描述。想在手机上试，用 `npm run dev -- --host`，手机和电脑连同一个 Wi-Fi，打开终端里显示的局域网地址。
+6. 在浏览器里：饮食 → 记一餐 → 拍照 / 相册 / 文字描述 / 营养成分表。想在手机上试，用 `npm run dev -- --host`，手机和电脑连同一个 Wi-Fi，打开终端里显示的局域网地址。
 
 模型说明：
 
@@ -118,6 +126,7 @@ git push -u origin main
    | `ANTHROPIC_API_KEY` | `sk-ant-...` | 必填，只在服务器函数里使用 |
    | `ANTHROPIC_MODEL` | `claude-opus-5-5` | 必填 |
    | `ANTHROPIC_EFFORT` | `low` | 选填 |
+   | `OFF_CONTACT` | 你的邮箱 | 选填。扫条码查的是 Open Food Facts 公开数据库（不需要 key），它建议在请求里带上联系方式 |
 
 4. 点 **Deploy**。完成后得到 `https://<项目名>.vercel.app`。
 5. 打开 `https://<项目名>.vercel.app/api/estimate-food`，看到 `{"configured":true,"model":"claude-opus-5-5"}` 就说明 AI 已配置。

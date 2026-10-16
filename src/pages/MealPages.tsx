@@ -1,26 +1,31 @@
 /**
- * 记一餐（SPEC 5.3）：拍照 / 文字 → AI 估算 → 确认页；复用；手动。
- * AI 结果必须经确认页才保存；失败、超时、未配置时保留输入并引导手动记录。
+ * 记一餐（SPEC 6.3）：拍照 / 文字 → AI 估算；扫条码；拍营养成分表；搜索食物；复用；手动。
+ * 所有方式最后都进确认页，AI 结果必须确认才保存；失败、超时、未配置时保留输入并引导其他方式。
+ * 新记的每条食物自动存进个人食物库（同名合并）。
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, deleteMeal, saveMeal } from '../db';
+import { db, deleteMeal, saveMeal, saveNewMealWithLibrary, type LibraryExtra } from '../db';
 import { useToday } from '../hooks/useToday';
 import { AiError, estimateFood, fetchAiStatus, type AiStatus, type EstimatedItem } from '../lib/aiClient';
+import { lookupBarcode, readNutritionLabel, takePendingPhoto, type LabelResult } from '../lib/foodData';
 import { compressImage, makeThumbnail } from '../lib/image';
 import { newId } from '../lib/id';
 import { isValidIsoDate, monthDayLabel, shortDate, weekdayLabel } from '../lib/date';
 import { defaultMealType, itemTotals, MEAL_LABEL, MEAL_ORDER, scaleItem } from '../domain/diet';
-import type { FoodItem, Meal } from '../schema/userData';
-import { Button, Card, Field, NumberInput, Segmented } from '../ui/primitives';
+import type { FoodItem, FoodSource, Meal } from '../schema/userData';
+import { BarcodeScanner } from '../components/BarcodeScanner';
+import { FoodAmount, FoodSearch, LabelForm, type PickableFood } from '../components/FoodPicker';
+import { Button, Card, Field, Segmented, Sheet } from '../ui/primitives';
 
 type MealType = Meal['mealType'];
-type Source = Meal['source'];
+type Mode = 'choose' | 'text' | 'reuse' | 'search' | 'scan' | 'label' | 'labelCheck' | 'amount' | 'busy' | 'failed' | 'confirm';
 
 const MEAL_OPTIONS = MEAL_ORDER.map((m) => ({ value: m, label: MEAL_LABEL[m] }));
+const isMealType = (v: string | null): v is MealType => !!v && (MEAL_ORDER as string[]).includes(v);
 
-function toItem(e: Partial<EstimatedItem> & { name: string }, source: FoodItem['source']): FoodItem {
+function toItem(e: Partial<EstimatedItem> & { name: string }, source: FoodSource): FoodItem {
   return {
     id: newId(),
     name: e.name,
@@ -42,10 +47,12 @@ interface Draft {
   date: string;
   mealType: MealType;
   items: FoodItem[];
-  source: Source;
+  source: FoodSource;
   thumbnail: string | null;
   isFavorite: boolean;
   note: string | null;
+  /** itemId → 存进个人食物库时用的准确营养 / 条码 */
+  extras: Record<string, LibraryExtra>;
 }
 
 function useBack(fallback: string) {
@@ -59,20 +66,31 @@ function useBack(fallback: string) {
 
 export function NewMealPage() {
   const params = useParams();
+  const [search] = useSearchParams();
   const today = useToday();
   const date = params.date && isValidIsoDate(params.date) ? params.date : today;
   const back = useBack(date === today ? '/diet' : `/diet/${date}`);
   const settings = useLiveQuery(() => db.settings.get('singleton'));
-  const [mealType, setMealType] = useState<MealType>(() => (date === today ? defaultMealType(new Date().getHours()) : 'lunch'));
-  const [mode, setMode] = useState<'choose' | 'text' | 'reuse' | 'busy' | 'failed' | 'confirm'>('choose');
+  const presetMeal = search.get('meal');
+  const [mealType, setMealType] = useState<MealType>(() => (isMealType(presetMeal) ? presetMeal : date === today ? defaultMealType(new Date().getHours()) : 'lunch'));
+  const method = search.get('method');
+  const [mode, setMode] = useState<Mode>(() => (method === 'text' || method === 'reuse' || method === 'search' || method === 'scan' ? (method as Mode) : 'choose'));
   const [ai, setAi] = useState<AiStatus | 'checking'>('checking');
   const [text, setText] = useState('');
   const [photo, setPhoto] = useState<{ base64: string; mediaType: string; thumb: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [busyText, setBusyText] = useState('AI 估算中…（最多 15 秒）');
   const [draft, setDraft] = useState<Draft | null>(null);
-  const lastInput = useRef<'photo' | 'text'>('text');
+  const [picked, setPicked] = useState<{ food: PickableFood; source: FoodSource } | null>(null);
+  const [label, setLabel] = useState<{ reading: LabelResult; note: string } | null>(null);
+  /** 扫码没查到时记下条码，拍完营养成分表后关联到个人食物库 */
+  const [pendingBarcode, setPendingBarcode] = useState<{ code: string; name: string | null } | null>(null);
+  const [scanMessage, setScanMessage] = useState<string | null>(null);
+  const lastInput = useRef<'photo' | 'text' | 'label'>('text');
   const cameraRef = useRef<HTMLInputElement>(null);
   const albumRef = useRef<HTMLInputElement>(null);
+  const labelCameraRef = useRef<HTMLInputElement>(null);
+  const labelAlbumRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let alive = true;
@@ -84,13 +102,20 @@ export function NewMealPage() {
 
   const aiReady = ai === 'ready';
   const aiLabel = ai === 'checking' ? '检查中…' : ai === 'not_configured' ? '未配置' : ai === 'offline' ? '离线' : ai === 'unavailable' ? '不可用' : '';
+  const keepThumb = settings?.saveThumbnails !== false;
 
-  function confirmWith(items: FoodItem[], source: Source, extra: Partial<Draft> = {}) {
-    setDraft({ date, mealType, items, source, thumbnail: null, isFavorite: false, note: null, ...extra });
+  function confirmWith(items: FoodItem[], source: FoodSource, extra: Partial<Draft> = {}) {
+    setDraft({ date, mealType, items, source, thumbnail: null, isFavorite: false, note: null, extras: {}, ...extra });
     setMode('confirm');
   }
 
-  async function runAi(input: { image?: { base64: string; mediaType: string }; text?: string }) {
+  function fail(message: string) {
+    setError(message);
+    setMode('failed');
+  }
+
+  async function runAi(input: { image?: { base64: string; mediaType: string; thumb?: string }; text?: string }) {
+    setBusyText('AI 估算中…（最多 15 秒）');
     setMode('busy');
     setError(null);
     try {
@@ -98,12 +123,18 @@ export function NewMealPage() {
       confirmWith(
         result.items.map((i) => toItem(i, input.image ? 'photo' : 'text')),
         input.image ? 'photo' : 'text',
-        { thumbnail: input.image && settings?.saveThumbnails !== false ? (photo?.thumb ?? null) : null, note: result.note || null },
+        { thumbnail: input.image && keepThumb ? (input.image.thumb ?? null) : null, note: result.note || null },
       );
     } catch (e) {
-      setError(e instanceof AiError ? e.message : 'AI 估算失败，请手动记录。');
-      setMode('failed');
+      fail(e instanceof AiError ? e.message : 'AI 估算失败，请手动记录。');
     }
+  }
+
+  async function prepare(file: File) {
+    const [img, thumb] = await Promise.all([compressImage(file, 1024), makeThumbnail(file)]);
+    const p = { base64: img.base64, mediaType: img.mediaType, thumb };
+    setPhoto(p);
+    return p;
   }
 
   async function onPhoto(file: File | undefined) {
@@ -111,59 +142,111 @@ export function NewMealPage() {
     lastInput.current = 'photo';
     setMode('busy');
     try {
-      const [img, thumb] = await Promise.all([compressImage(file, 1024), makeThumbnail(file)]);
-      const p = { base64: img.base64, mediaType: img.mediaType, thumb };
-      setPhoto(p);
-      setMode('busy');
-      setError(null);
-      try {
-        const result = await estimateFood({ image: p });
-        confirmWith(
-          result.items.map((i) => toItem(i, 'photo')),
-          'photo',
-          { thumbnail: settings?.saveThumbnails !== false ? thumb : null, note: result.note || null },
-        );
-      } catch (e) {
-        setError(e instanceof AiError ? e.message : 'AI 估算失败，请手动记录。');
-        setMode('failed');
-      }
+      await runAi({ image: await prepare(file) });
     } catch {
-      setError('这张照片读不出来，换一张或手动记录。');
-      setMode('failed');
+      fail('这张照片读不出来，换一张或手动记录。');
     }
   }
 
+  // 饮食页快捷栏拍的照片
+  useEffect(() => {
+    const f = takePendingPhoto();
+    if (f) void onPhoto(f);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function onLabelPhoto(file: File | undefined) {
+    if (!file) return;
+    lastInput.current = 'label';
+    setBusyText('读取营养成分表…（最多 15 秒）');
+    setMode('busy');
+    try {
+      const p = await prepare(file);
+      const r = await readNutritionLabel(p);
+      setLabel({ reading: { ...r.label, productName: r.label.productName || pendingBarcode?.name || '' }, note: r.note });
+      setMode('labelCheck');
+    } catch (e) {
+      fail(e instanceof AiError ? e.message : '这张照片读不出来，换一张或手动记录。');
+    }
+  }
+
+  const onCode = useCallback(
+    async (code: string) => {
+      setBusyText(`查询条码 ${code}…`);
+      setMode('busy');
+      const r = await lookupBarcode(code);
+      if (r.kind === 'mine') {
+        const f = r.food;
+        setPicked({
+          food: { name: f.name, nutrition: f.nutrition, servingLabel: f.defaultServing?.label ?? null, servingGrams: f.defaultServing?.grams ?? null, myFoodId: f.id, extra: { nutrition: f.nutrition, barcode: code } },
+          source: 'barcode',
+        });
+        setMode('amount');
+      } else if (r.kind === 'found') {
+        const p = r.product;
+        const nutrition = { basis: p.basis, kcal: p.kcal!, proteinG: p.proteinG!, carbsG: p.carbsG!, fatG: p.fatG! };
+        setPicked({
+          food: {
+            name: p.brand && !p.name.includes(p.brand) ? `${p.brand} ${p.name}` : p.name,
+            nutrition,
+            servingLabel: p.serving?.label ?? null,
+            servingGrams: p.serving?.grams ?? null,
+            extra: { nutrition, serving: p.serving, barcode: code },
+          },
+          source: 'barcode',
+        });
+        setMode('amount');
+      } else if (r.kind === 'missing') {
+        setPendingBarcode({ code, name: r.name });
+        setScanMessage(r.name ? `查到了「${r.name}」，但没有营养数据。` : '这个条码没查到（国内商品很常见）。');
+        setMode('label');
+      } else {
+        setScanMessage(r.message);
+        setPendingBarcode({ code, name: null });
+        setMode('label');
+      }
+    },
+    [],
+  );
+
   function manual() {
     const name = lastInput.current === 'text' && text.trim() ? text.trim().slice(0, 40) : '';
-    confirmWith([toItem({ name }, 'manual')], 'manual', { thumbnail: lastInput.current === 'photo' && photo && settings?.saveThumbnails !== false ? photo.thumb : null });
+    confirmWith([toItem({ name }, 'manual')], 'manual', { thumbnail: lastInput.current === 'photo' && photo && keepThumb ? photo.thumb : null });
+  }
+
+  function addPicked(item: FoodItem, extra: LibraryExtra | undefined) {
+    const extras = extra ? { [item.id]: extra } : {};
+    const thumb = item.source === 'label' && photo && keepThumb ? photo.thumb : null;
+    confirmWith([item], item.source, { extras, thumbnail: thumb });
   }
 
   if (mode === 'confirm' && draft) {
     return <MealEditor initial={draft} isNew onSaved={back} onCancel={() => setMode('choose')} />;
   }
 
-  return (
-    <main className="space-y-4 px-4 pt-safe pb-4">
-      <header className="flex items-center gap-2 pt-4">
-        <button type="button" onClick={back} className="min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
-          ‹
-        </button>
-        <h1 className="text-xl font-bold text-ink">记一餐</h1>
-        <span className="text-sm text-slate-500">
-          {date === today ? '今天' : `${monthDayLabel(date)} ${weekdayLabel(date)}`}
-        </span>
-      </header>
+  const header = (
+    <header className="flex items-center gap-2 pt-4">
+      <button type="button" onClick={mode === 'choose' ? back : () => setMode('choose')} className="min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
+        ‹
+      </button>
+      <h1 className="text-xl font-bold text-ink">记一餐</h1>
+      <span className="text-sm text-slate-500">{date === today ? '今天' : `${monthDayLabel(date)} ${weekdayLabel(date)}`}</span>
+    </header>
+  );
 
+  return (
+    <main className="space-y-4 px-4 pt-safe pb-6">
+      {header}
       <Field label="餐次">
         <Segmented label="餐次" value={mealType} onChange={setMealType} options={MEAL_OPTIONS} />
       </Field>
 
-      {photo && (mode === 'busy' || mode === 'failed') && lastInput.current === 'photo' && <img src={photo.thumb} alt="这一餐的照片" className="h-32 w-32 rounded-2xl object-cover" />}
+      {photo && (mode === 'busy' || mode === 'failed') && lastInput.current !== 'text' && <img src={photo.thumb} alt="照片" className="h-32 w-32 rounded-2xl object-cover" />}
 
       {mode === 'busy' && (
         <Card>
           <p className="text-center text-slate-600" role="status">
-            AI 估算中…（最多 15 秒）
+            {busyText}
           </p>
         </Card>
       )}
@@ -176,8 +259,17 @@ export function NewMealPage() {
           <Button variant="primary" size="lg" block onClick={manual}>
             改为手动记录
           </Button>
+          <Button block onClick={() => setMode('search')}>
+            搜索食物
+          </Button>
           {aiReady && (
-            <Button block onClick={() => (lastInput.current === 'photo' && photo ? runAi({ image: photo }) : lastInput.current === 'text' ? setMode('text') : setMode('choose'))}>
+            <Button
+              block
+              variant="ghost"
+              onClick={() =>
+                lastInput.current === 'photo' && photo ? runAi({ image: photo }) : lastInput.current === 'label' ? setMode('label') : lastInput.current === 'text' ? setMode('text') : setMode('choose')
+              }
+            >
               {lastInput.current === 'text' ? '修改描述再试' : '重试'}
             </Button>
           )}
@@ -188,7 +280,11 @@ export function NewMealPage() {
         <div className="space-y-3">
           {!aiReady && ai !== 'checking' && (
             <p className="rounded-xl bg-slate-100 p-3 text-sm text-slate-600" data-testid="ai-status">
-              {ai === 'not_configured' ? 'AI 估算未配置（服务器上没有设置 API key），可以用复用或手动记录。' : ai === 'offline' ? '现在离线，AI 估算需要联网；复用和手动记录可以离线用。' : 'AI 估算暂时不可用，可以用复用或手动记录。'}
+              {ai === 'not_configured'
+                ? 'AI 估算未配置（服务器上没有设置 API key）。可以用扫码、搜索、复用或手动记录。'
+                : ai === 'offline'
+                  ? '现在离线，AI 估算和扫码查询需要联网；搜索、复用和手动记录可以离线用。'
+                  : 'AI 估算暂时不可用，可以用扫码、搜索、复用或手动记录。'}
             </p>
           )}
           <div className="grid grid-cols-2 gap-2">
@@ -201,17 +297,30 @@ export function NewMealPage() {
             <Button size="lg" disabled={!aiReady} onClick={() => setMode('text')}>
               ✍️ 文字描述{aiLabel && <span className="text-xs text-slate-500">（{aiLabel}）</span>}
             </Button>
+            <Button size="lg" onClick={() => setMode('scan')}>
+              ▦ 扫条码
+            </Button>
+            <Button size="lg" disabled={!aiReady} onClick={() => setMode('label')}>
+              🏷 营养成分表{aiLabel && <span className="text-xs text-slate-500">（{aiLabel}）</span>}
+            </Button>
+            <Button size="lg" onClick={() => setMode('search')}>
+              🔍 搜索食物
+            </Button>
             <Button size="lg" onClick={() => setMode('reuse')}>
               ♻️ 复用
             </Button>
+            <Button size="lg" onClick={manual}>
+              手动填写
+            </Button>
           </div>
-          <Button block variant="ghost" onClick={manual}>
-            手动填写
-          </Button>
-          <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="hidden" aria-label="拍照" data-testid="photo-camera" onChange={(e) => onPhoto(e.target.files?.[0])} />
-          <input ref={albumRef} type="file" accept="image/*" className="hidden" aria-label="从相册选" data-testid="photo-album" onChange={(e) => onPhoto(e.target.files?.[0])} />
         </div>
       )}
+
+      {/* 文件选择框一直挂着：iOS 只能在点击时打开相机 */}
+      <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="hidden" aria-label="拍照" data-testid="photo-camera" onChange={(e) => onPhoto(e.target.files?.[0])} />
+      <input ref={albumRef} type="file" accept="image/*" className="hidden" aria-label="从相册选" data-testid="photo-album" onChange={(e) => onPhoto(e.target.files?.[0])} />
+      <input ref={labelCameraRef} type="file" accept="image/*" capture="environment" className="hidden" aria-label="拍营养成分表" data-testid="label-camera" onChange={(e) => onLabelPhoto(e.target.files?.[0])} />
+      <input ref={labelAlbumRef} type="file" accept="image/*" className="hidden" aria-label="从相册选营养成分表" data-testid="label-album" onChange={(e) => onLabelPhoto(e.target.files?.[0])} />
 
       {mode === 'text' && (
         <Card className="space-y-3">
@@ -230,7 +339,7 @@ export function NewMealPage() {
             variant="primary"
             size="lg"
             block
-            disabled={!text.trim()}
+            disabled={!text.trim() || !aiReady}
             onClick={() => {
               lastInput.current = 'text';
               void runAi({ text: text.trim() });
@@ -238,10 +347,69 @@ export function NewMealPage() {
           >
             AI 估算
           </Button>
+          {!aiReady && ai !== 'checking' && <p className="text-sm text-slate-500">AI 估算{aiLabel}，可以返回用搜索或手动记录。</p>}
           <Button block variant="ghost" onClick={() => setMode('choose')}>
             返回
           </Button>
         </Card>
+      )}
+
+      {mode === 'scan' && <BarcodeScanner onCode={onCode} />}
+
+      {mode === 'label' && (
+        <Card className="space-y-3">
+          {scanMessage && (
+            <p className="rounded-xl bg-ball-soft p-3 text-sm text-ink" data-testid="scan-message">
+              {scanMessage}拍一下包装背面的营养成分表，保存后下次扫{pendingBarcode ? `这个条码（${pendingBarcode.code}）` : '同一条码'}会直接命中。
+            </p>
+          )}
+          <p className="text-sm text-slate-600">拍清楚包装上的「营养成分表」，AI 会读出数值让你核对。</p>
+          <div className="grid grid-cols-2 gap-2">
+            <Button size="lg" variant="primary" disabled={!aiReady} onClick={() => labelCameraRef.current?.click()}>
+              📷 拍营养成分表
+            </Button>
+            <Button size="lg" disabled={!aiReady} onClick={() => labelAlbumRef.current?.click()}>
+              🖼 从相册选
+            </Button>
+          </div>
+          {!aiReady && ai !== 'checking' && <p className="text-sm text-slate-500">AI {aiLabel}，读不了营养成分表。可以手动填写。</p>}
+          <Button block variant="ghost" onClick={manual}>
+            手动填写
+          </Button>
+        </Card>
+      )}
+
+      {mode === 'labelCheck' && label && (
+        <LabelForm
+          initial={label.reading}
+          note={label.note}
+          onBack={() => setMode('label')}
+          onConfirm={(food) => {
+            setPicked({ food: { ...food, extra: { ...food.extra, barcode: pendingBarcode?.code ?? null } }, source: 'label' });
+            setMode('amount');
+          }}
+        />
+      )}
+
+      {mode === 'amount' && picked && <FoodAmount food={picked.food} source={picked.source} onAdd={addPicked} onBack={() => setMode('choose')} />}
+
+      {mode === 'search' && (
+        <FoodSearch
+          onPick={(food) => {
+            setPicked({ food, source: 'search' });
+            setMode('amount');
+          }}
+          onAiEstimate={
+            aiReady
+              ? (q) => {
+                  setText(q);
+                  lastInput.current = 'text';
+                  void runAi({ text: q });
+                }
+              : undefined
+          }
+          onManual={(q) => confirmWith([toItem({ name: q }, 'manual')], 'manual')}
+        />
       )}
 
       {mode === 'reuse' && <ReuseList date={date} onPick={(m) => confirmWith(m.items.map((i) => ({ ...i, id: newId(), source: 'reuse' as const })), 'reuse', { thumbnail: m.thumbnail })} onBack={() => setMode('choose')} />}
@@ -255,12 +423,14 @@ function ReuseList({ date, onPick, onBack }: { date: string; onPick: (m: Meal) =
     if (!meals) return [];
     const seen = new Set<string>();
     const sorted = [...meals.filter((m) => m.isFavorite), ...meals.filter((m) => !m.isFavorite)];
-    return sorted.filter((m) => {
-      const key = m.items.map((i) => `${i.name}|${i.servings}|${i.kcal}`).join(';');
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    }).slice(0, 40);
+    return sorted
+      .filter((m) => {
+        const key = m.items.map((i) => `${i.name}|${i.servings}|${i.kcal}`).join(';');
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .slice(0, 40);
   }, [meals]);
   return (
     <section className="space-y-2">
@@ -308,18 +478,22 @@ export function EditMealPage() {
   const back = () => navigate(`/diet/${meal.date}`, { replace: true });
   // 从列表点进来的返回上一页；直接打开链接的（没有上一页）回到那天的饮食页
   const canGoBack = ((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0;
-  return <MealEditor initial={{ ...meal }} onSaved={() => (canGoBack ? navigate(-1) : back())} onCancel={back} />;
+  return <MealEditor initial={{ ...meal, extras: {} }} onSaved={() => (canGoBack ? navigate(-1) : back())} onCancel={back} />;
 }
 
 // ---------------------------------------------------------------- 确认 / 编辑页
 
 const CONFIDENCE_LABEL = { high: '高', medium: '中', low: '低' } as const;
+const SOURCE_LABEL: Record<FoodSource, string> = { photo: '拍照', text: '文字', barcode: '扫码', label: '营养成分表', search: '搜索', reuse: '复用', manual: '手动' };
 
 function MealEditor({ initial, isNew, onSaved, onCancel }: { initial: Draft; isNew?: boolean; onSaved: () => void; onCancel: () => void }) {
   const [date, setDate] = useState(initial.date);
   const [mealType, setMealType] = useState<MealType>(initial.mealType);
   const [items, setItems] = useState<FoodItem[]>(initial.items);
+  const [extras, setExtras] = useState<Record<string, LibraryExtra>>(initial.extras);
   const [favorite, setFavorite] = useState(initial.isFavorite);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [picked, setPicked] = useState<PickableFood | null>(null);
   const totals = itemTotals(items);
   const valid = items.length > 0 && items.every((i) => i.name.trim());
 
@@ -327,8 +501,7 @@ function MealEditor({ initial, isNew, onSaved, onCancel }: { initial: Draft; isN
 
   async function save() {
     if (!valid) return;
-    await saveMeal({
-      id: initial.id,
+    const meal = {
       date,
       mealType,
       items: items.map((i) => ({ ...i, name: i.name.trim(), portion: i.portion.trim() })),
@@ -336,9 +509,13 @@ function MealEditor({ initial, isNew, onSaved, onCancel }: { initial: Draft; isN
       isFavorite: favorite,
       thumbnail: initial.thumbnail,
       note: initial.note,
-    });
+    };
+    if (isNew) await saveNewMealWithLibrary(meal, extras);
+    else await saveMeal({ ...meal, id: initial.id });
     onSaved();
   }
+
+  const aiSourced = isNew && (initial.source === 'photo' || initial.source === 'text');
 
   return (
     <main className="space-y-4 px-4 pt-safe pb-28">
@@ -352,7 +529,7 @@ function MealEditor({ initial, isNew, onSaved, onCancel }: { initial: Draft; isN
         </button>
       </header>
 
-      {isNew && initial.source !== 'manual' && initial.source !== 'reuse' && <p className="rounded-xl bg-accent-soft/60 p-3 text-sm text-ink">AI 估算结果，确认或修改后才会保存。{initial.note}</p>}
+      {aiSourced && <p className="rounded-xl bg-accent-soft/60 p-3 text-sm text-ink">AI 估算结果，确认或修改后才会保存。{initial.note}</p>}
 
       <div className="grid grid-cols-[1fr_auto] items-end gap-2">
         <Field label="餐次">
@@ -367,7 +544,7 @@ function MealEditor({ initial, isNew, onSaved, onCancel }: { initial: Draft; isN
       <ul className="space-y-3">
         {items.map((item, idx) => (
           <li key={item.id}>
-            <Card className="space-y-2" >
+            <Card className="space-y-2">
               <div className="flex items-center gap-2" data-testid="food-item">
                 <input
                   value={item.name}
@@ -408,31 +585,40 @@ function MealEditor({ initial, isNew, onSaved, onCancel }: { initial: Draft; isN
                     ['carbsG', '碳水', 'g'],
                     ['fatG', '脂肪', 'g'],
                   ] as const
-                ).map(([key, label, unit]) => (
+                ).map(([key, lab, unit]) => (
                   <label key={key} className="block">
                     <span className="mb-0.5 block text-[11px] text-slate-500">
-                      {label}（{unit}）
+                      {lab}（{unit}）
                     </span>
                     <input
                       type="number"
                       inputMode="decimal"
                       min={0}
                       value={Number.isFinite(item[key]) ? item[key] : 0}
-                      aria-label={`第 ${idx + 1} 项${label}`}
+                      aria-label={`第 ${idx + 1} 项${lab}`}
                       onChange={(e) => update(item.id, { [key]: Math.max(0, Number(e.target.value) || 0) })}
                       className="min-h-11 w-full rounded-lg bg-white px-2 text-sm font-semibold tabular-nums ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-accent"
                     />
                   </label>
                 ))}
               </div>
-              {item.confidence && <p className="text-xs text-slate-500">AI 估算可信度：{CONFIDENCE_LABEL[item.confidence]}</p>}
+              <p className="text-xs text-slate-500">
+                {SOURCE_LABEL[item.source]}
+                {item.grams !== null && ` · 约 ${item.grams} g`}
+                {item.confidence && ` · AI 估算可信度：${CONFIDENCE_LABEL[item.confidence]}`}
+              </p>
             </Card>
           </li>
         ))}
       </ul>
-      <Button block variant="outline" onClick={() => setItems((l) => [...l, toItem({ name: '' }, 'manual')])}>
-        + 添加一项
-      </Button>
+      <div className="grid grid-cols-2 gap-2">
+        <Button variant="outline" onClick={() => setSearchOpen(true)}>
+          🔍 搜索添加
+        </Button>
+        <Button variant="outline" onClick={() => setItems((l) => [...l, toItem({ name: '' }, 'manual')])}>
+          + 手动添加
+        </Button>
+      </div>
 
       {!isNew && initial.id && (
         <Button
@@ -448,6 +634,31 @@ function MealEditor({ initial, isNew, onSaved, onCancel }: { initial: Draft; isN
         </Button>
       )}
 
+      <Sheet
+        open={searchOpen}
+        onClose={() => {
+          setSearchOpen(false);
+          setPicked(null);
+        }}
+        title={picked ? '吃了多少' : '搜索添加'}
+      >
+        {picked ? (
+          <FoodAmount
+            food={picked}
+            source="search"
+            onBack={() => setPicked(null)}
+            onAdd={(item, extra) => {
+              setItems((l) => [...l, item]);
+              if (extra) setExtras((x) => ({ ...x, [item.id]: extra }));
+              setPicked(null);
+              setSearchOpen(false);
+            }}
+          />
+        ) : (
+          <FoodSearch onPick={setPicked} autoFocus={false} onManual={(q) => (setItems((l) => [...l, toItem({ name: q }, 'manual')]), setSearchOpen(false))} />
+        )}
+      </Sheet>
+
       <div className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-md items-center gap-3 px-4 py-2">
           <div className="flex-1 text-sm tabular-nums" data-testid="meal-total">
@@ -462,3 +673,4 @@ function MealEditor({ initial, isNew, onSaved, onCancel }: { initial: Draft; isN
     </main>
   );
 }
+

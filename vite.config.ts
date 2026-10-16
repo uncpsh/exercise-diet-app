@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 /**
- * 本地开发时把 /api/estimate-food 交给 api/estimate-food.ts 处理（线上由 Vercel Function 处理）。
+ * 本地开发时把 /api/xxx 交给 api/xxx.ts 处理（线上由 Vercel Function 处理）。
  * key 从 .env.local 的 ANTHROPIC_* 读，只在 Node 端使用；前端只能看到 VITE_ 开头的变量。
  */
 function localApi(): Plugin {
@@ -13,9 +13,10 @@ function localApi(): Plugin {
     name: 'local-api',
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
-        if (!req.url?.startsWith('/api/estimate-food')) return next();
+        const name = /^\/api\/([a-z-]+)(?:[?/]|$)/.exec(req.url ?? '')?.[1];
+        if (!name) return next();
         try {
-          const mod = (await server.ssrLoadModule('/api/estimate-food.ts')) as Record<string, ((r: Request) => Response | Promise<Response>) | undefined>;
+          const mod = (await server.ssrLoadModule(`/api/${name}.ts`)) as Record<string, ((r: Request) => Response | Promise<Response>) | undefined>;
           const method = req.method ?? 'GET';
           const fn = mod[method];
           if (!fn) {
@@ -43,7 +44,7 @@ function localApi(): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  Object.assign(process.env, loadEnv(mode, process.cwd(), 'ANTHROPIC_'));
+  Object.assign(process.env, loadEnv(mode, process.cwd(), ['ANTHROPIC_', 'OFF_', 'SYNC_', 'KV_', 'UPSTASH_']));
   return {
     plugins: [
       react(),

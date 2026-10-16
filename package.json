@@ -10,10 +10,13 @@
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && vite build",
     "preview": "vite preview",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "foods:build": "tsx scripts/foods/build-foods.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "0.131.0",
+    "@zxing/browser": "0.2.1",
+    "@zxing/library": "0.23.0",
     "dexie": "4.4.6",
     "dexie-react-hooks": "4.4.0",
     "react": "19.3.0",
@@ -29,6 +32,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.1.1",
     "fake-indexeddb": "6.2.5",
+    "pinyin-pro": "3.29.4",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.15",
     "typescript": "6.0.3",

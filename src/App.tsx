@@ -96,7 +96,8 @@ export default function App() {
       </div>
       {!inSession && (
         <>
-          <BasketballFab />
+          {/* 饮食页底部有自己的快捷栏，不放篮球按钮 */}
+          {!location.pathname.startsWith('/diet') && <BasketballFab />}
           <BottomNav />
         </>
       )}

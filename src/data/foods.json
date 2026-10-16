@@ -1,0 +1,5153 @@
+{
+ "version": 1,
+ "source": "USDA FoodData Central，SR Legacy（2018-04）：https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip；USDA 没有的中式食物用《中国食物成分表》常见值，已在条目里注明",
+ "generatedAt": "2026-10-16",
+ "foods": [
+  {
+   "id": "chicken-breast",
+   "name": "鸡胸肉",
+   "aliases": [
+    "鸡胸",
+    "鸡脯肉"
+   ],
+   "initials": [
+    "jxr",
+    "jx",
+    "jpr"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 120,
+   "proteinG": 22.5,
+   "carbsG": 0,
+   "fatG": 2.6,
+   "servings": [
+    {
+     "label": "1 块",
+     "grams": 150
+    }
+   ],
+   "fdcId": 171077,
+   "note": "生重，去皮去骨"
+  },
+  {
+   "id": "chicken-breast-cooked",
+   "name": "鸡胸肉（熟）",
+   "aliases": [
+    "熟鸡胸",
+    "水煮鸡胸",
+    "烤鸡胸"
+   ],
+   "initials": [
+    "jxr",
+    "sjx",
+    "szjx",
+    "kjx"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 165,
+   "proteinG": 31,
+   "carbsG": 0,
+   "fatG": 3.6,
+   "servings": [
+    {
+     "label": "1 块",
+     "grams": 120
+    }
+   ],
+   "fdcId": 171477
+  },
+  {
+   "id": "chicken-thigh",
+   "name": "鸡腿肉",
+   "aliases": [
+    "去皮鸡腿",
+    "鸡腿"
+   ],
+   "initials": [
+    "jtr",
+    "qpjt",
+    "jt"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 121,
+   "proteinG": 19.7,
+   "carbsG": 0,
+   "fatG": 4.1,
+   "servings": [
+    {
+     "label": "1 只去骨",
+     "grams": 100
+    }
+   ],
+   "fdcId": 173627,
+   "note": "生重，去皮去骨"
+  },
+  {
+   "id": "chicken-wing",
+   "name": "鸡翅",
+   "aliases": [
+    "鸡翅中",
+    "鸡翅膀"
+   ],
+   "initials": [
+    "jc",
+    "jcz",
+    "jcb"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 191,
+   "proteinG": 17.5,
+   "carbsG": 0,
+   "fatG": 12.8,
+   "servings": [
+    {
+     "label": "1 个（可食部分）",
+     "grams": 30
+    }
+   ],
+   "fdcId": 172390,
+   "note": "生重，带皮"
+  },
+  {
+   "id": "chicken-drumstick",
+   "name": "鸡腿（带皮）",
+   "aliases": [
+    "琵琶腿",
+    "小鸡腿"
+   ],
+   "initials": [
+    "jt",
+    "ppt",
+    "xjt"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 161,
+   "proteinG": 18.1,
+   "carbsG": 0.1,
+   "fatG": 9.2,
+   "servings": [
+    {
+     "label": "1 只（可食部分）",
+     "grams": 70
+    }
+   ],
+   "fdcId": 172373
+  },
+  {
+   "id": "chicken-liver",
+   "name": "鸡肝",
+   "aliases": [],
+   "initials": [
+    "jg"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 119,
+   "proteinG": 16.9,
+   "carbsG": 0.7,
+   "fatG": 4.8,
+   "servings": [],
+   "fdcId": 171060
+  },
+  {
+   "id": "duck",
+   "name": "鸭肉",
+   "aliases": [
+    "鸭子"
+   ],
+   "initials": [
+    "yr",
+    "yz"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 135,
+   "proteinG": 18.3,
+   "carbsG": 0.9,
+   "fatG": 6,
+   "servings": [],
+   "fdcId": 172410
+  },
+  {
+   "id": "turkey-breast",
+   "name": "火鸡胸肉",
+   "aliases": [
+    "火鸡"
+   ],
+   "initials": [
+    "hjxr",
+    "hj"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 114,
+   "proteinG": 23.7,
+   "carbsG": 0.1,
+   "fatG": 1.5,
+   "servings": [],
+   "fdcId": 171098
+  },
+  {
+   "id": "beef-lean",
+   "name": "瘦牛肉",
+   "aliases": [
+    "牛肉",
+    "牛里脊",
+    "牛瘦肉"
+   ],
+   "initials": [
+    "snr",
+    "nr",
+    "nlj",
+    "nsr"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 116,
+   "proteinG": 23.4,
+   "carbsG": 0,
+   "fatG": 2.5,
+   "servings": [
+    {
+     "label": "1 份",
+     "grams": 100
+    }
+   ],
+   "fdcId": 171761,
+   "note": "生重"
+  },
+  {
+   "id": "beef-ground",
+   "name": "牛肉末",
+   "aliases": [
+    "牛肉馅",
+    "牛绞肉"
+   ],
+   "initials": [
+    "nrm",
+    "nrx",
+    "njr"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 176,
+   "proteinG": 20,
+   "carbsG": 0,
+   "fatG": 10,
+   "servings": [],
+   "fdcId": 174030
+  },
+  {
+   "id": "beef-brisket",
+   "name": "牛腩",
+   "aliases": [
+    "牛胸肉"
+   ],
+   "initials": [
+    "nn",
+    "nxr"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 165,
+   "proteinG": 20.3,
+   "carbsG": 0,
+   "fatG": 9.3,
+   "servings": [],
+   "fdcId": 168714
+  },
+  {
+   "id": "beef-steak",
+   "name": "牛排",
+   "aliases": [
+    "西冷",
+    "沙朗"
+   ],
+   "initials": [
+    "np",
+    "xl",
+    "sl"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 201,
+   "proteinG": 20.3,
+   "carbsG": 0,
+   "fatG": 12.7,
+   "servings": [
+    {
+     "label": "1 块",
+     "grams": 200
+    }
+   ],
+   "fdcId": 168726
+  },
+  {
+   "id": "beef-shank",
+   "name": "牛腱子",
+   "aliases": [
+    "牛腱",
+    "卤牛肉"
+   ],
+   "initials": [
+    "njz",
+    "nj",
+    "lnr"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 128,
+   "proteinG": 21.8,
+   "carbsG": 0,
+   "fatG": 3.9,
+   "servings": [],
+   "fdcId": 169441
+  },
+  {
+   "id": "beef-jerky",
+   "name": "牛肉干",
+   "aliases": [],
+   "initials": [
+    "nrg"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 410,
+   "proteinG": 33.2,
+   "carbsG": 11,
+   "fatG": 25.6,
+   "servings": [],
+   "fdcId": 167536
+  },
+  {
+   "id": "pork-tenderloin",
+   "name": "猪里脊",
+   "aliases": [
+    "里脊",
+    "猪瘦肉",
+    "瘦肉",
+    "猪肉"
+   ],
+   "initials": [
+    "zlj",
+    "lj",
+    "zsr",
+    "sr",
+    "zr"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 109,
+   "proteinG": 21,
+   "carbsG": 0,
+   "fatG": 2.2,
+   "servings": [
+    {
+     "label": "1 份",
+     "grams": 100
+    }
+   ],
+   "fdcId": 168249
+  },
+  {
+   "id": "pork-belly",
+   "name": "五花肉",
+   "aliases": [
+    "猪五花",
+    "肥肉"
+   ],
+   "initials": [
+    "whr",
+    "zwh",
+    "fr"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 518,
+   "proteinG": 9.3,
+   "carbsG": 0,
+   "fatG": 53,
+   "servings": [],
+   "fdcId": 167812
+  },
+  {
+   "id": "pork-ground",
+   "name": "猪肉末",
+   "aliases": [
+    "猪肉馅",
+    "肉末",
+    "肉馅"
+   ],
+   "initials": [
+    "zrm",
+    "zrx",
+    "rm",
+    "rx"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 263,
+   "proteinG": 16.9,
+   "carbsG": 0,
+   "fatG": 21.2,
+   "servings": [],
+   "fdcId": 167902
+  },
+  {
+   "id": "pork-ribs",
+   "name": "排骨",
+   "aliases": [
+    "猪排骨",
+    "肋排"
+   ],
+   "initials": [
+    "pg",
+    "zpg",
+    "lp"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 277,
+   "proteinG": 15.5,
+   "carbsG": 0,
+   "fatG": 23.4,
+   "servings": [],
+   "fdcId": 167853,
+   "note": "可食部分"
+  },
+  {
+   "id": "pork-liver",
+   "name": "猪肝",
+   "aliases": [],
+   "initials": [
+    "zg"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 134,
+   "proteinG": 21.4,
+   "carbsG": 2.5,
+   "fatG": 3.7,
+   "servings": [],
+   "fdcId": 167862
+  },
+  {
+   "id": "lamb",
+   "name": "羊肉",
+   "aliases": [
+    "羊腿肉",
+    "羊肉片"
+   ],
+   "initials": [
+    "yr",
+    "ytr",
+    "yrp"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 143,
+   "proteinG": 20.9,
+   "carbsG": 0,
+   "fatG": 5.9,
+   "servings": [],
+   "fdcId": 172491,
+   "note": "瘦肉，生重"
+  },
+  {
+   "id": "ham",
+   "name": "火腿",
+   "aliases": [
+    "火腿片"
+   ],
+   "initials": [
+    "ht",
+    "htp"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 164,
+   "proteinG": 16.6,
+   "carbsG": 3.6,
+   "fatG": 8.8,
+   "servings": [],
+   "fdcId": 173864
+  },
+  {
+   "id": "bacon",
+   "name": "培根",
+   "aliases": [],
+   "initials": [
+    "pg"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 468,
+   "proteinG": 33.9,
+   "carbsG": 1.7,
+   "fatG": 35.1,
+   "servings": [
+    {
+     "label": "1 片",
+     "grams": 8
+    }
+   ],
+   "fdcId": 168322
+  },
+  {
+   "id": "chinese-sausage",
+   "name": "香肠",
+   "aliases": [
+    "广式香肠",
+    "腊肠"
+   ],
+   "initials": [
+    "xc",
+    "gsxc",
+    "lc"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 508,
+   "proteinG": 24.1,
+   "carbsG": 11.2,
+   "fatG": 40.7,
+   "servings": [
+    {
+     "label": "1 根",
+     "grams": 40
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "luncheon-meat",
+   "name": "午餐肉",
+   "aliases": [],
+   "initials": [
+    "wcr"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 334,
+   "proteinG": 12.5,
+   "carbsG": 2.1,
+   "fatG": 30.3,
+   "servings": [],
+   "fdcId": 174571
+  },
+  {
+   "id": "hot-dog",
+   "name": "热狗肠",
+   "aliases": [
+    "火腿肠"
+   ],
+   "initials": [
+    "rgc",
+    "htc"
+   ],
+   "category": "meat",
+   "basis": "per100g",
+   "kcal": 315,
+   "proteinG": 11.7,
+   "carbsG": 3,
+   "fatG": 28.1,
+   "servings": [
+    {
+     "label": "1 根",
+     "grams": 50
+    }
+   ],
+   "fdcId": 173862
+  },
+  {
+   "id": "shrimp",
+   "name": "虾",
+   "aliases": [
+    "虾仁",
+    "基围虾",
+    "大虾"
+   ],
+   "initials": [
+    "x",
+    "xr",
+    "jwx",
+    "dx"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 85,
+   "proteinG": 20.1,
+   "carbsG": 0,
+   "fatG": 0.5,
+   "servings": [
+    {
+     "label": "10 只虾仁",
+     "grams": 80
+    }
+   ],
+   "fdcId": 175179
+  },
+  {
+   "id": "salmon",
+   "name": "三文鱼",
+   "aliases": [
+    "鲑鱼"
+   ],
+   "initials": [
+    "swy",
+    "gy"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 208,
+   "proteinG": 20.4,
+   "carbsG": 0,
+   "fatG": 13.4,
+   "servings": [
+    {
+     "label": "1 块",
+     "grams": 120
+    }
+   ],
+   "fdcId": 175167
+  },
+  {
+   "id": "cod",
+   "name": "鳕鱼",
+   "aliases": [],
+   "initials": [
+    "xy"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 82,
+   "proteinG": 17.8,
+   "carbsG": 0,
+   "fatG": 0.7,
+   "servings": [],
+   "fdcId": 171955
+  },
+  {
+   "id": "tuna-canned",
+   "name": "金枪鱼罐头（水浸）",
+   "aliases": [
+    "金枪鱼",
+    "吞拿鱼"
+   ],
+   "initials": [
+    "jqygt",
+    "jqy",
+    "tny"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 86,
+   "proteinG": 19.4,
+   "carbsG": 0,
+   "fatG": 1,
+   "servings": [
+    {
+     "label": "1 罐（沥干）",
+     "grams": 120
+    }
+   ],
+   "fdcId": 173709
+  },
+  {
+   "id": "tilapia",
+   "name": "罗非鱼",
+   "aliases": [
+    "非洲鲫鱼"
+   ],
+   "initials": [
+    "lfy",
+    "fzjy"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 96,
+   "proteinG": 20.1,
+   "carbsG": 0,
+   "fatG": 1.7,
+   "servings": [],
+   "fdcId": 175176
+  },
+  {
+   "id": "sea-bass",
+   "name": "鲈鱼",
+   "aliases": [],
+   "initials": [
+    "ly"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 97,
+   "proteinG": 18.4,
+   "carbsG": 0,
+   "fatG": 2,
+   "servings": [],
+   "fdcId": 175142
+  },
+  {
+   "id": "carp",
+   "name": "鲤鱼",
+   "aliases": [
+    "草鱼",
+    "鲫鱼"
+   ],
+   "initials": [
+    "ly",
+    "cy",
+    "jy"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 127,
+   "proteinG": 17.8,
+   "carbsG": 0,
+   "fatG": 5.6,
+   "servings": [],
+   "fdcId": 171952,
+   "note": "草鱼、鲫鱼按鲤鱼近似"
+  },
+  {
+   "id": "sole",
+   "name": "龙利鱼",
+   "aliases": [
+    "比目鱼"
+   ],
+   "initials": [
+    "lly",
+    "bmy"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 70,
+   "proteinG": 12.4,
+   "carbsG": 0,
+   "fatG": 1.9,
+   "servings": [],
+   "fdcId": 174196
+  },
+  {
+   "id": "mackerel",
+   "name": "鲭鱼",
+   "aliases": [
+    "青花鱼",
+    "鲅鱼"
+   ],
+   "initials": [
+    "qy",
+    "qhy",
+    "by"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 205,
+   "proteinG": 18.6,
+   "carbsG": 0,
+   "fatG": 13.9,
+   "servings": [],
+   "fdcId": 175119
+  },
+  {
+   "id": "eel",
+   "name": "鳗鱼",
+   "aliases": [],
+   "initials": [
+    "my"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 184,
+   "proteinG": 18.4,
+   "carbsG": 0,
+   "fatG": 11.7,
+   "servings": [],
+   "fdcId": 174193
+  },
+  {
+   "id": "squid",
+   "name": "鱿鱼",
+   "aliases": [
+    "墨鱼"
+   ],
+   "initials": [
+    "yy",
+    "my"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 92,
+   "proteinG": 15.6,
+   "carbsG": 3.1,
+   "fatG": 1.4,
+   "servings": [],
+   "fdcId": 174223
+  },
+  {
+   "id": "scallop",
+   "name": "扇贝",
+   "aliases": [
+    "带子",
+    "扇贝肉"
+   ],
+   "initials": [
+    "sb",
+    "dz",
+    "sbr"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 69,
+   "proteinG": 12.1,
+   "carbsG": 3.2,
+   "fatG": 0.5,
+   "servings": [],
+   "fdcId": 174220
+  },
+  {
+   "id": "clam",
+   "name": "蛤蜊",
+   "aliases": [
+    "花甲",
+    "蛤"
+   ],
+   "initials": [
+    "gl",
+    "hj",
+    "h"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 86,
+   "proteinG": 14.7,
+   "carbsG": 3.6,
+   "fatG": 1,
+   "servings": [],
+   "fdcId": 174214
+  },
+  {
+   "id": "oyster",
+   "name": "生蚝",
+   "aliases": [
+    "牡蛎",
+    "蚝"
+   ],
+   "initials": [
+    "sh",
+    "ml",
+    "h"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 51,
+   "proteinG": 5.7,
+   "carbsG": 2.7,
+   "fatG": 1.7,
+   "servings": [],
+   "fdcId": 171978
+  },
+  {
+   "id": "crab",
+   "name": "螃蟹",
+   "aliases": [
+    "蟹肉",
+    "蟹"
+   ],
+   "initials": [
+    "px",
+    "xr",
+    "x"
+   ],
+   "category": "seafood",
+   "basis": "per100g",
+   "kcal": 87,
+   "proteinG": 18.1,
+   "carbsG": 0,
+   "fatG": 1.1,
+   "servings": [],
+   "fdcId": 174204
+  },
+  {
+   "id": "egg",
+   "name": "鸡蛋",
+   "aliases": [
+    "蛋",
+    "生鸡蛋",
+    "荷包蛋",
+    "蒸蛋"
+   ],
+   "initials": [
+    "jd",
+    "d",
+    "sjd",
+    "hbd",
+    "zd"
+   ],
+   "category": "egg",
+   "basis": "per100g",
+   "kcal": 143,
+   "proteinG": 12.6,
+   "carbsG": 0.7,
+   "fatG": 9.5,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 50
+    }
+   ],
+   "fdcId": 171287
+  },
+  {
+   "id": "egg-boiled",
+   "name": "水煮蛋",
+   "aliases": [
+    "煮鸡蛋",
+    "白煮蛋"
+   ],
+   "initials": [
+    "szd",
+    "zjd",
+    "bzd"
+   ],
+   "category": "egg",
+   "basis": "per100g",
+   "kcal": 155,
+   "proteinG": 12.6,
+   "carbsG": 1.1,
+   "fatG": 10.6,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 50
+    }
+   ],
+   "fdcId": 173424
+  },
+  {
+   "id": "egg-fried",
+   "name": "煎蛋",
+   "aliases": [
+    "荷包蛋（煎）"
+   ],
+   "initials": [
+    "jd",
+    "hbd"
+   ],
+   "category": "egg",
+   "basis": "per100g",
+   "kcal": 196,
+   "proteinG": 13.6,
+   "carbsG": 0.8,
+   "fatG": 14.8,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 46
+    }
+   ],
+   "fdcId": 173423
+  },
+  {
+   "id": "egg-white",
+   "name": "蛋白",
+   "aliases": [
+    "鸡蛋白",
+    "蛋清"
+   ],
+   "initials": [
+    "db",
+    "jdb",
+    "dq"
+   ],
+   "category": "egg",
+   "basis": "per100g",
+   "kcal": 52,
+   "proteinG": 10.9,
+   "carbsG": 0.7,
+   "fatG": 0.2,
+   "servings": [
+    {
+     "label": "1 个蛋的蛋白",
+     "grams": 33
+    }
+   ],
+   "fdcId": 172183
+  },
+  {
+   "id": "egg-yolk",
+   "name": "蛋黄",
+   "aliases": [
+    "鸡蛋黄"
+   ],
+   "initials": [
+    "dh",
+    "jdh"
+   ],
+   "category": "egg",
+   "basis": "per100g",
+   "kcal": 322,
+   "proteinG": 15.9,
+   "carbsG": 3.6,
+   "fatG": 26.5,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 17
+    }
+   ],
+   "fdcId": 172184
+  },
+  {
+   "id": "duck-egg",
+   "name": "鸭蛋",
+   "aliases": [],
+   "initials": [
+    "yd"
+   ],
+   "category": "egg",
+   "basis": "per100g",
+   "kcal": 185,
+   "proteinG": 12.8,
+   "carbsG": 1.5,
+   "fatG": 13.8,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 70
+    }
+   ],
+   "fdcId": 172189
+  },
+  {
+   "id": "quail-egg",
+   "name": "鹌鹑蛋",
+   "aliases": [],
+   "initials": [
+    "acd"
+   ],
+   "category": "egg",
+   "basis": "per100g",
+   "kcal": 158,
+   "proteinG": 13,
+   "carbsG": 0.4,
+   "fatG": 11.1,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 9
+    }
+   ],
+   "fdcId": 172191
+  },
+  {
+   "id": "salted-duck-egg",
+   "name": "咸鸭蛋",
+   "aliases": [],
+   "initials": [
+    "xyd"
+   ],
+   "category": "egg",
+   "basis": "per100g",
+   "kcal": 190,
+   "proteinG": 12.7,
+   "carbsG": 6.3,
+   "fatG": 12.7,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 60
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "milk-whole",
+   "name": "全脂牛奶",
+   "aliases": [
+    "牛奶",
+    "纯牛奶",
+    "鲜牛奶"
+   ],
+   "initials": [
+    "qznn",
+    "nn",
+    "cnn",
+    "xnn"
+   ],
+   "category": "dairy",
+   "basis": "per100g",
+   "kcal": 61,
+   "proteinG": 3.2,
+   "carbsG": 4.8,
+   "fatG": 3.3,
+   "servings": [
+    {
+     "label": "1 盒 250 ml",
+     "grams": 258
+    }
+   ],
+   "fdcId": 171265
+  },
+  {
+   "id": "milk-lowfat",
+   "name": "低脂牛奶",
+   "aliases": [],
+   "initials": [
+    "dznn"
+   ],
+   "category": "dairy",
+   "basis": "per100g",
+   "kcal": 42,
+   "proteinG": 3.4,
+   "carbsG": 5,
+   "fatG": 1,
+   "servings": [
+    {
+     "label": "1 盒 250 ml",
+     "grams": 258
+    }
+   ],
+   "fdcId": 170872
+  },
+  {
+   "id": "milk-skim",
+   "name": "脱脂牛奶",
+   "aliases": [],
+   "initials": [
+    "tznn"
+   ],
+   "category": "dairy",
+   "basis": "per100g",
+   "kcal": 34,
+   "proteinG": 3.4,
+   "carbsG": 5,
+   "fatG": 0.1,
+   "servings": [
+    {
+     "label": "1 盒 250 ml",
+     "grams": 258
+    }
+   ],
+   "fdcId": 171269
+  },
+  {
+   "id": "yogurt-plain",
+   "name": "原味酸奶",
+   "aliases": [
+    "酸奶",
+    "酸牛奶"
+   ],
+   "initials": [
+    "ywsn",
+    "sn",
+    "snn"
+   ],
+   "category": "dairy",
+   "basis": "per100g",
+   "kcal": 61,
+   "proteinG": 3.5,
+   "carbsG": 4.7,
+   "fatG": 3.3,
+   "servings": [
+    {
+     "label": "1 杯",
+     "grams": 200
+    }
+   ],
+   "fdcId": 171284
+  },
+  {
+   "id": "greek-yogurt",
+   "name": "希腊酸奶",
+   "aliases": [
+    "无糖希腊酸奶"
+   ],
+   "initials": [
+    "xlsn",
+    "wtxlsn"
+   ],
+   "category": "dairy",
+   "basis": "per100g",
+   "kcal": 59,
+   "proteinG": 10.2,
+   "carbsG": 3.6,
+   "fatG": 0.4,
+   "servings": [
+    {
+     "label": "1 杯",
+     "grams": 170
+    }
+   ],
+   "fdcId": 170894,
+   "note": "脱脂"
+  },
+  {
+   "id": "cheese-slice",
+   "name": "芝士片",
+   "aliases": [
+    "奶酪片",
+    "芝士"
+   ],
+   "initials": [
+    "zsp",
+    "nlp",
+    "zs"
+   ],
+   "category": "dairy",
+   "basis": "per100g",
+   "kcal": 366,
+   "proteinG": 18.1,
+   "carbsG": 4.8,
+   "fatG": 30.7,
+   "servings": [
+    {
+     "label": "1 片",
+     "grams": 20
+    }
+   ],
+   "fdcId": 170853
+  },
+  {
+   "id": "cheddar",
+   "name": "切达奶酪",
+   "aliases": [
+    "奶酪"
+   ],
+   "initials": [
+    "qdnl",
+    "nl"
+   ],
+   "category": "dairy",
+   "basis": "per100g",
+   "kcal": 403,
+   "proteinG": 22.9,
+   "carbsG": 3.4,
+   "fatG": 33.3,
+   "servings": [],
+   "fdcId": 173414
+  },
+  {
+   "id": "mozzarella",
+   "name": "马苏里拉奶酪",
+   "aliases": [
+    "马苏里拉"
+   ],
+   "initials": [
+    "msllnl",
+    "msll"
+   ],
+   "category": "dairy",
+   "basis": "per100g",
+   "kcal": 299,
+   "proteinG": 22.2,
+   "carbsG": 2.4,
+   "fatG": 22.1,
+   "servings": [],
+   "fdcId": 170845
+  },
+  {
+   "id": "milk-powder",
+   "name": "全脂奶粉",
+   "aliases": [
+    "奶粉"
+   ],
+   "initials": [
+    "qznf",
+    "nf"
+   ],
+   "category": "dairy",
+   "basis": "per100g",
+   "kcal": 496,
+   "proteinG": 26.3,
+   "carbsG": 38.4,
+   "fatG": 26.7,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 25
+    }
+   ],
+   "fdcId": 170876
+  },
+  {
+   "id": "cream",
+   "name": "淡奶油",
+   "aliases": [
+    "稀奶油",
+    "鲜奶油"
+   ],
+   "initials": [
+    "dny",
+    "xny"
+   ],
+   "category": "dairy",
+   "basis": "per100g",
+   "kcal": 340,
+   "proteinG": 2.8,
+   "carbsG": 2.8,
+   "fatG": 36.1,
+   "servings": [],
+   "fdcId": 170859
+  },
+  {
+   "id": "ice-cream",
+   "name": "冰淇淋",
+   "aliases": [
+    "雪糕"
+   ],
+   "initials": [
+    "bql",
+    "xg"
+   ],
+   "category": "dairy",
+   "basis": "per100g",
+   "kcal": 207,
+   "proteinG": 3.5,
+   "carbsG": 23.6,
+   "fatG": 11,
+   "servings": [
+    {
+     "label": "1 个球",
+     "grams": 70
+    }
+   ],
+   "fdcId": 167575
+  },
+  {
+   "id": "tofu-firm",
+   "name": "北豆腐",
+   "aliases": [
+    "老豆腐",
+    "豆腐"
+   ],
+   "initials": [
+    "bdf",
+    "ldf",
+    "df"
+   ],
+   "category": "soy",
+   "basis": "per100g",
+   "kcal": 144,
+   "proteinG": 17.3,
+   "carbsG": 2.8,
+   "fatG": 8.7,
+   "servings": [
+    {
+     "label": "1 块",
+     "grams": 150
+    }
+   ],
+   "fdcId": 172475
+  },
+  {
+   "id": "tofu-soft",
+   "name": "嫩豆腐",
+   "aliases": [
+    "南豆腐",
+    "内酯豆腐"
+   ],
+   "initials": [
+    "ndf",
+    "nzdf"
+   ],
+   "category": "soy",
+   "basis": "per100g",
+   "kcal": 61,
+   "proteinG": 7.2,
+   "carbsG": 1.2,
+   "fatG": 3.7,
+   "servings": [],
+   "fdcId": 172449
+  },
+  {
+   "id": "tofu-fried",
+   "name": "油豆腐",
+   "aliases": [
+    "豆腐泡"
+   ],
+   "initials": [
+    "ydf",
+    "dfp"
+   ],
+   "category": "soy",
+   "basis": "per100g",
+   "kcal": 270,
+   "proteinG": 18.8,
+   "carbsG": 8.9,
+   "fatG": 20.2,
+   "servings": [],
+   "fdcId": 172451
+  },
+  {
+   "id": "dried-tofu",
+   "name": "豆腐干",
+   "aliases": [
+    "豆干",
+    "香干"
+   ],
+   "initials": [
+    "dfg",
+    "dg",
+    "xg"
+   ],
+   "category": "soy",
+   "basis": "per100g",
+   "kcal": 142,
+   "proteinG": 16.2,
+   "carbsG": 4,
+   "fatG": 7,
+   "servings": [],
+   "fdcId": null,
+   "note": "通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "yuba",
+   "name": "腐竹",
+   "aliases": [
+    "豆腐皮",
+    "千张"
+   ],
+   "initials": [
+    "fz",
+    "dfp",
+    "qz"
+   ],
+   "category": "soy",
+   "basis": "per100g",
+   "kcal": 461,
+   "proteinG": 44.6,
+   "carbsG": 22.3,
+   "fatG": 21.7,
+   "servings": [],
+   "fdcId": null,
+   "note": "干重；通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "soymilk",
+   "name": "豆浆",
+   "aliases": [
+    "无糖豆浆",
+    "豆奶"
+   ],
+   "initials": [
+    "dj",
+    "wtdj",
+    "dn"
+   ],
+   "category": "soy",
+   "basis": "per100g",
+   "kcal": 54,
+   "proteinG": 3.3,
+   "carbsG": 6.3,
+   "fatG": 1.8,
+   "servings": [
+    {
+     "label": "1 杯 250 ml",
+     "grams": 250
+    }
+   ],
+   "fdcId": 172446
+  },
+  {
+   "id": "soybeans",
+   "name": "黄豆",
+   "aliases": [
+    "大豆"
+   ],
+   "initials": [
+    "hd",
+    "dd"
+   ],
+   "category": "soy",
+   "basis": "per100g",
+   "kcal": 446,
+   "proteinG": 36.5,
+   "carbsG": 30.2,
+   "fatG": 19.9,
+   "servings": [],
+   "fdcId": 174270,
+   "note": "干重"
+  },
+  {
+   "id": "edamame",
+   "name": "毛豆",
+   "aliases": [],
+   "initials": [
+    "md"
+   ],
+   "category": "soy",
+   "basis": "per100g",
+   "kcal": 121,
+   "proteinG": 11.9,
+   "carbsG": 8.9,
+   "fatG": 5.2,
+   "servings": [],
+   "fdcId": 168411
+  },
+  {
+   "id": "natto",
+   "name": "纳豆",
+   "aliases": [],
+   "initials": [
+    "nd"
+   ],
+   "category": "soy",
+   "basis": "per100g",
+   "kcal": 211,
+   "proteinG": 19.4,
+   "carbsG": 12.7,
+   "fatG": 11,
+   "servings": [
+    {
+     "label": "1 盒",
+     "grams": 50
+    }
+   ],
+   "fdcId": 172443
+  },
+  {
+   "id": "soybean-sprouts",
+   "name": "黄豆芽",
+   "aliases": [],
+   "initials": [
+    "hdy"
+   ],
+   "category": "soy",
+   "basis": "per100g",
+   "kcal": 44,
+   "proteinG": 4.5,
+   "carbsG": 4.5,
+   "fatG": 1.6,
+   "servings": [],
+   "fdcId": null,
+   "note": "通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "rice-cooked",
+   "name": "米饭",
+   "aliases": [
+    "白米饭",
+    "大米饭",
+    "饭"
+   ],
+   "initials": [
+    "mf",
+    "bmf",
+    "dmf",
+    "f"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 130,
+   "proteinG": 2.7,
+   "carbsG": 28.2,
+   "fatG": 0.3,
+   "servings": [
+    {
+     "label": "1 碗",
+     "grams": 200
+    },
+    {
+     "label": "1 小碗",
+     "grams": 150
+    }
+   ],
+   "fdcId": 168878,
+   "note": "熟重"
+  },
+  {
+   "id": "brown-rice-cooked",
+   "name": "糙米饭",
+   "aliases": [
+    "糙米"
+   ],
+   "initials": [
+    "cmf",
+    "cm"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 123,
+   "proteinG": 2.7,
+   "carbsG": 25.6,
+   "fatG": 1,
+   "servings": [
+    {
+     "label": "1 碗",
+     "grams": 200
+    }
+   ],
+   "fdcId": 169704,
+   "note": "熟重"
+  },
+  {
+   "id": "rice-raw",
+   "name": "大米（生）",
+   "aliases": [
+    "生米",
+    "大米"
+   ],
+   "initials": [
+    "dm",
+    "sm"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 365,
+   "proteinG": 7.1,
+   "carbsG": 80,
+   "fatG": 0.7,
+   "servings": [],
+   "fdcId": 168877,
+   "note": "生重，煮熟后约变 2.5 倍重"
+  },
+  {
+   "id": "glutinous-rice",
+   "name": "糯米饭",
+   "aliases": [
+    "糯米"
+   ],
+   "initials": [
+    "nmf",
+    "nm"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 97,
+   "proteinG": 2,
+   "carbsG": 21.1,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 169711,
+   "note": "熟重"
+  },
+  {
+   "id": "rice-porridge",
+   "name": "白粥",
+   "aliases": [
+    "大米粥",
+    "稀饭",
+    "粥"
+   ],
+   "initials": [
+    "bz",
+    "dmz",
+    "xf",
+    "z"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 46,
+   "proteinG": 1.1,
+   "carbsG": 9.9,
+   "fatG": 0.3,
+   "servings": [
+    {
+     "label": "1 碗",
+     "grams": 250
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "millet-cooked",
+   "name": "小米饭",
+   "aliases": [
+    "小米"
+   ],
+   "initials": [
+    "xmf",
+    "xm"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 119,
+   "proteinG": 3.5,
+   "carbsG": 23.7,
+   "fatG": 1,
+   "servings": [],
+   "fdcId": 168871,
+   "note": "熟重"
+  },
+  {
+   "id": "millet-porridge",
+   "name": "小米粥",
+   "aliases": [],
+   "initials": [
+    "xmz"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 46,
+   "proteinG": 1.4,
+   "carbsG": 8.4,
+   "fatG": 0.7,
+   "servings": [
+    {
+     "label": "1 碗",
+     "grams": 250
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "quinoa-cooked",
+   "name": "藜麦饭",
+   "aliases": [
+    "藜麦"
+   ],
+   "initials": [
+    "lmf",
+    "lm"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 120,
+   "proteinG": 4.4,
+   "carbsG": 21.3,
+   "fatG": 1.9,
+   "servings": [],
+   "fdcId": 168917,
+   "note": "熟重"
+  },
+  {
+   "id": "noodles-cooked",
+   "name": "面条（熟）",
+   "aliases": [
+    "面条",
+    "煮面",
+    "挂面",
+    "意面",
+    "意大利面"
+   ],
+   "initials": [
+    "mt",
+    "zm",
+    "gm",
+    "ym",
+    "ydlm"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 158,
+   "proteinG": 5.8,
+   "carbsG": 30.9,
+   "fatG": 0.9,
+   "servings": [
+    {
+     "label": "1 碗",
+     "grams": 250
+    }
+   ],
+   "fdcId": 169737,
+   "note": "熟重"
+  },
+  {
+   "id": "noodles-dry",
+   "name": "挂面（干）",
+   "aliases": [
+    "干面条",
+    "意面（干）"
+   ],
+   "initials": [
+    "gm",
+    "gmt",
+    "ym"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 371,
+   "proteinG": 13,
+   "carbsG": 74.7,
+   "fatG": 1.5,
+   "servings": [
+    {
+     "label": "1 把",
+     "grams": 100
+    }
+   ],
+   "fdcId": 169736,
+   "note": "干重"
+  },
+  {
+   "id": "egg-noodles-cooked",
+   "name": "鸡蛋面（熟）",
+   "aliases": [
+    "鸡蛋面"
+   ],
+   "initials": [
+    "jdm"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 138,
+   "proteinG": 4.5,
+   "carbsG": 25.2,
+   "fatG": 2.1,
+   "servings": [],
+   "fdcId": 169732
+  },
+  {
+   "id": "rice-noodles",
+   "name": "米粉（熟）",
+   "aliases": [
+    "米粉",
+    "米线",
+    "河粉",
+    "粿条"
+   ],
+   "initials": [
+    "mf",
+    "mx",
+    "hf",
+    "gt"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 108,
+   "proteinG": 1.8,
+   "carbsG": 24,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 168914,
+   "note": "熟重"
+  },
+  {
+   "id": "soba-cooked",
+   "name": "荞麦面（熟）",
+   "aliases": [
+    "荞麦面"
+   ],
+   "initials": [
+    "qmm"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 99,
+   "proteinG": 5.1,
+   "carbsG": 21.4,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 168907
+  },
+  {
+   "id": "cellophane-noodles",
+   "name": "粉丝（干）",
+   "aliases": [
+    "粉丝",
+    "粉条",
+    "龙口粉丝"
+   ],
+   "initials": [
+    "fs",
+    "ft",
+    "lkfs"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 351,
+   "proteinG": 0.2,
+   "carbsG": 86.1,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 174258,
+   "note": "干重"
+  },
+  {
+   "id": "instant-noodles",
+   "name": "方便面",
+   "aliases": [
+    "泡面"
+   ],
+   "initials": [
+    "fbm",
+    "pm"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 440,
+   "proteinG": 10.2,
+   "carbsG": 60.3,
+   "fatG": 17.6,
+   "servings": [
+    {
+     "label": "1 包",
+     "grams": 85
+    }
+   ],
+   "fdcId": 171177,
+   "note": "干重，含调料包"
+  },
+  {
+   "id": "steamed-bun",
+   "name": "馒头",
+   "aliases": [
+    "白馒头",
+    "花卷"
+   ],
+   "initials": [
+    "mt",
+    "bmt",
+    "hj"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 223,
+   "proteinG": 7,
+   "carbsG": 47,
+   "fatG": 1.1,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 100
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "baozi-pork",
+   "name": "肉包子",
+   "aliases": [
+    "包子",
+    "猪肉包"
+   ],
+   "initials": [
+    "rbz",
+    "bz",
+    "zrb"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 227,
+   "proteinG": 8.4,
+   "carbsG": 32.4,
+   "fatG": 7.1,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 80
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "dumplings-pork",
+   "name": "猪肉水饺",
+   "aliases": [
+    "饺子",
+    "水饺"
+   ],
+   "initials": [
+    "zrsj",
+    "jz",
+    "sj"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 240,
+   "proteinG": 9,
+   "carbsG": 28,
+   "fatG": 10,
+   "servings": [
+    {
+     "label": "10 个",
+     "grams": 250
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "youtiao",
+   "name": "油条",
+   "aliases": [],
+   "initials": [
+    "yt"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 388,
+   "proteinG": 6.9,
+   "carbsG": 51,
+   "fatG": 17.6,
+   "servings": [
+    {
+     "label": "1 根",
+     "grams": 60
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "white-bread",
+   "name": "白面包",
+   "aliases": [
+    "吐司",
+    "面包",
+    "切片面包"
+   ],
+   "initials": [
+    "bmb",
+    "ts",
+    "mb",
+    "qpmb"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 266,
+   "proteinG": 8.9,
+   "carbsG": 49.4,
+   "fatG": 3.3,
+   "servings": [
+    {
+     "label": "1 片",
+     "grams": 30
+    }
+   ],
+   "fdcId": 174924
+  },
+  {
+   "id": "whole-wheat-bread",
+   "name": "全麦面包",
+   "aliases": [
+    "全麦吐司"
+   ],
+   "initials": [
+    "qmmb",
+    "qmts"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 252,
+   "proteinG": 12.4,
+   "carbsG": 42.7,
+   "fatG": 3.5,
+   "servings": [
+    {
+     "label": "1 片",
+     "grams": 32
+    }
+   ],
+   "fdcId": 172688
+  },
+  {
+   "id": "baguette",
+   "name": "法棍",
+   "aliases": [
+    "法式面包"
+   ],
+   "initials": [
+    "fg",
+    "fsmb"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 272,
+   "proteinG": 10.8,
+   "carbsG": 51.9,
+   "fatG": 2.4,
+   "servings": [],
+   "fdcId": 172675
+  },
+  {
+   "id": "bagel",
+   "name": "贝果",
+   "aliases": [],
+   "initials": [
+    "bg"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 264,
+   "proteinG": 10.6,
+   "carbsG": 52.4,
+   "fatG": 1.3,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 100
+    }
+   ],
+   "fdcId": 174899
+  },
+  {
+   "id": "oats",
+   "name": "燕麦片",
+   "aliases": [
+    "燕麦",
+    "麦片",
+    "纯燕麦"
+   ],
+   "initials": [
+    "ymp",
+    "ym",
+    "mp",
+    "cym"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 379,
+   "proteinG": 13.2,
+   "carbsG": 67.7,
+   "fatG": 6.5,
+   "servings": [
+    {
+     "label": "1 份",
+     "grams": 40
+    }
+   ],
+   "fdcId": 173904,
+   "note": "干重"
+  },
+  {
+   "id": "oatmeal-cooked",
+   "name": "燕麦粥",
+   "aliases": [
+    "煮燕麦"
+   ],
+   "initials": [
+    "ymz",
+    "zym"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 71,
+   "proteinG": 2.5,
+   "carbsG": 12,
+   "fatG": 1.5,
+   "servings": [
+    {
+     "label": "1 碗",
+     "grams": 250
+    }
+   ],
+   "fdcId": 173905
+  },
+  {
+   "id": "cornflakes",
+   "name": "玉米片",
+   "aliases": [
+    "早餐谷物"
+   ],
+   "initials": [
+    "ymp",
+    "zcgw"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 384,
+   "proteinG": 5.9,
+   "carbsG": 88,
+   "fatG": 0.9,
+   "servings": [
+    {
+     "label": "1 份",
+     "grams": 30
+    }
+   ],
+   "fdcId": 174648
+  },
+  {
+   "id": "sweet-potato",
+   "name": "红薯",
+   "aliases": [
+    "地瓜",
+    "番薯",
+    "烤红薯",
+    "紫薯"
+   ],
+   "initials": [
+    "hs",
+    "dg",
+    "fs",
+    "khs",
+    "zs"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 90,
+   "proteinG": 2,
+   "carbsG": 20.7,
+   "fatG": 0.2,
+   "servings": [
+    {
+     "label": "1 个中等",
+     "grams": 150
+    }
+   ],
+   "fdcId": 168483,
+   "note": "熟重，紫薯按红薯近似"
+  },
+  {
+   "id": "sweet-potato-raw",
+   "name": "红薯（生）",
+   "aliases": [
+    "生红薯"
+   ],
+   "initials": [
+    "hs",
+    "shs"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 86,
+   "proteinG": 1.6,
+   "carbsG": 20.1,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 168482
+  },
+  {
+   "id": "potato",
+   "name": "土豆",
+   "aliases": [
+    "马铃薯",
+    "洋芋"
+   ],
+   "initials": [
+    "td",
+    "mls",
+    "yy"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 77,
+   "proteinG": 2.1,
+   "carbsG": 17.5,
+   "fatG": 0.1,
+   "servings": [
+    {
+     "label": "1 个中等",
+     "grams": 200
+    }
+   ],
+   "fdcId": 170026
+  },
+  {
+   "id": "potato-boiled",
+   "name": "土豆（煮熟）",
+   "aliases": [
+    "煮土豆"
+   ],
+   "initials": [
+    "td",
+    "ztd"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 86,
+   "proteinG": 1.7,
+   "carbsG": 20,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 170440
+  },
+  {
+   "id": "corn",
+   "name": "玉米",
+   "aliases": [
+    "甜玉米",
+    "玉米棒"
+   ],
+   "initials": [
+    "ym",
+    "tym",
+    "ymb"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 96,
+   "proteinG": 3.4,
+   "carbsG": 21,
+   "fatG": 1.5,
+   "servings": [
+    {
+     "label": "1 根（可食部分）",
+     "grams": 150
+    }
+   ],
+   "fdcId": 169999
+  },
+  {
+   "id": "yam",
+   "name": "山药",
+   "aliases": [
+    "淮山"
+   ],
+   "initials": [
+    "sy",
+    "hs"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 57,
+   "proteinG": 1.9,
+   "carbsG": 12.4,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": null,
+   "note": "USDA 的 yam 是热带山药，与国内山药差别大；通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "taro",
+   "name": "芋头",
+   "aliases": [
+    "芋艿"
+   ],
+   "initials": [
+    "yt",
+    "yn"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 112,
+   "proteinG": 1.5,
+   "carbsG": 26.5,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 169308
+  },
+  {
+   "id": "crackers",
+   "name": "苏打饼干",
+   "aliases": [
+    "饼干",
+    "咸饼干"
+   ],
+   "initials": [
+    "sdbg",
+    "bg",
+    "xbg"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 418,
+   "proteinG": 9.5,
+   "carbsG": 74,
+   "fatG": 8.6,
+   "servings": [
+    {
+     "label": "4 片",
+     "grams": 12
+    }
+   ],
+   "fdcId": 172746
+  },
+  {
+   "id": "rice-cake-puffed",
+   "name": "米饼",
+   "aliases": [
+    "膨化米饼"
+   ],
+   "initials": [
+    "mb",
+    "phmb"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 387,
+   "proteinG": 8.2,
+   "carbsG": 81.5,
+   "fatG": 2.8,
+   "servings": [],
+   "fdcId": 170250
+  },
+  {
+   "id": "pizza",
+   "name": "披萨",
+   "aliases": [
+    "芝士披萨"
+   ],
+   "initials": [
+    "ps",
+    "zsps"
+   ],
+   "category": "staple",
+   "basis": "per100g",
+   "kcal": 268,
+   "proteinG": 10.4,
+   "carbsG": 29,
+   "fatG": 12.3,
+   "servings": [
+    {
+     "label": "1 块",
+     "grams": 100
+    }
+   ],
+   "fdcId": 170317
+  },
+  {
+   "id": "broccoli",
+   "name": "西兰花",
+   "aliases": [
+    "西蓝花",
+    "青花菜"
+   ],
+   "initials": [
+    "xlh",
+    "qhc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 34,
+   "proteinG": 2.8,
+   "carbsG": 6.6,
+   "fatG": 0.4,
+   "servings": [],
+   "fdcId": 170379
+  },
+  {
+   "id": "cauliflower",
+   "name": "菜花",
+   "aliases": [
+    "花菜",
+    "花椰菜"
+   ],
+   "initials": [
+    "ch",
+    "hc",
+    "hyc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 25,
+   "proteinG": 1.9,
+   "carbsG": 5,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 169986
+  },
+  {
+   "id": "spinach",
+   "name": "菠菜",
+   "aliases": [],
+   "initials": [
+    "bc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 23,
+   "proteinG": 2.9,
+   "carbsG": 3.6,
+   "fatG": 0.4,
+   "servings": [],
+   "fdcId": 168462
+  },
+  {
+   "id": "lettuce",
+   "name": "生菜",
+   "aliases": [
+    "球生菜"
+   ],
+   "initials": [
+    "sc",
+    "qsc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 14,
+   "proteinG": 0.9,
+   "carbsG": 3,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 169248
+  },
+  {
+   "id": "romaine",
+   "name": "罗马生菜",
+   "aliases": [
+    "油麦菜"
+   ],
+   "initials": [
+    "lmsc",
+    "ymc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 17,
+   "proteinG": 1.2,
+   "carbsG": 3.3,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 169247
+  },
+  {
+   "id": "napa-cabbage",
+   "name": "大白菜",
+   "aliases": [
+    "白菜"
+   ],
+   "initials": [
+    "dbc",
+    "bc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 16,
+   "proteinG": 1.2,
+   "carbsG": 3.2,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 169979
+  },
+  {
+   "id": "bok-choy",
+   "name": "小白菜",
+   "aliases": [
+    "青菜",
+    "上海青",
+    "油菜"
+   ],
+   "initials": [
+    "xbc",
+    "qc",
+    "shq",
+    "yc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 13,
+   "proteinG": 1.5,
+   "carbsG": 2.2,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 170390
+  },
+  {
+   "id": "cabbage",
+   "name": "圆白菜",
+   "aliases": [
+    "包菜",
+    "卷心菜",
+    "洋白菜"
+   ],
+   "initials": [
+    "ybc",
+    "bc",
+    "jxc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 25,
+   "proteinG": 1.3,
+   "carbsG": 5.8,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 169975
+  },
+  {
+   "id": "red-cabbage",
+   "name": "紫甘蓝",
+   "aliases": [],
+   "initials": [
+    "zgl"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 31,
+   "proteinG": 1.4,
+   "carbsG": 7.4,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 169977
+  },
+  {
+   "id": "gai-lan",
+   "name": "芥蓝",
+   "aliases": [],
+   "initials": [
+    "jl"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 22,
+   "proteinG": 1.1,
+   "carbsG": 3.8,
+   "fatG": 0.7,
+   "servings": [],
+   "fdcId": 169392
+  },
+  {
+   "id": "water-spinach",
+   "name": "空心菜",
+   "aliases": [
+    "通菜",
+    "蕹菜"
+   ],
+   "initials": [
+    "kxc",
+    "tc",
+    "wc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 19,
+   "proteinG": 2.6,
+   "carbsG": 3.1,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 169301
+  },
+  {
+   "id": "amaranth",
+   "name": "苋菜",
+   "aliases": [],
+   "initials": [
+    "xc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 23,
+   "proteinG": 2.5,
+   "carbsG": 4,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 168385
+  },
+  {
+   "id": "garland-chrysanthemum",
+   "name": "茼蒿",
+   "aliases": [],
+   "initials": [
+    "th"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 24,
+   "proteinG": 3.4,
+   "carbsG": 3,
+   "fatG": 0.6,
+   "servings": [],
+   "fdcId": 169995
+  },
+  {
+   "id": "celery",
+   "name": "芹菜",
+   "aliases": [
+    "西芹"
+   ],
+   "initials": [
+    "qc",
+    "xq"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 14,
+   "proteinG": 0.7,
+   "carbsG": 3,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 169988
+  },
+  {
+   "id": "carrot",
+   "name": "胡萝卜",
+   "aliases": [
+    "红萝卜"
+   ],
+   "initials": [
+    "hlb"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 41,
+   "proteinG": 0.9,
+   "carbsG": 9.6,
+   "fatG": 0.2,
+   "servings": [
+    {
+     "label": "1 根",
+     "grams": 80
+    }
+   ],
+   "fdcId": 170393
+  },
+  {
+   "id": "daikon",
+   "name": "白萝卜",
+   "aliases": [
+    "萝卜"
+   ],
+   "initials": [
+    "blb",
+    "lb"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 18,
+   "proteinG": 0.6,
+   "carbsG": 4.1,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 168451
+  },
+  {
+   "id": "tomato",
+   "name": "西红柿",
+   "aliases": [
+    "番茄"
+   ],
+   "initials": [
+    "xhs",
+    "fq"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 18,
+   "proteinG": 0.9,
+   "carbsG": 3.9,
+   "fatG": 0.2,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 150
+    }
+   ],
+   "fdcId": 170457
+  },
+  {
+   "id": "cherry-tomato",
+   "name": "圣女果",
+   "aliases": [
+    "小番茄",
+    "樱桃番茄"
+   ],
+   "initials": [
+    "sng",
+    "xfq",
+    "ytfq"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 18,
+   "proteinG": 0.9,
+   "carbsG": 3.9,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 170457,
+   "note": "按番茄近似"
+  },
+  {
+   "id": "cucumber",
+   "name": "黄瓜",
+   "aliases": [
+    "青瓜"
+   ],
+   "initials": [
+    "hg",
+    "qg"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 15,
+   "proteinG": 0.7,
+   "carbsG": 3.6,
+   "fatG": 0.1,
+   "servings": [
+    {
+     "label": "1 根",
+     "grams": 200
+    }
+   ],
+   "fdcId": 168409
+  },
+  {
+   "id": "green-pepper",
+   "name": "青椒",
+   "aliases": [
+    "柿子椒",
+    "甜椒"
+   ],
+   "initials": [
+    "qj",
+    "szj",
+    "tj"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 20,
+   "proteinG": 0.9,
+   "carbsG": 4.6,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 170427
+  },
+  {
+   "id": "red-pepper",
+   "name": "彩椒",
+   "aliases": [
+    "红椒",
+    "红甜椒",
+    "黄椒"
+   ],
+   "initials": [
+    "cj",
+    "hj",
+    "htj"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 26,
+   "proteinG": 1,
+   "carbsG": 6,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 170108
+  },
+  {
+   "id": "chili",
+   "name": "辣椒",
+   "aliases": [
+    "尖椒",
+    "小米辣"
+   ],
+   "initials": [
+    "lj",
+    "jj",
+    "xml"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 40,
+   "proteinG": 1.9,
+   "carbsG": 8.8,
+   "fatG": 0.4,
+   "servings": [],
+   "fdcId": 170106
+  },
+  {
+   "id": "eggplant",
+   "name": "茄子",
+   "aliases": [],
+   "initials": [
+    "qz"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 25,
+   "proteinG": 1,
+   "carbsG": 5.9,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 169228
+  },
+  {
+   "id": "onion",
+   "name": "洋葱",
+   "aliases": [],
+   "initials": [
+    "yc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 40,
+   "proteinG": 1.1,
+   "carbsG": 9.3,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 170000
+  },
+  {
+   "id": "scallion",
+   "name": "葱",
+   "aliases": [
+    "小葱",
+    "大葱",
+    "香葱"
+   ],
+   "initials": [
+    "c",
+    "xc",
+    "dc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 32,
+   "proteinG": 1.8,
+   "carbsG": 7.3,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 170005
+  },
+  {
+   "id": "garlic",
+   "name": "大蒜",
+   "aliases": [
+    "蒜",
+    "蒜头"
+   ],
+   "initials": [
+    "ds",
+    "s",
+    "st"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 149,
+   "proteinG": 6.4,
+   "carbsG": 33.1,
+   "fatG": 0.5,
+   "servings": [],
+   "fdcId": 169230
+  },
+  {
+   "id": "ginger",
+   "name": "生姜",
+   "aliases": [
+    "姜"
+   ],
+   "initials": [
+    "sj",
+    "j"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 80,
+   "proteinG": 1.8,
+   "carbsG": 17.8,
+   "fatG": 0.8,
+   "servings": [],
+   "fdcId": 169231
+  },
+  {
+   "id": "chives",
+   "name": "韭菜",
+   "aliases": [],
+   "initials": [
+    "jc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 30,
+   "proteinG": 3.3,
+   "carbsG": 4.4,
+   "fatG": 0.7,
+   "servings": [],
+   "fdcId": 169994
+  },
+  {
+   "id": "wax-gourd",
+   "name": "冬瓜",
+   "aliases": [],
+   "initials": [
+    "dg"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 13,
+   "proteinG": 0.4,
+   "carbsG": 3,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 170069
+  },
+  {
+   "id": "bitter-gourd",
+   "name": "苦瓜",
+   "aliases": [],
+   "initials": [
+    "kg"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 17,
+   "proteinG": 1,
+   "carbsG": 3.7,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 168393
+  },
+  {
+   "id": "luffa",
+   "name": "丝瓜",
+   "aliases": [],
+   "initials": [
+    "sg"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 20,
+   "proteinG": 1.2,
+   "carbsG": 4.4,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 168414
+  },
+  {
+   "id": "zucchini",
+   "name": "西葫芦",
+   "aliases": [
+    "角瓜"
+   ],
+   "initials": [
+    "xhl",
+    "jg"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 17,
+   "proteinG": 1.2,
+   "carbsG": 3.1,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 169291
+  },
+  {
+   "id": "pumpkin",
+   "name": "南瓜",
+   "aliases": [
+    "倭瓜"
+   ],
+   "initials": [
+    "ng",
+    "wg"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 26,
+   "proteinG": 1,
+   "carbsG": 6.5,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 168448
+  },
+  {
+   "id": "lotus-root",
+   "name": "莲藕",
+   "aliases": [
+    "藕"
+   ],
+   "initials": [
+    "lo",
+    "o"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 74,
+   "proteinG": 2.6,
+   "carbsG": 17.2,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 169250
+  },
+  {
+   "id": "bamboo-shoots",
+   "name": "竹笋",
+   "aliases": [
+    "笋"
+   ],
+   "initials": [
+    "zs",
+    "s"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 27,
+   "proteinG": 2.6,
+   "carbsG": 5.2,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 169210
+  },
+  {
+   "id": "mung-bean-sprouts",
+   "name": "绿豆芽",
+   "aliases": [
+    "豆芽"
+   ],
+   "initials": [
+    "ldy",
+    "dy"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 30,
+   "proteinG": 3,
+   "carbsG": 5.9,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 169957
+  },
+  {
+   "id": "green-beans",
+   "name": "四季豆",
+   "aliases": [
+    "豆角",
+    "芸豆"
+   ],
+   "initials": [
+    "sjd",
+    "dj",
+    "yd"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 31,
+   "proteinG": 1.8,
+   "carbsG": 7,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 169961
+  },
+  {
+   "id": "peas",
+   "name": "豌豆",
+   "aliases": [
+    "青豆"
+   ],
+   "initials": [
+    "wd",
+    "qd"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 81,
+   "proteinG": 5.4,
+   "carbsG": 14.4,
+   "fatG": 0.4,
+   "servings": [],
+   "fdcId": 170419
+  },
+  {
+   "id": "snow-peas",
+   "name": "荷兰豆",
+   "aliases": [
+    "甜豆"
+   ],
+   "initials": [
+    "hld",
+    "td"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 42,
+   "proteinG": 2.8,
+   "carbsG": 7.6,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 170010
+  },
+  {
+   "id": "asparagus",
+   "name": "芦笋",
+   "aliases": [],
+   "initials": [
+    "ls"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 20,
+   "proteinG": 2.2,
+   "carbsG": 3.9,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 168389
+  },
+  {
+   "id": "okra",
+   "name": "秋葵",
+   "aliases": [],
+   "initials": [
+    "qk"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 33,
+   "proteinG": 1.9,
+   "carbsG": 7.5,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 169260
+  },
+  {
+   "id": "enoki",
+   "name": "金针菇",
+   "aliases": [],
+   "initials": [
+    "jzg"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 37,
+   "proteinG": 2.7,
+   "carbsG": 7.8,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 169382
+  },
+  {
+   "id": "shiitake",
+   "name": "香菇",
+   "aliases": [
+    "冬菇"
+   ],
+   "initials": [
+    "xg",
+    "dg"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 34,
+   "proteinG": 2.2,
+   "carbsG": 6.8,
+   "fatG": 0.5,
+   "servings": [],
+   "fdcId": 169242
+  },
+  {
+   "id": "oyster-mushroom",
+   "name": "平菇",
+   "aliases": [
+    "蘑菇"
+   ],
+   "initials": [
+    "pg",
+    "mg"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 33,
+   "proteinG": 3.3,
+   "carbsG": 6.1,
+   "fatG": 0.4,
+   "servings": [],
+   "fdcId": 168580
+  },
+  {
+   "id": "white-mushroom",
+   "name": "口蘑",
+   "aliases": [
+    "白蘑菇",
+    "洋蘑菇"
+   ],
+   "initials": [
+    "km",
+    "bmg",
+    "ymg"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 22,
+   "proteinG": 3.1,
+   "carbsG": 3.3,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 169251
+  },
+  {
+   "id": "wood-ear",
+   "name": "木耳（干）",
+   "aliases": [
+    "木耳",
+    "黑木耳"
+   ],
+   "initials": [
+    "me",
+    "hme"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 284,
+   "proteinG": 9.3,
+   "carbsG": 73,
+   "fatG": 0.7,
+   "servings": [],
+   "fdcId": 168581,
+   "note": "干重，泡发后约变 8–10 倍重"
+  },
+  {
+   "id": "kelp",
+   "name": "海带",
+   "aliases": [
+    "昆布"
+   ],
+   "initials": [
+    "hd",
+    "kb"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 43,
+   "proteinG": 1.7,
+   "carbsG": 9.6,
+   "fatG": 0.6,
+   "servings": [],
+   "fdcId": 168457
+  },
+  {
+   "id": "laver",
+   "name": "紫菜（鲜）",
+   "aliases": [
+    "紫菜"
+   ],
+   "initials": [
+    "zc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 35,
+   "proteinG": 5.8,
+   "carbsG": 5.1,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 168458,
+   "note": "鲜重"
+  },
+  {
+   "id": "laver-dried",
+   "name": "紫菜（干）",
+   "aliases": [
+    "干紫菜",
+    "海苔"
+   ],
+   "initials": [
+    "zc",
+    "gzc",
+    "ht"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 250,
+   "proteinG": 26.7,
+   "carbsG": 44.1,
+   "fatG": 1.1,
+   "servings": [
+    {
+     "label": "1 小片",
+     "grams": 3
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "kale",
+   "name": "羽衣甘蓝",
+   "aliases": [],
+   "initials": [
+    "yygl"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 35,
+   "proteinG": 2.9,
+   "carbsG": 4.4,
+   "fatG": 1.5,
+   "servings": [],
+   "fdcId": 168421
+  },
+  {
+   "id": "mixed-veg",
+   "name": "冷冻杂菜",
+   "aliases": [
+    "杂菜",
+    "什锦蔬菜"
+   ],
+   "initials": [
+    "ldzc",
+    "zc",
+    "sjsc"
+   ],
+   "category": "vegetable",
+   "basis": "per100g",
+   "kcal": 72,
+   "proteinG": 3.3,
+   "carbsG": 13.5,
+   "fatG": 0.5,
+   "servings": [],
+   "fdcId": 170471
+  },
+  {
+   "id": "apple",
+   "name": "苹果",
+   "aliases": [],
+   "initials": [
+    "pg"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 52,
+   "proteinG": 0.3,
+   "carbsG": 13.8,
+   "fatG": 0.2,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 200
+    }
+   ],
+   "fdcId": 171688
+  },
+  {
+   "id": "banana",
+   "name": "香蕉",
+   "aliases": [],
+   "initials": [
+    "xj"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 89,
+   "proteinG": 1.1,
+   "carbsG": 22.8,
+   "fatG": 0.3,
+   "servings": [
+    {
+     "label": "1 根（去皮）",
+     "grams": 120
+    }
+   ],
+   "fdcId": 173944
+  },
+  {
+   "id": "orange",
+   "name": "橙子",
+   "aliases": [
+    "橙",
+    "脐橙"
+   ],
+   "initials": [
+    "cz",
+    "c",
+    "qc"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 47,
+   "proteinG": 0.9,
+   "carbsG": 11.8,
+   "fatG": 0.1,
+   "servings": [
+    {
+     "label": "1 个（去皮）",
+     "grams": 150
+    }
+   ],
+   "fdcId": 169097
+  },
+  {
+   "id": "tangerine",
+   "name": "橘子",
+   "aliases": [
+    "桔子",
+    "砂糖橘",
+    "柑橘"
+   ],
+   "initials": [
+    "jz",
+    "stj",
+    "gj"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 53,
+   "proteinG": 0.8,
+   "carbsG": 13.3,
+   "fatG": 0.3,
+   "servings": [
+    {
+     "label": "1 个（去皮）",
+     "grams": 80
+    }
+   ],
+   "fdcId": 169105
+  },
+  {
+   "id": "pomelo",
+   "name": "柚子",
+   "aliases": [
+    "柚"
+   ],
+   "initials": [
+    "yz",
+    "y"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 38,
+   "proteinG": 0.8,
+   "carbsG": 9.6,
+   "fatG": 0,
+   "servings": [],
+   "fdcId": 167754
+  },
+  {
+   "id": "grapefruit",
+   "name": "西柚",
+   "aliases": [
+    "葡萄柚"
+   ],
+   "initials": [
+    "xy",
+    "pty"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 42,
+   "proteinG": 0.8,
+   "carbsG": 10.7,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 174673
+  },
+  {
+   "id": "lemon",
+   "name": "柠檬",
+   "aliases": [],
+   "initials": [
+    "nm"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 29,
+   "proteinG": 1.1,
+   "carbsG": 9.3,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 167746
+  },
+  {
+   "id": "grapes",
+   "name": "葡萄",
+   "aliases": [
+    "提子"
+   ],
+   "initials": [
+    "pt",
+    "tz"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 69,
+   "proteinG": 0.7,
+   "carbsG": 18.1,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 174683
+  },
+  {
+   "id": "strawberry",
+   "name": "草莓",
+   "aliases": [],
+   "initials": [
+    "cm"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 32,
+   "proteinG": 0.7,
+   "carbsG": 7.7,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 167762
+  },
+  {
+   "id": "blueberry",
+   "name": "蓝莓",
+   "aliases": [],
+   "initials": [
+    "lm"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 57,
+   "proteinG": 0.7,
+   "carbsG": 14.5,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 171711
+  },
+  {
+   "id": "watermelon",
+   "name": "西瓜",
+   "aliases": [],
+   "initials": [
+    "xg"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 30,
+   "proteinG": 0.6,
+   "carbsG": 7.6,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 167765
+  },
+  {
+   "id": "cantaloupe",
+   "name": "哈密瓜",
+   "aliases": [
+    "甜瓜",
+    "香瓜"
+   ],
+   "initials": [
+    "hmg",
+    "tg",
+    "xg"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 34,
+   "proteinG": 0.8,
+   "carbsG": 8.2,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 169092
+  },
+  {
+   "id": "pear",
+   "name": "梨",
+   "aliases": [
+    "雪梨",
+    "鸭梨"
+   ],
+   "initials": [
+    "l",
+    "xl",
+    "yl"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 57,
+   "proteinG": 0.4,
+   "carbsG": 15.2,
+   "fatG": 0.1,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 200
+    }
+   ],
+   "fdcId": 169118
+  },
+  {
+   "id": "asian-pear",
+   "name": "丰水梨",
+   "aliases": [
+    "水晶梨"
+   ],
+   "initials": [
+    "fsl",
+    "sjl"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 42,
+   "proteinG": 0.5,
+   "carbsG": 10.6,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 168177
+  },
+  {
+   "id": "peach",
+   "name": "桃子",
+   "aliases": [
+    "桃",
+    "水蜜桃"
+   ],
+   "initials": [
+    "tz",
+    "t",
+    "smt"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 39,
+   "proteinG": 0.9,
+   "carbsG": 9.5,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 169928
+  },
+  {
+   "id": "kiwi",
+   "name": "猕猴桃",
+   "aliases": [
+    "奇异果"
+   ],
+   "initials": [
+    "mht",
+    "qyg"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 61,
+   "proteinG": 1.1,
+   "carbsG": 14.7,
+   "fatG": 0.5,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 75
+    }
+   ],
+   "fdcId": 168153
+  },
+  {
+   "id": "pineapple",
+   "name": "菠萝",
+   "aliases": [
+    "凤梨"
+   ],
+   "initials": [
+    "bl",
+    "fl"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 50,
+   "proteinG": 0.5,
+   "carbsG": 13.1,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 169124
+  },
+  {
+   "id": "mango",
+   "name": "芒果",
+   "aliases": [],
+   "initials": [
+    "mg"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 60,
+   "proteinG": 0.8,
+   "carbsG": 15,
+   "fatG": 0.4,
+   "servings": [],
+   "fdcId": 169910
+  },
+  {
+   "id": "cherries",
+   "name": "樱桃",
+   "aliases": [
+    "车厘子"
+   ],
+   "initials": [
+    "yt",
+    "clz"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 63,
+   "proteinG": 1.1,
+   "carbsG": 16,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 171719
+  },
+  {
+   "id": "lychee",
+   "name": "荔枝",
+   "aliases": [],
+   "initials": [
+    "lz"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 66,
+   "proteinG": 0.8,
+   "carbsG": 16.5,
+   "fatG": 0.4,
+   "servings": [],
+   "fdcId": 169086
+  },
+  {
+   "id": "longan",
+   "name": "龙眼",
+   "aliases": [
+    "桂圆"
+   ],
+   "initials": [
+    "ly",
+    "gy"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 60,
+   "proteinG": 1.3,
+   "carbsG": 15.1,
+   "fatG": 0.1,
+   "servings": [],
+   "fdcId": 169089
+  },
+  {
+   "id": "plum",
+   "name": "李子",
+   "aliases": [],
+   "initials": [
+    "lz"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 46,
+   "proteinG": 0.7,
+   "carbsG": 11.4,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 169949
+  },
+  {
+   "id": "apricot",
+   "name": "杏",
+   "aliases": [
+    "杏子"
+   ],
+   "initials": [
+    "x",
+    "xz"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 48,
+   "proteinG": 1.4,
+   "carbsG": 11.1,
+   "fatG": 0.4,
+   "servings": [],
+   "fdcId": 171697
+  },
+  {
+   "id": "avocado",
+   "name": "牛油果",
+   "aliases": [
+    "鳄梨"
+   ],
+   "initials": [
+    "nyg",
+    "el"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 160,
+   "proteinG": 2,
+   "carbsG": 8.5,
+   "fatG": 14.7,
+   "servings": [],
+   "fdcId": 171705
+  },
+  {
+   "id": "jujube-dried",
+   "name": "红枣（干）",
+   "aliases": [
+    "红枣",
+    "大枣",
+    "枣"
+   ],
+   "initials": [
+    "hz",
+    "dz",
+    "z"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 281,
+   "proteinG": 4.7,
+   "carbsG": 72.5,
+   "fatG": 0.5,
+   "servings": [],
+   "fdcId": 168152
+  },
+  {
+   "id": "raisins",
+   "name": "葡萄干",
+   "aliases": [],
+   "initials": [
+    "ptg"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 299,
+   "proteinG": 3.3,
+   "carbsG": 79.3,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 168165
+  },
+  {
+   "id": "persimmon",
+   "name": "柿子",
+   "aliases": [],
+   "initials": [
+    "sz"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 70,
+   "proteinG": 0.6,
+   "carbsG": 18.6,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 169941
+  },
+  {
+   "id": "pomegranate",
+   "name": "石榴",
+   "aliases": [],
+   "initials": [
+    "sl"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 83,
+   "proteinG": 1.7,
+   "carbsG": 18.7,
+   "fatG": 1.2,
+   "servings": [],
+   "fdcId": 169134
+  },
+  {
+   "id": "papaya",
+   "name": "木瓜",
+   "aliases": [],
+   "initials": [
+    "mg"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 43,
+   "proteinG": 0.5,
+   "carbsG": 10.8,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 169926
+  },
+  {
+   "id": "durian",
+   "name": "榴莲",
+   "aliases": [],
+   "initials": [
+    "ll"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 147,
+   "proteinG": 1.5,
+   "carbsG": 27.1,
+   "fatG": 5.3,
+   "servings": [],
+   "fdcId": 168192
+  },
+  {
+   "id": "passion-fruit",
+   "name": "百香果",
+   "aliases": [],
+   "initials": [
+    "bxg"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 97,
+   "proteinG": 2.2,
+   "carbsG": 23.4,
+   "fatG": 0.7,
+   "servings": [],
+   "fdcId": 169108
+  },
+  {
+   "id": "fig",
+   "name": "无花果",
+   "aliases": [],
+   "initials": [
+    "whg"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 74,
+   "proteinG": 0.8,
+   "carbsG": 19.2,
+   "fatG": 0.3,
+   "servings": [],
+   "fdcId": 173021
+  },
+  {
+   "id": "dragon-fruit",
+   "name": "火龙果",
+   "aliases": [],
+   "initials": [
+    "hlg"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 55,
+   "proteinG": 1.1,
+   "carbsG": 13.3,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": null,
+   "note": "通用值（《中国食物成分表》常见值）"
+  },
+  {
+   "id": "coconut-water",
+   "name": "椰子水",
+   "aliases": [
+    "椰青"
+   ],
+   "initials": [
+    "yzs",
+    "yq"
+   ],
+   "category": "fruit",
+   "basis": "per100g",
+   "kcal": 19,
+   "proteinG": 0.7,
+   "carbsG": 3.7,
+   "fatG": 0.2,
+   "servings": [],
+   "fdcId": 170174
+  },
+  {
+   "id": "almonds",
+   "name": "杏仁",
+   "aliases": [
+    "巴旦木",
+    "扁桃仁"
+   ],
+   "initials": [
+    "xr",
+    "bdm",
+    "btr"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 579,
+   "proteinG": 21.2,
+   "carbsG": 21.6,
+   "fatG": 49.9,
+   "servings": [
+    {
+     "label": "1 小把",
+     "grams": 25
+    }
+   ],
+   "fdcId": 170567
+  },
+  {
+   "id": "walnuts",
+   "name": "核桃",
+   "aliases": [
+    "核桃仁"
+   ],
+   "initials": [
+    "ht",
+    "htr"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 654,
+   "proteinG": 15.2,
+   "carbsG": 13.7,
+   "fatG": 65.2,
+   "servings": [
+    {
+     "label": "1 小把",
+     "grams": 25
+    }
+   ],
+   "fdcId": 170187
+  },
+  {
+   "id": "cashews",
+   "name": "腰果",
+   "aliases": [],
+   "initials": [
+    "yg"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 553,
+   "proteinG": 18.2,
+   "carbsG": 30.2,
+   "fatG": 43.8,
+   "servings": [
+    {
+     "label": "1 小把",
+     "grams": 25
+    }
+   ],
+   "fdcId": 170162
+  },
+  {
+   "id": "peanuts",
+   "name": "花生",
+   "aliases": [
+    "花生米",
+    "生花生"
+   ],
+   "initials": [
+    "hs",
+    "hsm",
+    "shs"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 567,
+   "proteinG": 25.8,
+   "carbsG": 16.1,
+   "fatG": 49.2,
+   "servings": [
+    {
+     "label": "1 小把",
+     "grams": 25
+    }
+   ],
+   "fdcId": 172430
+  },
+  {
+   "id": "peanuts-roasted",
+   "name": "炒花生",
+   "aliases": [
+    "烤花生",
+    "熟花生"
+   ],
+   "initials": [
+    "chs",
+    "khs",
+    "shs"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 587,
+   "proteinG": 24.4,
+   "carbsG": 21.3,
+   "fatG": 49.7,
+   "servings": [],
+   "fdcId": 173806
+  },
+  {
+   "id": "pistachios",
+   "name": "开心果",
+   "aliases": [],
+   "initials": [
+    "kxg"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 560,
+   "proteinG": 20.2,
+   "carbsG": 27.2,
+   "fatG": 45.3,
+   "servings": [],
+   "fdcId": 170184
+  },
+  {
+   "id": "macadamia",
+   "name": "夏威夷果",
+   "aliases": [],
+   "initials": [
+    "xwyg"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 718,
+   "proteinG": 7.9,
+   "carbsG": 13.8,
+   "fatG": 75.8,
+   "servings": [],
+   "fdcId": 170178
+  },
+  {
+   "id": "hazelnuts",
+   "name": "榛子",
+   "aliases": [],
+   "initials": [
+    "zz"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 628,
+   "proteinG": 15,
+   "carbsG": 16.7,
+   "fatG": 60.8,
+   "servings": [],
+   "fdcId": 170581
+  },
+  {
+   "id": "pecans",
+   "name": "碧根果",
+   "aliases": [
+    "长寿果"
+   ],
+   "initials": [
+    "bgg",
+    "csg"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 691,
+   "proteinG": 9.2,
+   "carbsG": 13.9,
+   "fatG": 72,
+   "servings": [],
+   "fdcId": 170182
+  },
+  {
+   "id": "pine-nuts",
+   "name": "松子",
+   "aliases": [],
+   "initials": [
+    "sz"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 673,
+   "proteinG": 13.7,
+   "carbsG": 13.1,
+   "fatG": 68.4,
+   "servings": [],
+   "fdcId": 170591
+  },
+  {
+   "id": "chestnuts",
+   "name": "板栗",
+   "aliases": [
+    "栗子",
+    "糖炒栗子"
+   ],
+   "initials": [
+    "bl",
+    "lz",
+    "tclz"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 239,
+   "proteinG": 4.5,
+   "carbsG": 52.4,
+   "fatG": 1.2,
+   "servings": [],
+   "fdcId": 170573
+  },
+  {
+   "id": "sunflower-seeds",
+   "name": "瓜子",
+   "aliases": [
+    "葵花籽",
+    "瓜子仁"
+   ],
+   "initials": [
+    "gz",
+    "khz",
+    "gzr"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 582,
+   "proteinG": 19.3,
+   "carbsG": 24.1,
+   "fatG": 49.8,
+   "servings": [],
+   "fdcId": 170563,
+   "note": "仁"
+  },
+  {
+   "id": "pumpkin-seeds",
+   "name": "南瓜子",
+   "aliases": [],
+   "initials": [
+    "ngz"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 559,
+   "proteinG": 30.2,
+   "carbsG": 10.7,
+   "fatG": 49,
+   "servings": [],
+   "fdcId": 170556
+  },
+  {
+   "id": "sesame",
+   "name": "芝麻",
+   "aliases": [
+    "黑芝麻",
+    "白芝麻"
+   ],
+   "initials": [
+    "zm",
+    "hzm",
+    "bzm"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 573,
+   "proteinG": 17.7,
+   "carbsG": 23.4,
+   "fatG": 49.7,
+   "servings": [],
+   "fdcId": 170150
+  },
+  {
+   "id": "chia",
+   "name": "奇亚籽",
+   "aliases": [],
+   "initials": [
+    "qyz"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 486,
+   "proteinG": 16.5,
+   "carbsG": 42.1,
+   "fatG": 30.7,
+   "servings": [],
+   "fdcId": 170554
+  },
+  {
+   "id": "flaxseed",
+   "name": "亚麻籽",
+   "aliases": [],
+   "initials": [
+    "ymz"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 534,
+   "proteinG": 18.3,
+   "carbsG": 28.9,
+   "fatG": 42.2,
+   "servings": [],
+   "fdcId": 169414
+  },
+  {
+   "id": "peanut-butter",
+   "name": "花生酱",
+   "aliases": [],
+   "initials": [
+    "hsj"
+   ],
+   "category": "nut",
+   "basis": "per100g",
+   "kcal": 598,
+   "proteinG": 22.2,
+   "carbsG": 22.3,
+   "fatG": 51.4,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 16
+    }
+   ],
+   "fdcId": 172470
+  },
+  {
+   "id": "peanut-oil",
+   "name": "花生油",
+   "aliases": [
+    "食用油",
+    "炒菜油"
+   ],
+   "initials": [
+    "hsy",
+    "syy",
+    "ccy"
+   ],
+   "category": "oil",
+   "basis": "per100g",
+   "kcal": 884,
+   "proteinG": 0,
+   "carbsG": 0,
+   "fatG": 100,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 10
+    }
+   ],
+   "fdcId": 171410
+  },
+  {
+   "id": "canola-oil",
+   "name": "菜籽油",
+   "aliases": [
+    "菜油"
+   ],
+   "initials": [
+    "czy",
+    "cy"
+   ],
+   "category": "oil",
+   "basis": "per100g",
+   "kcal": 884,
+   "proteinG": 0,
+   "carbsG": 0,
+   "fatG": 100,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 10
+    }
+   ],
+   "fdcId": 172336
+  },
+  {
+   "id": "soybean-oil",
+   "name": "大豆油",
+   "aliases": [
+    "色拉油"
+   ],
+   "initials": [
+    "ddy",
+    "sly"
+   ],
+   "category": "oil",
+   "basis": "per100g",
+   "kcal": 884,
+   "proteinG": 0,
+   "carbsG": 0,
+   "fatG": 100,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 10
+    }
+   ],
+   "fdcId": 171411
+  },
+  {
+   "id": "corn-oil",
+   "name": "玉米油",
+   "aliases": [],
+   "initials": [
+    "ymy"
+   ],
+   "category": "oil",
+   "basis": "per100g",
+   "kcal": 900,
+   "proteinG": 0,
+   "carbsG": 0,
+   "fatG": 100,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 10
+    }
+   ],
+   "fdcId": 171029
+  },
+  {
+   "id": "olive-oil",
+   "name": "橄榄油",
+   "aliases": [],
+   "initials": [
+    "gly"
+   ],
+   "category": "oil",
+   "basis": "per100g",
+   "kcal": 884,
+   "proteinG": 0,
+   "carbsG": 0,
+   "fatG": 100,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 10
+    }
+   ],
+   "fdcId": 171413
+  },
+  {
+   "id": "sesame-oil",
+   "name": "芝麻油",
+   "aliases": [
+    "香油",
+    "麻油"
+   ],
+   "initials": [
+    "zmy",
+    "xy",
+    "my"
+   ],
+   "category": "oil",
+   "basis": "per100g",
+   "kcal": 884,
+   "proteinG": 0,
+   "carbsG": 0,
+   "fatG": 100,
+   "servings": [
+    {
+     "label": "1 小勺",
+     "grams": 5
+    }
+   ],
+   "fdcId": 171016
+  },
+  {
+   "id": "lard",
+   "name": "猪油",
+   "aliases": [],
+   "initials": [
+    "zy"
+   ],
+   "category": "oil",
+   "basis": "per100g",
+   "kcal": 902,
+   "proteinG": 0,
+   "carbsG": 0,
+   "fatG": 100,
+   "servings": [],
+   "fdcId": 171401
+  },
+  {
+   "id": "butter",
+   "name": "黄油",
+   "aliases": [],
+   "initials": [
+    "hy"
+   ],
+   "category": "oil",
+   "basis": "per100g",
+   "kcal": 717,
+   "proteinG": 0.9,
+   "carbsG": 0.1,
+   "fatG": 81.1,
+   "servings": [
+    {
+     "label": "1 小块",
+     "grams": 10
+    }
+   ],
+   "fdcId": 173410
+  },
+  {
+   "id": "mayonnaise",
+   "name": "沙拉酱",
+   "aliases": [
+    "蛋黄酱"
+   ],
+   "initials": [
+    "slj",
+    "dhj"
+   ],
+   "category": "oil",
+   "basis": "per100g",
+   "kcal": 680,
+   "proteinG": 1,
+   "carbsG": 0.6,
+   "fatG": 74.8,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 15
+    }
+   ],
+   "fdcId": 171009
+  },
+  {
+   "id": "whey-protein",
+   "name": "乳清蛋白粉",
+   "aliases": [
+    "蛋白粉",
+    "乳清",
+    "增肌蛋白"
+   ],
+   "initials": [
+    "rqdbf",
+    "dbf",
+    "rq",
+    "zjdb"
+   ],
+   "category": "supplement",
+   "basis": "per100g",
+   "kcal": 380,
+   "proteinG": 78,
+   "carbsG": 8,
+   "fatG": 4,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 30
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（常见浓缩乳清通用值（各品牌不同，建议扫条码或拍营养成分表））"
+  },
+  {
+   "id": "whey-isolate",
+   "name": "分离乳清蛋白粉",
+   "aliases": [
+    "分离乳清"
+   ],
+   "initials": [
+    "flrqdbf",
+    "flrq"
+   ],
+   "category": "supplement",
+   "basis": "per100g",
+   "kcal": 370,
+   "proteinG": 90,
+   "carbsG": 2,
+   "fatG": 1,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 30
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（常见分离乳清通用值（各品牌不同））"
+  },
+  {
+   "id": "casein",
+   "name": "酪蛋白粉",
+   "aliases": [],
+   "initials": [
+    "ldbf"
+   ],
+   "category": "supplement",
+   "basis": "per100g",
+   "kcal": 360,
+   "proteinG": 80,
+   "carbsG": 8,
+   "fatG": 2,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 33
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（常见酪蛋白通用值（各品牌不同））"
+  },
+  {
+   "id": "protein-bar",
+   "name": "蛋白棒",
+   "aliases": [],
+   "initials": [
+    "dbb"
+   ],
+   "category": "supplement",
+   "basis": "per100g",
+   "kcal": 370,
+   "proteinG": 33,
+   "carbsG": 38,
+   "fatG": 12,
+   "servings": [
+    {
+     "label": "1 根",
+     "grams": 60
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（常见蛋白棒通用值（各品牌不同））"
+  },
+  {
+   "id": "sports-drink",
+   "name": "运动饮料",
+   "aliases": [
+    "佳得乐",
+    "电解质饮料"
+   ],
+   "initials": [
+    "ydyl",
+    "jdl",
+    "djzyl"
+   ],
+   "category": "supplement",
+   "basis": "per100g",
+   "kcal": 26,
+   "proteinG": 0,
+   "carbsG": 6.4,
+   "fatG": 0,
+   "servings": [
+    {
+     "label": "1 瓶 600 ml",
+     "grams": 600
+    }
+   ],
+   "fdcId": 173660
+  },
+  {
+   "id": "energy-gel",
+   "name": "能量胶",
+   "aliases": [],
+   "initials": [
+    "nlj"
+   ],
+   "category": "supplement",
+   "basis": "per100g",
+   "kcal": 250,
+   "proteinG": 0,
+   "carbsG": 63,
+   "fatG": 0,
+   "servings": [
+    {
+     "label": "1 支",
+     "grams": 40
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（常见能量胶通用值（各品牌不同））"
+  },
+  {
+   "id": "mass-gainer",
+   "name": "增肌粉",
+   "aliases": [],
+   "initials": [
+    "zjf"
+   ],
+   "category": "supplement",
+   "basis": "per100g",
+   "kcal": 380,
+   "proteinG": 15,
+   "carbsG": 75,
+   "fatG": 3,
+   "servings": [
+    {
+     "label": "1 份",
+     "grams": 100
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（常见增肌粉通用值（各品牌不同））"
+  },
+  {
+   "id": "sugar",
+   "name": "白糖",
+   "aliases": [
+    "糖",
+    "砂糖"
+   ],
+   "initials": [
+    "bt",
+    "t",
+    "st"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 387,
+   "proteinG": 0,
+   "carbsG": 100,
+   "fatG": 0,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 10
+    }
+   ],
+   "fdcId": 169655
+  },
+  {
+   "id": "honey",
+   "name": "蜂蜜",
+   "aliases": [],
+   "initials": [
+    "fm"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 304,
+   "proteinG": 0.3,
+   "carbsG": 82.4,
+   "fatG": 0,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 20
+    }
+   ],
+   "fdcId": 169640
+  },
+  {
+   "id": "jam",
+   "name": "果酱",
+   "aliases": [],
+   "initials": [
+    "gj"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 278,
+   "proteinG": 0.4,
+   "carbsG": 68.9,
+   "fatG": 0.1,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 20
+    }
+   ],
+   "fdcId": 169641
+  },
+  {
+   "id": "dark-chocolate",
+   "name": "黑巧克力",
+   "aliases": [
+    "巧克力"
+   ],
+   "initials": [
+    "hqkl",
+    "qkl"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 598,
+   "proteinG": 7.8,
+   "carbsG": 45.9,
+   "fatG": 42.6,
+   "servings": [],
+   "fdcId": 170273
+  },
+  {
+   "id": "milk-chocolate",
+   "name": "牛奶巧克力",
+   "aliases": [],
+   "initials": [
+    "nnqkl"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 535,
+   "proteinG": 7.7,
+   "carbsG": 59.4,
+   "fatG": 29.7,
+   "servings": [],
+   "fdcId": 167587
+  },
+  {
+   "id": "potato-chips",
+   "name": "薯片",
+   "aliases": [],
+   "initials": [
+    "sp"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 532,
+   "proteinG": 6.4,
+   "carbsG": 53.8,
+   "fatG": 34,
+   "servings": [
+    {
+     "label": "1 小包",
+     "grams": 40
+    }
+   ],
+   "fdcId": 169677
+  },
+  {
+   "id": "popcorn",
+   "name": "爆米花",
+   "aliases": [],
+   "initials": [
+    "bmh"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 387,
+   "proteinG": 12.9,
+   "carbsG": 77.8,
+   "fatG": 4.5,
+   "servings": [],
+   "fdcId": 167959
+  },
+  {
+   "id": "french-fries",
+   "name": "薯条",
+   "aliases": [],
+   "initials": [
+    "st"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 312,
+   "proteinG": 3.4,
+   "carbsG": 41.4,
+   "fatG": 14.7,
+   "servings": [
+    {
+     "label": "中份",
+     "grams": 117
+    }
+   ],
+   "fdcId": 170698
+  },
+  {
+   "id": "fried-chicken",
+   "name": "炸鸡",
+   "aliases": [
+    "炸鸡腿",
+    "炸鸡块"
+   ],
+   "initials": [
+    "zj",
+    "zjt",
+    "zjk"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 230,
+   "proteinG": 23.5,
+   "carbsG": 6,
+   "fatG": 12.4,
+   "servings": [],
+   "fdcId": 170756,
+   "note": "带皮带面衣"
+  },
+  {
+   "id": "hamburger",
+   "name": "汉堡",
+   "aliases": [],
+   "initials": [
+    "hb"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 297,
+   "proteinG": 16.5,
+   "carbsG": 31.5,
+   "fatG": 12,
+   "servings": [
+    {
+     "label": "1 个",
+     "grams": 90
+    }
+   ],
+   "fdcId": 170693
+  },
+  {
+   "id": "cola",
+   "name": "可乐",
+   "aliases": [],
+   "initials": [
+    "kl"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 42,
+   "proteinG": 0,
+   "carbsG": 10.4,
+   "fatG": 0.3,
+   "servings": [
+    {
+     "label": "1 罐 330 ml",
+     "grams": 340
+    }
+   ],
+   "fdcId": 174852
+  },
+  {
+   "id": "orange-juice",
+   "name": "橙汁",
+   "aliases": [
+    "鲜榨橙汁"
+   ],
+   "initials": [
+    "cz",
+    "xzcz"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 45,
+   "proteinG": 0.7,
+   "carbsG": 10.4,
+   "fatG": 0.2,
+   "servings": [
+    {
+     "label": "1 杯",
+     "grams": 250
+    }
+   ],
+   "fdcId": 169098
+  },
+  {
+   "id": "apple-juice",
+   "name": "苹果汁",
+   "aliases": [],
+   "initials": [
+    "pgz"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 46,
+   "proteinG": 0.1,
+   "carbsG": 11.3,
+   "fatG": 0.1,
+   "servings": [
+    {
+     "label": "1 杯",
+     "grams": 250
+    }
+   ],
+   "fdcId": 173933
+  },
+  {
+   "id": "beer",
+   "name": "啤酒",
+   "aliases": [],
+   "initials": [
+    "pj"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 43,
+   "proteinG": 0.5,
+   "carbsG": 3.6,
+   "fatG": 0,
+   "servings": [
+    {
+     "label": "1 罐 330 ml",
+     "grams": 330
+    }
+   ],
+   "fdcId": 168746
+  },
+  {
+   "id": "coffee",
+   "name": "黑咖啡",
+   "aliases": [
+    "美式",
+    "咖啡"
+   ],
+   "initials": [
+    "hkf",
+    "ms",
+    "kf"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 1,
+   "proteinG": 0.1,
+   "carbsG": 0,
+   "fatG": 0,
+   "servings": [
+    {
+     "label": "1 杯",
+     "grams": 240
+    }
+   ],
+   "fdcId": 171890
+  },
+  {
+   "id": "latte",
+   "name": "拿铁",
+   "aliases": [
+    "咖啡拿铁"
+   ],
+   "initials": [
+    "nt",
+    "kfnt"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 54,
+   "proteinG": 2.9,
+   "carbsG": 4.4,
+   "fatG": 2.8,
+   "servings": [
+    {
+     "label": "大杯 470 ml",
+     "grams": 470
+    }
+   ],
+   "fdcId": null,
+   "note": "通用值（全脂牛奶拿铁通用值）"
+  },
+  {
+   "id": "green-tea",
+   "name": "绿茶（泡）",
+   "aliases": [
+    "茶",
+    "绿茶"
+   ],
+   "initials": [
+    "lc",
+    "c"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 1,
+   "proteinG": 0.2,
+   "carbsG": 0,
+   "fatG": 0,
+   "servings": [
+    {
+     "label": "1 杯",
+     "grams": 240
+    }
+   ],
+   "fdcId": 171917
+  },
+  {
+   "id": "soy-sauce",
+   "name": "酱油",
+   "aliases": [
+    "生抽"
+   ],
+   "initials": [
+    "jy",
+    "sc"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 53,
+   "proteinG": 8.1,
+   "carbsG": 4.9,
+   "fatG": 0.6,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 15
+    }
+   ],
+   "fdcId": 174277
+  },
+  {
+   "id": "ketchup",
+   "name": "番茄酱",
+   "aliases": [],
+   "initials": [
+    "fqj"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 101,
+   "proteinG": 1,
+   "carbsG": 27.4,
+   "fatG": 0.1,
+   "servings": [
+    {
+     "label": "1 勺",
+     "grams": 15
+    }
+   ],
+   "fdcId": 168556
+  },
+  {
+   "id": "vinegar",
+   "name": "醋",
+   "aliases": [
+    "陈醋",
+    "香醋"
+   ],
+   "initials": [
+    "c",
+    "cc",
+    "xc"
+   ],
+   "category": "other",
+   "basis": "per100g",
+   "kcal": 21,
+   "proteinG": 0,
+   "carbsG": 0.9,
+   "fatG": 0,
+   "servings": [],
+   "fdcId": 173469
+  }
+ ]
+}

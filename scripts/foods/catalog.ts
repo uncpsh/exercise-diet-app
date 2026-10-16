@@ -1,0 +1,302 @@
+/**
+ * 内置常用食材清单（中文名、别名、对应的 USDA 条目、常用份量）。营养数值由 build-foods.ts 从 USDA 数据里取。
+ *
+ * 补充一种食材：
+ *   1. 先查 USDA 的英文条目：npx tsx scripts/foods/search-usda.ts tofu firm
+ *   2. 在下面对应类别里加一行，q 写条目描述里的关键词（逗号分隔，全部包含才算匹配；同时匹配多条时取最短的那条），
+ *      或者直接写 fdc: 编号。USDA 没有的中式食物用 generic 填通用值并注明来源。
+ *   3. 运行 npm run foods:build，看打印出来的对照表是否选对了条目。
+ */
+import type { z } from 'zod';
+import type { FoodCategorySchema } from '../../src/schema/foods';
+
+type Category = z.infer<typeof FoodCategorySchema>;
+
+export interface CatalogEntry {
+  id: string;
+  name: string;
+  aliases?: string[];
+  category: Category;
+  /** USDA 描述关键词（逗号分隔，全部包含） */
+  q?: string;
+  /** 排除含这些词的条目 */
+  x?: string[];
+  /** 直接指定 USDA 编号 */
+  fdc?: number;
+  /** USDA 没有的食物：每 100 g 的通用值 */
+  generic?: { kcal: number; proteinG: number; carbsG: number; fatG: number; from: string };
+  /** 常用份量 [名称, 克] */
+  servings?: [string, number][];
+  note?: string;
+}
+
+const CN = '《中国食物成分表》常见值';
+
+export const CATALOG: CatalogEntry[] = [
+  // ---------------- 肉类 ----------------
+  { id: 'chicken-breast', name: '鸡胸肉', aliases: ['鸡胸', '鸡脯肉'], category: 'meat', fdc: 171077, servings: [['1 块', 150]], note: '生重，去皮去骨' },
+  { id: 'chicken-breast-cooked', name: '鸡胸肉（熟）', aliases: ['熟鸡胸', '水煮鸡胸', '烤鸡胸'], category: 'meat', q: 'chicken, broilers or fryers, breast, meat only, cooked, roasted', servings: [['1 块', 120]] },
+  { id: 'chicken-thigh', name: '鸡腿肉', aliases: ['去皮鸡腿', '鸡腿'], category: 'meat', q: 'chicken, broilers or fryers, thigh, meat only, raw', servings: [['1 只去骨', 100]], note: '生重，去皮去骨' },
+  { id: 'chicken-wing', name: '鸡翅', aliases: ['鸡翅中', '鸡翅膀'], category: 'meat', q: 'chicken, broilers or fryers, wing, meat and skin, raw', servings: [['1 个（可食部分）', 30]], note: '生重，带皮' },
+  { id: 'chicken-drumstick', name: '鸡腿（带皮）', aliases: ['琵琶腿', '小鸡腿'], category: 'meat', q: 'chicken, broilers or fryers, drumstick, meat and skin, raw', servings: [['1 只（可食部分）', 70]] },
+  { id: 'chicken-liver', name: '鸡肝', category: 'meat', q: 'chicken, liver, all classes, raw' },
+  { id: 'duck', name: '鸭肉', aliases: ['鸭子'], category: 'meat', q: 'duck, domesticated, meat only, raw' },
+  { id: 'turkey-breast', name: '火鸡胸肉', aliases: ['火鸡'], category: 'meat', q: 'turkey, whole, breast, meat only, raw' },
+  { id: 'beef-lean', name: '瘦牛肉', aliases: ['牛肉', '牛里脊', '牛瘦肉'], category: 'meat', q: 'beef, round, eye of round, roast, separable lean only, trimmed to 0" fat, select, raw', servings: [['1 份', 100]], note: '生重' },
+  { id: 'beef-ground', name: '牛肉末', aliases: ['牛肉馅', '牛绞肉'], category: 'meat', q: 'beef, ground, 90% lean meat / 10% fat, raw' },
+  { id: 'beef-brisket', name: '牛腩', aliases: ['牛胸肉'], category: 'meat', q: 'beef, brisket, flat half, separable lean and fat, trimmed to 0" fat, all grades, raw' },
+  { id: 'beef-steak', name: '牛排', aliases: ['西冷', '沙朗'], category: 'meat', q: 'beef, top sirloin, steak, separable lean and fat, trimmed to 1/8" fat, all grades, raw', servings: [['1 块', 200]] },
+  { id: 'beef-shank', name: '牛腱子', aliases: ['牛腱', '卤牛肉'], category: 'meat', q: 'beef, shank crosscuts, separable lean only, trimmed to 1/4" fat, choice, raw' },
+  { id: 'beef-jerky', name: '牛肉干', category: 'meat', q: 'snacks, beef jerky, chopped and formed' },
+  { id: 'pork-tenderloin', name: '猪里脊', aliases: ['里脊', '猪瘦肉', '瘦肉', '猪肉'], category: 'meat', q: 'pork, fresh, loin, tenderloin, separable lean only, raw', servings: [['1 份', 100]] },
+  { id: 'pork-belly', name: '五花肉', aliases: ['猪五花', '肥肉'], category: 'meat', q: 'pork, fresh, belly, raw' },
+  { id: 'pork-ground', name: '猪肉末', aliases: ['猪肉馅', '肉末', '肉馅'], category: 'meat', q: 'pork, fresh, ground, raw' },
+  { id: 'pork-ribs', name: '排骨', aliases: ['猪排骨', '肋排'], category: 'meat', q: 'pork, fresh, spareribs, separable lean and fat, raw', note: '可食部分' },
+  { id: 'pork-liver', name: '猪肝', category: 'meat', q: 'pork, fresh, variety meats and by-products, liver, raw' },
+  { id: 'lamb', name: '羊肉', aliases: ['羊腿肉', '羊肉片'], category: 'meat', fdc: 172491, note: '瘦肉，生重' },
+  { id: 'ham', name: '火腿', aliases: ['火腿片'], category: 'meat', q: 'ham, sliced, regular (approximately 11% fat)' },
+  { id: 'bacon', name: '培根', category: 'meat', q: 'pork, cured, bacon, cooked, pan-fried', servings: [['1 片', 8]] },
+  { id: 'chinese-sausage', name: '香肠', aliases: ['广式香肠', '腊肠'], category: 'meat', generic: { kcal: 508, proteinG: 24.1, carbsG: 11.2, fatG: 40.7, from: CN }, servings: [['1 根', 40]] },
+  { id: 'luncheon-meat', name: '午餐肉', category: 'meat', q: 'luncheon meat, pork, canned' },
+  { id: 'hot-dog', name: '热狗肠', aliases: ['火腿肠'], category: 'meat', q: 'frankfurter, beef, unheated', servings: [['1 根', 50]] },
+
+  // ---------------- 水产 ----------------
+  { id: 'shrimp', name: '虾', aliases: ['虾仁', '基围虾', '大虾'], category: 'seafood', q: 'crustaceans, shrimp, raw', servings: [['10 只虾仁', 80]] },
+  { id: 'salmon', name: '三文鱼', aliases: ['鲑鱼'], category: 'seafood', q: 'fish, salmon, atlantic, farmed, raw', servings: [['1 块', 120]] },
+  { id: 'cod', name: '鳕鱼', category: 'seafood', q: 'fish, cod, atlantic, raw' },
+  { id: 'tuna-canned', name: '金枪鱼罐头（水浸）', aliases: ['金枪鱼', '吞拿鱼'], category: 'seafood', q: 'fish, tuna, light, canned in water, drained solids', x: ['salt'], servings: [['1 罐（沥干）', 120]] },
+  { id: 'tilapia', name: '罗非鱼', aliases: ['非洲鲫鱼'], category: 'seafood', q: 'fish, tilapia, raw' },
+  { id: 'sea-bass', name: '鲈鱼', category: 'seafood', q: 'fish, sea bass, mixed species, raw' },
+  { id: 'carp', name: '鲤鱼', aliases: ['草鱼', '鲫鱼'], category: 'seafood', q: 'fish, carp, raw', note: '草鱼、鲫鱼按鲤鱼近似' },
+  { id: 'sole', name: '龙利鱼', aliases: ['比目鱼'], category: 'seafood', q: 'fish, flatfish (flounder and sole species), raw' },
+  { id: 'mackerel', name: '鲭鱼', aliases: ['青花鱼', '鲅鱼'], category: 'seafood', q: 'fish, mackerel, atlantic, raw' },
+  { id: 'eel', name: '鳗鱼', category: 'seafood', q: 'fish, eel, mixed species, raw' },
+  { id: 'squid', name: '鱿鱼', aliases: ['墨鱼'], category: 'seafood', q: 'mollusks, squid, mixed species, raw' },
+  { id: 'scallop', name: '扇贝', aliases: ['带子', '扇贝肉'], category: 'seafood', q: 'mollusks, scallop, mixed species, raw' },
+  { id: 'clam', name: '蛤蜊', aliases: ['花甲', '蛤'], category: 'seafood', q: 'mollusks, clam, mixed species, raw' },
+  { id: 'oyster', name: '生蚝', aliases: ['牡蛎', '蚝'], category: 'seafood', q: 'mollusks, oyster, eastern, wild, raw' },
+  { id: 'crab', name: '螃蟹', aliases: ['蟹肉', '蟹'], category: 'seafood', q: 'crustaceans, crab, blue, raw' },
+
+  // ---------------- 蛋 ----------------
+  { id: 'egg', name: '鸡蛋', aliases: ['蛋', '生鸡蛋', '荷包蛋', '蒸蛋'], category: 'egg', q: 'egg, whole, raw, fresh', servings: [['1 个', 50]] },
+  { id: 'egg-boiled', name: '水煮蛋', aliases: ['煮鸡蛋', '白煮蛋'], category: 'egg', q: 'egg, whole, cooked, hard-boiled', servings: [['1 个', 50]] },
+  { id: 'egg-fried', name: '煎蛋', aliases: ['荷包蛋（煎）'], category: 'egg', q: 'egg, whole, cooked, fried', servings: [['1 个', 46]] },
+  { id: 'egg-white', name: '蛋白', aliases: ['鸡蛋白', '蛋清'], category: 'egg', q: 'egg, white, raw, fresh', servings: [['1 个蛋的蛋白', 33]] },
+  { id: 'egg-yolk', name: '蛋黄', aliases: ['鸡蛋黄'], category: 'egg', q: 'egg, yolk, raw, fresh', servings: [['1 个', 17]] },
+  { id: 'duck-egg', name: '鸭蛋', category: 'egg', q: 'egg, duck, whole, fresh, raw', servings: [['1 个', 70]] },
+  { id: 'quail-egg', name: '鹌鹑蛋', category: 'egg', q: 'egg, quail, whole, fresh, raw', servings: [['1 个', 9]] },
+  { id: 'salted-duck-egg', name: '咸鸭蛋', category: 'egg', generic: { kcal: 190, proteinG: 12.7, carbsG: 6.3, fatG: 12.7, from: CN }, servings: [['1 个', 60]] },
+
+  // ---------------- 奶 ----------------
+  { id: 'milk-whole', name: '全脂牛奶', aliases: ['牛奶', '纯牛奶', '鲜牛奶'], category: 'dairy', q: 'milk, whole, 3.25% milkfat, with added vitamin d', servings: [['1 盒 250 ml', 258]] },
+  { id: 'milk-lowfat', name: '低脂牛奶', category: 'dairy', q: 'milk, lowfat, fluid, 1% milkfat, with added vitamin a and vitamin d', servings: [['1 盒 250 ml', 258]] },
+  { id: 'milk-skim', name: '脱脂牛奶', category: 'dairy', q: 'milk, nonfat, fluid, with added vitamin a and vitamin d (fat free or skim)', servings: [['1 盒 250 ml', 258]] },
+  { id: 'yogurt-plain', name: '原味酸奶', aliases: ['酸奶', '酸牛奶'], category: 'dairy', q: 'yogurt, plain, whole milk', servings: [['1 杯', 200]] },
+  { id: 'greek-yogurt', name: '希腊酸奶', aliases: ['无糖希腊酸奶'], category: 'dairy', fdc: 170894, servings: [['1 杯', 170]], note: '脱脂' },
+  { id: 'cheese-slice', name: '芝士片', aliases: ['奶酪片', '芝士'], category: 'dairy', q: 'cheese, pasteurized process, american, fortified with vitamin d', servings: [['1 片', 20]] },
+  { id: 'cheddar', name: '切达奶酪', aliases: ['奶酪'], category: 'dairy', fdc: 173414 },
+  { id: 'mozzarella', name: '马苏里拉奶酪', aliases: ['马苏里拉'], category: 'dairy', q: 'cheese, mozzarella, whole milk' },
+  { id: 'milk-powder', name: '全脂奶粉', aliases: ['奶粉'], category: 'dairy', q: 'milk, dry, whole, with added vitamin d', servings: [['1 勺', 25]] },
+  { id: 'cream', name: '淡奶油', aliases: ['稀奶油', '鲜奶油'], category: 'dairy', q: 'cream, fluid, heavy whipping' },
+  { id: 'ice-cream', name: '冰淇淋', aliases: ['雪糕'], category: 'dairy', q: 'ice creams, vanilla', x: ['light', 'rich', 'fat free'], servings: [['1 个球', 70]] },
+
+  // ---------------- 豆制品 ----------------
+  { id: 'tofu-firm', name: '北豆腐', aliases: ['老豆腐', '豆腐'], category: 'soy', q: 'tofu, raw, firm, prepared with calcium sulfate', servings: [['1 块', 150]] },
+  { id: 'tofu-soft', name: '嫩豆腐', aliases: ['南豆腐', '内酯豆腐'], category: 'soy', q: 'tofu, soft, prepared with calcium sulfate and magnesium chloride (nigari)' },
+  { id: 'tofu-fried', name: '油豆腐', aliases: ['豆腐泡'], category: 'soy', q: 'tofu, fried', x: ['calcium'] },
+  { id: 'dried-tofu', name: '豆腐干', aliases: ['豆干', '香干'], category: 'soy', generic: { kcal: 142, proteinG: 16.2, carbsG: 4.0, fatG: 7.0, from: CN } },
+  { id: 'yuba', name: '腐竹', aliases: ['豆腐皮', '千张'], category: 'soy', generic: { kcal: 461, proteinG: 44.6, carbsG: 22.3, fatG: 21.7, from: CN }, note: '干重' },
+  { id: 'soymilk', name: '豆浆', aliases: ['无糖豆浆', '豆奶'], category: 'soy', q: 'soymilk, original and vanilla, unfortified', servings: [['1 杯 250 ml', 250]] },
+  { id: 'soybeans', name: '黄豆', aliases: ['大豆'], category: 'soy', q: 'soybeans, mature seeds, raw', note: '干重' },
+  { id: 'edamame', name: '毛豆', category: 'soy', q: 'edamame, frozen, prepared' },
+  { id: 'natto', name: '纳豆', category: 'soy', q: 'natto', servings: [['1 盒', 50]] },
+  { id: 'soybean-sprouts', name: '黄豆芽', category: 'soy', generic: { kcal: 44, proteinG: 4.5, carbsG: 4.5, fatG: 1.6, from: CN } },
+
+  // ---------------- 主食 ----------------
+  { id: 'rice-cooked', name: '米饭', aliases: ['白米饭', '大米饭', '饭'], category: 'staple', q: 'rice, white, long-grain, regular, enriched, cooked', servings: [['1 碗', 200], ['1 小碗', 150]], note: '熟重' },
+  { id: 'brown-rice-cooked', name: '糙米饭', aliases: ['糙米'], category: 'staple', q: 'rice, brown, long-grain, cooked', servings: [['1 碗', 200]], note: '熟重' },
+  { id: 'rice-raw', name: '大米（生）', aliases: ['生米', '大米'], category: 'staple', q: 'rice, white, long-grain, regular, raw, enriched', note: '生重，煮熟后约变 2.5 倍重' },
+  { id: 'glutinous-rice', name: '糯米饭', aliases: ['糯米'], category: 'staple', q: 'rice, white, glutinous, cooked', note: '熟重' },
+  { id: 'rice-porridge', name: '白粥', aliases: ['大米粥', '稀饭', '粥'], category: 'staple', generic: { kcal: 46, proteinG: 1.1, carbsG: 9.9, fatG: 0.3, from: CN }, servings: [['1 碗', 250]] },
+  { id: 'millet-cooked', name: '小米饭', aliases: ['小米'], category: 'staple', q: 'millet, cooked', note: '熟重' },
+  { id: 'millet-porridge', name: '小米粥', category: 'staple', generic: { kcal: 46, proteinG: 1.4, carbsG: 8.4, fatG: 0.7, from: CN }, servings: [['1 碗', 250]] },
+  { id: 'quinoa-cooked', name: '藜麦饭', aliases: ['藜麦'], category: 'staple', q: 'quinoa, cooked', note: '熟重' },
+  { id: 'noodles-cooked', name: '面条（熟）', aliases: ['面条', '煮面', '挂面', '意面', '意大利面'], category: 'staple', q: 'pasta, cooked, enriched, without added salt', x: ['whole', 'spinach', 'protein', 'corn', 'fresh'], servings: [['1 碗', 250]], note: '熟重' },
+  { id: 'noodles-dry', name: '挂面（干）', aliases: ['干面条', '意面（干）'], category: 'staple', q: 'pasta, dry, enriched', x: ['whole', 'spinach', 'protein', 'corn', 'gluten'], servings: [['1 把', 100]], note: '干重' },
+  { id: 'egg-noodles-cooked', name: '鸡蛋面（熟）', aliases: ['鸡蛋面'], category: 'staple', q: 'noodles, egg, cooked, enriched', x: ['spinach', 'added salt'] },
+  { id: 'rice-noodles', name: '米粉（熟）', aliases: ['米粉', '米线', '河粉', '粿条'], category: 'staple', q: 'rice noodles, cooked', note: '熟重' },
+  { id: 'soba-cooked', name: '荞麦面（熟）', aliases: ['荞麦面'], category: 'staple', q: 'noodles, japanese, soba, cooked' },
+  { id: 'cellophane-noodles', name: '粉丝（干）', aliases: ['粉丝', '粉条', '龙口粉丝'], category: 'staple', q: 'noodles, chinese, cellophane or long rice (mung beans), dehydrated', note: '干重' },
+  { id: 'instant-noodles', name: '方便面', aliases: ['泡面'], category: 'staple', q: 'soup, ramen noodle, any flavor, dry', servings: [['1 包', 85]], note: '干重，含调料包' },
+  { id: 'steamed-bun', name: '馒头', aliases: ['白馒头', '花卷'], category: 'staple', generic: { kcal: 223, proteinG: 7.0, carbsG: 47.0, fatG: 1.1, from: CN }, servings: [['1 个', 100]] },
+  { id: 'baozi-pork', name: '肉包子', aliases: ['包子', '猪肉包'], category: 'staple', generic: { kcal: 227, proteinG: 8.4, carbsG: 32.4, fatG: 7.1, from: CN }, servings: [['1 个', 80]] },
+  { id: 'dumplings-pork', name: '猪肉水饺', aliases: ['饺子', '水饺'], category: 'staple', generic: { kcal: 240, proteinG: 9.0, carbsG: 28.0, fatG: 10.0, from: CN }, servings: [['10 个', 250]] },
+  { id: 'youtiao', name: '油条', category: 'staple', generic: { kcal: 388, proteinG: 6.9, carbsG: 51.0, fatG: 17.6, from: CN }, servings: [['1 根', 60]] },
+  { id: 'white-bread', name: '白面包', aliases: ['吐司', '面包', '切片面包'], category: 'staple', q: 'bread, white, commercially prepared (includes soft bread crumbs)', servings: [['1 片', 30]] },
+  { id: 'whole-wheat-bread', name: '全麦面包', aliases: ['全麦吐司'], category: 'staple', q: 'bread, whole-wheat, commercially prepared', x: ['toasted'], servings: [['1 片', 32]] },
+  { id: 'baguette', name: '法棍', aliases: ['法式面包'], category: 'staple', q: 'bread, french or vienna (includes sourdough)', x: ['toasted'] },
+  { id: 'bagel', name: '贝果', category: 'staple', q: 'bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)', servings: [['1 个', 100]] },
+  { id: 'oats', name: '燕麦片', aliases: ['燕麦', '麦片', '纯燕麦'], category: 'staple', q: 'cereals, oats, regular and quick, not fortified, dry', servings: [['1 份', 40]], note: '干重' },
+  { id: 'oatmeal-cooked', name: '燕麦粥', aliases: ['煮燕麦'], category: 'staple', fdc: 173905, servings: [['1 碗', 250]] },
+  { id: 'cornflakes', name: '玉米片', aliases: ['早餐谷物'], category: 'staple', fdc: 174648, servings: [['1 份', 30]] },
+  { id: 'sweet-potato', name: '红薯', aliases: ['地瓜', '番薯', '烤红薯', '紫薯'], category: 'staple', q: 'sweet potato, cooked, baked in skin, flesh, without salt', servings: [['1 个中等', 150]], note: '熟重，紫薯按红薯近似' },
+  { id: 'sweet-potato-raw', name: '红薯（生）', aliases: ['生红薯'], category: 'staple', q: 'sweet potato, raw, unprepared' },
+  { id: 'potato', name: '土豆', aliases: ['马铃薯', '洋芋'], category: 'staple', q: 'potatoes, flesh and skin, raw', servings: [['1 个中等', 200]] },
+  { id: 'potato-boiled', name: '土豆（煮熟）', aliases: ['煮土豆'], category: 'staple', q: 'potatoes, boiled, cooked without skin, flesh, without salt' },
+  { id: 'corn', name: '玉米', aliases: ['甜玉米', '玉米棒'], category: 'staple', q: 'corn, sweet, yellow, cooked, boiled, drained, without salt', servings: [['1 根（可食部分）', 150]] },
+  { id: 'yam', name: '山药', aliases: ['淮山'], category: 'staple', generic: { kcal: 57, proteinG: 1.9, carbsG: 12.4, fatG: 0.2, from: CN }, note: 'USDA 的 yam 是热带山药，与国内山药差别大' },
+  { id: 'taro', name: '芋头', aliases: ['芋艿'], category: 'staple', q: 'taro, raw' },
+  { id: 'crackers', name: '苏打饼干', aliases: ['饼干', '咸饼干'], category: 'staple', q: 'crackers, saltines', x: ['low salt', 'unsalted', 'fat-free', 'whole wheat'], servings: [['4 片', 12]] },
+  { id: 'rice-cake-puffed', name: '米饼', aliases: ['膨化米饼'], category: 'staple', fdc: 170250 },
+  { id: 'pizza', name: '披萨', aliases: ['芝士披萨'], category: 'staple', q: 'pizza, cheese topping, regular crust, frozen, cooked', servings: [['1 块', 100]] },
+
+  // ---------------- 蔬菜 ----------------
+  { id: 'broccoli', name: '西兰花', aliases: ['西蓝花', '青花菜'], category: 'vegetable', q: 'broccoli, raw' },
+  { id: 'cauliflower', name: '菜花', aliases: ['花菜', '花椰菜'], category: 'vegetable', q: 'cauliflower, raw' },
+  { id: 'spinach', name: '菠菜', category: 'vegetable', q: 'spinach, raw' },
+  { id: 'lettuce', name: '生菜', aliases: ['球生菜'], category: 'vegetable', q: 'lettuce, iceberg (includes crisphead types), raw' },
+  { id: 'romaine', name: '罗马生菜', aliases: ['油麦菜'], category: 'vegetable', q: 'lettuce, cos or romaine, raw' },
+  { id: 'napa-cabbage', name: '大白菜', aliases: ['白菜'], category: 'vegetable', q: 'cabbage, chinese (pe-tsai), raw' },
+  { id: 'bok-choy', name: '小白菜', aliases: ['青菜', '上海青', '油菜'], category: 'vegetable', q: 'cabbage, chinese (pak-choi), raw' },
+  { id: 'cabbage', name: '圆白菜', aliases: ['包菜', '卷心菜', '洋白菜'], category: 'vegetable', q: 'cabbage, raw' },
+  { id: 'red-cabbage', name: '紫甘蓝', category: 'vegetable', q: 'cabbage, red, raw' },
+  { id: 'gai-lan', name: '芥蓝', category: 'vegetable', q: 'broccoli, chinese, cooked' },
+  { id: 'water-spinach', name: '空心菜', aliases: ['通菜', '蕹菜'], category: 'vegetable', q: 'water convolvulus, raw' },
+  { id: 'amaranth', name: '苋菜', category: 'vegetable', q: 'amaranth leaves, raw' },
+  { id: 'garland-chrysanthemum', name: '茼蒿', category: 'vegetable', q: 'chrysanthemum, garland, raw' },
+  { id: 'celery', name: '芹菜', aliases: ['西芹'], category: 'vegetable', q: 'celery, raw' },
+  { id: 'carrot', name: '胡萝卜', aliases: ['红萝卜'], category: 'vegetable', q: 'carrots, raw', x: ['baby'], servings: [['1 根', 80]] },
+  { id: 'daikon', name: '白萝卜', aliases: ['萝卜'], category: 'vegetable', q: 'radishes, oriental, raw' },
+  { id: 'tomato', name: '西红柿', aliases: ['番茄'], category: 'vegetable', q: 'tomatoes, red, ripe, raw, year round average', servings: [['1 个', 150]] },
+  { id: 'cherry-tomato', name: '圣女果', aliases: ['小番茄', '樱桃番茄'], category: 'vegetable', q: 'tomatoes, red, ripe, raw, year round average', note: '按番茄近似' },
+  { id: 'cucumber', name: '黄瓜', aliases: ['青瓜'], category: 'vegetable', q: 'cucumber, with peel, raw', servings: [['1 根', 200]] },
+  { id: 'green-pepper', name: '青椒', aliases: ['柿子椒', '甜椒'], category: 'vegetable', q: 'peppers, sweet, green, raw' },
+  { id: 'red-pepper', name: '彩椒', aliases: ['红椒', '红甜椒', '黄椒'], category: 'vegetable', q: 'peppers, sweet, red, raw' },
+  { id: 'chili', name: '辣椒', aliases: ['尖椒', '小米辣'], category: 'vegetable', q: 'peppers, hot chili, red, raw' },
+  { id: 'eggplant', name: '茄子', category: 'vegetable', q: 'eggplant, raw' },
+  { id: 'onion', name: '洋葱', category: 'vegetable', q: 'onions, raw' },
+  { id: 'scallion', name: '葱', aliases: ['小葱', '大葱', '香葱'], category: 'vegetable', q: 'onions, spring or scallions (includes tops and bulb), raw' },
+  { id: 'garlic', name: '大蒜', aliases: ['蒜', '蒜头'], category: 'vegetable', q: 'garlic, raw' },
+  { id: 'ginger', name: '生姜', aliases: ['姜'], category: 'vegetable', q: 'ginger root, raw' },
+  { id: 'chives', name: '韭菜', category: 'vegetable', q: 'chives, raw' },
+  { id: 'wax-gourd', name: '冬瓜', category: 'vegetable', q: 'waxgourd, (chinese preserving melon), raw' },
+  { id: 'bitter-gourd', name: '苦瓜', category: 'vegetable', q: 'balsam-pear (bitter gourd), pods, raw' },
+  { id: 'luffa', name: '丝瓜', category: 'vegetable', q: 'gourd, dishcloth (towelgourd), raw' },
+  { id: 'zucchini', name: '西葫芦', aliases: ['角瓜'], category: 'vegetable', q: 'squash, summer, zucchini, includes skin, raw' },
+  { id: 'pumpkin', name: '南瓜', aliases: ['倭瓜'], category: 'vegetable', q: 'pumpkin, raw' },
+  { id: 'lotus-root', name: '莲藕', aliases: ['藕'], category: 'vegetable', q: 'lotus root, raw' },
+  { id: 'bamboo-shoots', name: '竹笋', aliases: ['笋'], category: 'vegetable', q: 'bamboo shoots, raw' },
+  { id: 'mung-bean-sprouts', name: '绿豆芽', aliases: ['豆芽'], category: 'vegetable', q: 'mung beans, mature seeds, sprouted, raw' },
+  { id: 'green-beans', name: '四季豆', aliases: ['豆角', '芸豆'], category: 'vegetable', q: 'beans, snap, green, raw' },
+  { id: 'peas', name: '豌豆', aliases: ['青豆'], category: 'vegetable', q: 'peas, green, raw' },
+  { id: 'snow-peas', name: '荷兰豆', aliases: ['甜豆'], category: 'vegetable', q: 'peas, edible-podded, raw' },
+  { id: 'asparagus', name: '芦笋', category: 'vegetable', q: 'asparagus, raw' },
+  { id: 'okra', name: '秋葵', category: 'vegetable', q: 'okra, raw' },
+  { id: 'enoki', name: '金针菇', category: 'vegetable', q: 'mushrooms, enoki, raw' },
+  { id: 'shiitake', name: '香菇', aliases: ['冬菇'], category: 'vegetable', q: 'mushrooms, shiitake, raw' },
+  { id: 'oyster-mushroom', name: '平菇', aliases: ['蘑菇'], category: 'vegetable', q: 'mushrooms, oyster, raw' },
+  { id: 'white-mushroom', name: '口蘑', aliases: ['白蘑菇', '洋蘑菇'], category: 'vegetable', q: 'mushrooms, white, raw' },
+  { id: 'wood-ear', name: '木耳（干）', aliases: ['木耳', '黑木耳'], category: 'vegetable', q: 'fungi, cloud ears, dried', note: '干重，泡发后约变 8–10 倍重' },
+  { id: 'kelp', name: '海带', aliases: ['昆布'], category: 'vegetable', q: 'seaweed, kelp, raw' },
+  { id: 'laver', name: '紫菜（鲜）', aliases: ['紫菜'], category: 'vegetable', q: 'seaweed, laver, raw', note: '鲜重' },
+  { id: 'laver-dried', name: '紫菜（干）', aliases: ['干紫菜', '海苔'], category: 'vegetable', generic: { kcal: 250, proteinG: 26.7, carbsG: 44.1, fatG: 1.1, from: CN }, servings: [['1 小片', 3]] },
+  { id: 'kale', name: '羽衣甘蓝', category: 'vegetable', q: 'kale, raw' },
+  { id: 'mixed-veg', name: '冷冻杂菜', aliases: ['杂菜', '什锦蔬菜'], category: 'vegetable', q: 'vegetables, mixed, frozen, unprepared' },
+
+  // ---------------- 水果 ----------------
+  { id: 'apple', name: '苹果', category: 'fruit', q: 'apples, raw, with skin (includes foods for usda\'s food distribution program)', servings: [['1 个', 200]] },
+  { id: 'banana', name: '香蕉', category: 'fruit', q: 'bananas, raw', servings: [['1 根（去皮）', 120]] },
+  { id: 'orange', name: '橙子', aliases: ['橙', '脐橙'], category: 'fruit', q: 'oranges, raw, all commercial varieties', servings: [['1 个（去皮）', 150]] },
+  { id: 'tangerine', name: '橘子', aliases: ['桔子', '砂糖橘', '柑橘'], category: 'fruit', q: 'tangerines, (mandarin oranges), raw', servings: [['1 个（去皮）', 80]] },
+  { id: 'pomelo', name: '柚子', aliases: ['柚'], category: 'fruit', q: 'pummelo, raw' },
+  { id: 'grapefruit', name: '西柚', aliases: ['葡萄柚'], category: 'fruit', q: 'grapefruit, raw, pink and red, all areas' },
+  { id: 'lemon', name: '柠檬', category: 'fruit', q: 'lemons, raw, without peel' },
+  { id: 'grapes', name: '葡萄', aliases: ['提子'], category: 'fruit', q: 'grapes, red or green (european type, such as thompson seedless), raw' },
+  { id: 'strawberry', name: '草莓', category: 'fruit', q: 'strawberries, raw' },
+  { id: 'blueberry', name: '蓝莓', category: 'fruit', q: 'blueberries, raw' },
+  { id: 'watermelon', name: '西瓜', category: 'fruit', q: 'watermelon, raw' },
+  { id: 'cantaloupe', name: '哈密瓜', aliases: ['甜瓜', '香瓜'], category: 'fruit', q: 'melons, cantaloupe, raw' },
+  { id: 'pear', name: '梨', aliases: ['雪梨', '鸭梨'], category: 'fruit', q: 'pears, raw', x: ['asian', 'red', 'green', 'bartlett', 'bosc'], servings: [['1 个', 200]] },
+  { id: 'asian-pear', name: '丰水梨', aliases: ['水晶梨'], category: 'fruit', q: 'pears, asian, raw' },
+  { id: 'peach', name: '桃子', aliases: ['桃', '水蜜桃'], category: 'fruit', q: 'peaches, yellow, raw' },
+  { id: 'kiwi', name: '猕猴桃', aliases: ['奇异果'], category: 'fruit', q: 'kiwifruit, green, raw', servings: [['1 个', 75]] },
+  { id: 'pineapple', name: '菠萝', aliases: ['凤梨'], category: 'fruit', q: 'pineapple, raw, all varieties' },
+  { id: 'mango', name: '芒果', category: 'fruit', q: 'mangos, raw' },
+  { id: 'cherries', name: '樱桃', aliases: ['车厘子'], category: 'fruit', q: 'cherries, sweet, raw' },
+  { id: 'lychee', name: '荔枝', category: 'fruit', q: 'litchis, raw' },
+  { id: 'longan', name: '龙眼', aliases: ['桂圆'], category: 'fruit', q: 'longans, raw' },
+  { id: 'plum', name: '李子', category: 'fruit', q: 'plums, raw' },
+  { id: 'apricot', name: '杏', aliases: ['杏子'], category: 'fruit', q: 'apricots, raw' },
+  { id: 'avocado', name: '牛油果', aliases: ['鳄梨'], category: 'fruit', q: 'avocados, raw, all commercial varieties' },
+  { id: 'jujube-dried', name: '红枣（干）', aliases: ['红枣', '大枣', '枣'], category: 'fruit', q: 'jujube, chinese, fresh, dried' },
+  { id: 'raisins', name: '葡萄干', category: 'fruit', q: 'raisins, dark, seedless (includes foods for usda\'s food distribution program)' },
+  { id: 'persimmon', name: '柿子', category: 'fruit', q: 'persimmons, japanese, raw' },
+  { id: 'pomegranate', name: '石榴', category: 'fruit', q: 'pomegranates, raw' },
+  { id: 'papaya', name: '木瓜', category: 'fruit', q: 'papayas, raw' },
+  { id: 'durian', name: '榴莲', category: 'fruit', q: 'durian, raw or frozen' },
+  { id: 'passion-fruit', name: '百香果', category: 'fruit', q: 'passion-fruit, (granadilla), purple, raw' },
+  { id: 'fig', name: '无花果', category: 'fruit', q: 'figs, raw' },
+  { id: 'dragon-fruit', name: '火龙果', category: 'fruit', generic: { kcal: 55, proteinG: 1.1, carbsG: 13.3, fatG: 0.2, from: CN } },
+  { id: 'coconut-water', name: '椰子水', aliases: ['椰青'], category: 'fruit', q: 'nuts, coconut water (liquid from coconuts)' },
+
+  // ---------------- 坚果种子 ----------------
+  { id: 'almonds', name: '杏仁', aliases: ['巴旦木', '扁桃仁'], category: 'nut', q: 'nuts, almonds', x: ['blanched', 'roasted', 'paste', 'butter', 'oil', 'honey'], servings: [['1 小把', 25]] },
+  { id: 'walnuts', name: '核桃', aliases: ['核桃仁'], category: 'nut', q: 'nuts, walnuts, english', servings: [['1 小把', 25]] },
+  { id: 'cashews', name: '腰果', category: 'nut', q: 'nuts, cashew nuts, raw', servings: [['1 小把', 25]] },
+  { id: 'peanuts', name: '花生', aliases: ['花生米', '生花生'], category: 'nut', q: 'peanuts, all types, raw', servings: [['1 小把', 25]] },
+  { id: 'peanuts-roasted', name: '炒花生', aliases: ['烤花生', '熟花生'], category: 'nut', q: 'peanuts, all types, dry-roasted, without salt' },
+  { id: 'pistachios', name: '开心果', category: 'nut', q: 'nuts, pistachio nuts, raw' },
+  { id: 'macadamia', name: '夏威夷果', category: 'nut', q: 'nuts, macadamia nuts, raw' },
+  { id: 'hazelnuts', name: '榛子', category: 'nut', q: 'nuts, hazelnuts or filberts', x: ['blanched', 'roasted'] },
+  { id: 'pecans', name: '碧根果', aliases: ['长寿果'], category: 'nut', q: 'nuts, pecans' },
+  { id: 'pine-nuts', name: '松子', category: 'nut', q: 'nuts, pine nuts, dried' },
+  { id: 'chestnuts', name: '板栗', aliases: ['栗子', '糖炒栗子'], category: 'nut', q: 'nuts, chestnuts, chinese, roasted' },
+  { id: 'sunflower-seeds', name: '瓜子', aliases: ['葵花籽', '瓜子仁'], category: 'nut', q: 'seeds, sunflower seed kernels, dry roasted, without salt', note: '仁' },
+  { id: 'pumpkin-seeds', name: '南瓜子', category: 'nut', q: 'seeds, pumpkin and squash seed kernels, dried' },
+  { id: 'sesame', name: '芝麻', aliases: ['黑芝麻', '白芝麻'], category: 'nut', q: 'seeds, sesame seeds, whole, dried' },
+  { id: 'chia', name: '奇亚籽', category: 'nut', q: 'seeds, chia seeds, dried' },
+  { id: 'flaxseed', name: '亚麻籽', category: 'nut', q: 'seeds, flaxseed' },
+  { id: 'peanut-butter', name: '花生酱', category: 'nut', q: 'peanut butter, smooth style, without salt', servings: [['1 勺', 16]] },
+
+  // ---------------- 油脂 ----------------
+  { id: 'peanut-oil', name: '花生油', aliases: ['食用油', '炒菜油'], category: 'oil', q: 'oil, peanut, salad or cooking', servings: [['1 勺', 10]] },
+  { id: 'canola-oil', name: '菜籽油', aliases: ['菜油'], category: 'oil', q: 'oil, canola', servings: [['1 勺', 10]] },
+  { id: 'soybean-oil', name: '大豆油', aliases: ['色拉油'], category: 'oil', q: 'oil, soybean, salad or cooking', x: ['hydrogenated'], servings: [['1 勺', 10]] },
+  { id: 'corn-oil', name: '玉米油', category: 'oil', fdc: 171029, servings: [['1 勺', 10]] },
+  { id: 'olive-oil', name: '橄榄油', category: 'oil', q: 'oil, olive, salad or cooking', servings: [['1 勺', 10]] },
+  { id: 'sesame-oil', name: '芝麻油', aliases: ['香油', '麻油'], category: 'oil', q: 'oil, sesame, salad or cooking', servings: [['1 小勺', 5]] },
+  { id: 'lard', name: '猪油', category: 'oil', q: 'lard' },
+  { id: 'butter', name: '黄油', category: 'oil', q: 'butter, salted', servings: [['1 小块', 10]] },
+  { id: 'mayonnaise', name: '沙拉酱', aliases: ['蛋黄酱'], category: 'oil', q: 'salad dressing, mayonnaise, regular', servings: [['1 勺', 15]] },
+
+  // ---------------- 运动补剂 ----------------
+  { id: 'whey-protein', name: '乳清蛋白粉', aliases: ['蛋白粉', '乳清', '增肌蛋白'], category: 'supplement', generic: { kcal: 380, proteinG: 78, carbsG: 8, fatG: 4, from: '常见浓缩乳清通用值（各品牌不同，建议扫条码或拍营养成分表）' }, servings: [['1 勺', 30]] },
+  { id: 'whey-isolate', name: '分离乳清蛋白粉', aliases: ['分离乳清'], category: 'supplement', generic: { kcal: 370, proteinG: 90, carbsG: 2, fatG: 1, from: '常见分离乳清通用值（各品牌不同）' }, servings: [['1 勺', 30]] },
+  { id: 'casein', name: '酪蛋白粉', category: 'supplement', generic: { kcal: 360, proteinG: 80, carbsG: 8, fatG: 2, from: '常见酪蛋白通用值（各品牌不同）' }, servings: [['1 勺', 33]] },
+  { id: 'protein-bar', name: '蛋白棒', category: 'supplement', generic: { kcal: 370, proteinG: 33, carbsG: 38, fatG: 12, from: '常见蛋白棒通用值（各品牌不同）' }, servings: [['1 根', 60]] },
+  { id: 'sports-drink', name: '运动饮料', aliases: ['佳得乐', '电解质饮料'], category: 'supplement', fdc: 173660, servings: [['1 瓶 600 ml', 600]] },
+  { id: 'energy-gel', name: '能量胶', category: 'supplement', generic: { kcal: 250, proteinG: 0, carbsG: 63, fatG: 0, from: '常见能量胶通用值（各品牌不同）' }, servings: [['1 支', 40]] },
+  { id: 'mass-gainer', name: '增肌粉', category: 'supplement', generic: { kcal: 380, proteinG: 15, carbsG: 75, fatG: 3, from: '常见增肌粉通用值（各品牌不同）' }, servings: [['1 份', 100]] },
+
+  // ---------------- 其他 ----------------
+  { id: 'sugar', name: '白糖', aliases: ['糖', '砂糖'], category: 'other', q: 'sugars, granulated', servings: [['1 勺', 10]] },
+  { id: 'honey', name: '蜂蜜', category: 'other', q: 'honey', servings: [['1 勺', 20]] },
+  { id: 'jam', name: '果酱', category: 'other', q: 'jams and preserves', x: ['dietetic', 'apricot'], servings: [['1 勺', 20]] },
+  { id: 'dark-chocolate', name: '黑巧克力', aliases: ['巧克力'], category: 'other', q: 'chocolate, dark, 70-85% cacao solids' },
+  { id: 'milk-chocolate', name: '牛奶巧克力', category: 'other', q: 'candies, milk chocolate', x: ['coated', 'with', 'crisped'] },
+  { id: 'potato-chips', name: '薯片', category: 'other', q: 'snacks, potato chips, plain, salted', servings: [['1 小包', 40]] },
+  { id: 'popcorn', name: '爆米花', category: 'other', q: 'snacks, popcorn, air-popped' },
+  { id: 'french-fries', name: '薯条', category: 'other', q: 'fast foods, potato, french fried in vegetable oil', servings: [['中份', 117]] },
+  { id: 'fried-chicken', name: '炸鸡', aliases: ['炸鸡腿', '炸鸡块'], category: 'other', fdc: 170756, note: '带皮带面衣' },
+  { id: 'hamburger', name: '汉堡', category: 'other', q: 'fast foods, hamburger; single, regular patty; plain', servings: [['1 个', 90]] },
+  { id: 'cola', name: '可乐', category: 'other', q: 'beverages, carbonated, cola, regular', x: ['without caffeine'], servings: [['1 罐 330 ml', 340]] },
+  { id: 'orange-juice', name: '橙汁', aliases: ['鲜榨橙汁'], category: 'other', q: 'orange juice, raw', servings: [['1 杯', 250]] },
+  { id: 'apple-juice', name: '苹果汁', category: 'other', q: 'apple juice, canned or bottled, unsweetened, without added ascorbic acid', servings: [['1 杯', 250]] },
+  { id: 'beer', name: '啤酒', category: 'other', q: 'alcoholic beverage, beer, regular, all', servings: [['1 罐 330 ml', 330]] },
+  { id: 'coffee', name: '黑咖啡', aliases: ['美式', '咖啡'], category: 'other', q: 'beverages, coffee, brewed, prepared with tap water', x: ['decaffeinated', 'espresso'], servings: [['1 杯', 240]] },
+  { id: 'latte', name: '拿铁', aliases: ['咖啡拿铁'], category: 'other', generic: { kcal: 54, proteinG: 2.9, carbsG: 4.4, fatG: 2.8, from: '全脂牛奶拿铁通用值' }, servings: [['大杯 470 ml', 470]] },
+  { id: 'green-tea', name: '绿茶（泡）', aliases: ['茶', '绿茶'], category: 'other', q: 'beverages, tea, green, brewed, regular', servings: [['1 杯', 240]] },
+  { id: 'soy-sauce', name: '酱油', aliases: ['生抽'], category: 'other', q: 'soy sauce made from soy and wheat (shoyu)', x: ['low sodium'], servings: [['1 勺', 15]] },
+  { id: 'ketchup', name: '番茄酱', category: 'other', q: 'catsup', x: ['low sodium'], servings: [['1 勺', 15]] },
+  { id: 'vinegar', name: '醋', aliases: ['陈醋', '香醋'], category: 'other', q: 'vinegar, cider' },
+];

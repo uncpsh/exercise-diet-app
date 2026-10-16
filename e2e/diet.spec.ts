@@ -27,7 +27,7 @@ async function setUpProfile(page: Page) {
   await page.getByRole('spinbutton', { name: '体重' }).fill('80');
   await page.getByRole('radiogroup', { name: '目标' }).getByRole('radio', { name: '维持' }).click();
   await page.getByRole('button', { name: '开始记录饮食' }).click();
-  await expect(page.getByTestId('ring-kcal')).toBeVisible();
+  await expect(page.getByTestId('diet-ring')).toBeVisible();
 }
 
 test('9. 拍照记一餐（mock AI）→ 确认页改份量 → 保存 → 今天页热量和蛋白质进度更新', async ({ page }) => {
@@ -90,7 +90,7 @@ test('10. AI 失败 → 提示并转手动记录，保留已输入的内容', as
   await page.getByRole('spinbutton', { name: '第 1 项蛋白质' }).fill('30');
   await page.getByRole('button', { name: '保存' }).click();
   await expect(page.getByTestId('meal-row')).toContainText('一碗牛肉面');
-  await expect(page.getByTestId('ring-kcal-value')).toHaveText('650');
+  await expect(page.getByTestId('diet-eaten')).toHaveText('650');
 });
 
 test('10b. 未配置 key 时 AI 按钮显示「未配置」，其他功能照常', async ({ page }) => {
@@ -181,3 +181,92 @@ test('12. 导出 JSON → 清除数据 → 导入 → 数据完全一致', async
   await page.goto('/');
   await expect(page.getByText('体重 79.5 kg')).toBeVisible();
 });
+
+test('11（第二版）. 扫码命中 → 填量 → 保存；扫码未命中 → 拍营养成分表 → 保存后再扫同一条码直接命中', async ({ page }) => {
+  const barcodeCalls: string[] = [];
+  await page.route('**/api/barcode**', async (route) => {
+    const code = new URL(route.request().url()).searchParams.get('code')!;
+    barcodeCalls.push(code);
+    if (code === '6901939621257') {
+      return route.fulfill({
+        json: { found: true, product: { barcode: code, name: '可口可乐', brand: 'Coca cola', basis: 'per100ml', kcal: 43, proteinG: 0, carbsG: 10.6, fatG: 0, serving: { label: '1 罐（330 ml）', grams: 330 }, complete: true } },
+      });
+    }
+    return route.fulfill({ json: { found: false } });
+  });
+  await page.route('**/api/estimate-food', async (route) => {
+    if (route.request().method() === 'GET') return route.fulfill({ json: { configured: true, model: 'mock' } });
+    expect(route.request().postDataJSON()).toMatchObject({ mode: 'label' });
+    return route.fulfill({
+      json: { label: { productName: '某燕麦饮', basis: 'per100ml', servingSize: null, liquid: true, energy: { value: 250, unit: 'kJ' }, proteinG: 1.5, carbsG: 9, fatG: 1.2 }, note: '请核对能量单位' },
+    });
+  });
+  await openAt(page, '2026-10-14', '15:00');
+  await setUpProfile(page);
+
+  // 命中
+  await page.getByRole('button', { name: '记一餐' }).click();
+  await page.getByRole('button', { name: /扫条码/ }).click();
+  await page.getByRole('textbox', { name: '条码数字' }).fill('6901939621257');
+  await page.getByRole('button', { name: '查询' }).click();
+  await expect(page.getByTestId('food-amount')).toContainText('Coca cola 可口可乐');
+  await expect(page.getByRole('spinbutton', { name: '吃了多少毫升' })).toHaveValue('330');
+  await expect(page.getByTestId('amount-preview')).toContainText('142 kcal');
+  await page.getByRole('button', { name: '加入这一餐' }).click();
+  await page.getByRole('button', { name: '保存' }).click();
+  await expect(page.getByTestId('meal-row')).toContainText('可口可乐');
+  await expect(page.getByTestId('diet-eaten')).toHaveText('142');
+
+  // 未命中 → 营养成分表
+  await page.getByRole('button', { name: '记一餐' }).click();
+  await page.getByRole('button', { name: /扫条码/ }).click();
+  await page.getByRole('textbox', { name: '条码数字' }).fill('6900000000001');
+  await page.getByRole('button', { name: '查询' }).click();
+  await expect(page.getByTestId('scan-message')).toContainText('这个条码没查到');
+  await page.getByTestId('label-camera').setInputFiles({ name: 'label.png', mimeType: 'image/png', buffer: PNG });
+  await expect(page.getByTestId('label-form')).toBeVisible();
+  await expect(page.getByRole('textbox', { name: '商品名' })).toHaveValue('某燕麦饮');
+  await expect(page.getByTestId('label-converted')).toContainText('每 100 ml：60 kcal'); // 250 kJ ÷ 4.184
+  await page.getByRole('button', { name: '数值没问题，填吃了多少' }).click();
+  await page.getByRole('spinbutton', { name: '吃了多少毫升' }).fill('250');
+  await expect(page.getByTestId('amount-preview')).toContainText('150 kcal');
+  await page.getByRole('button', { name: '加入这一餐' }).click();
+  await page.getByRole('button', { name: '保存' }).click();
+  await expect(page.getByTestId('diet-eaten')).toHaveText('292');
+
+  // 再扫同一条码：个人食物库直接命中，不再查条码数据库
+  const callsBefore = barcodeCalls.length;
+  await page.getByRole('button', { name: '记一餐' }).click();
+  await page.getByRole('button', { name: /扫条码/ }).click();
+  await page.getByRole('textbox', { name: '条码数字' }).fill('6900000000001');
+  await page.getByRole('button', { name: '查询' }).click();
+  await expect(page.getByTestId('food-amount')).toContainText('某燕麦饮');
+  await expect(page.getByTestId('food-amount')).toContainText('每 100 ml：60 kcal');
+  expect(barcodeCalls.length).toBe(callsBefore);
+});
+
+test('12（第二版）. 搜索「鸡胸」→ 选中 → 填 150 g → 保存', async ({ page }) => {
+  await mockAi(page, 'not_configured');
+  await openAt(page, '2026-10-14', '12:30');
+  await setUpProfile(page);
+  await page.getByRole('button', { name: '记一餐' }).click();
+  await page.getByRole('button', { name: /搜索食物/ }).click();
+  await page.getByRole('searchbox', { name: '搜索食物' }).fill('鸡胸');
+  const first = page.getByTestId('food-result').first();
+  await expect(first).toContainText('鸡胸肉');
+  await expect(first).toContainText('常用食材');
+  await first.click();
+  await page.getByRole('spinbutton', { name: '吃了多少克' }).fill('150');
+  await expect(page.getByTestId('amount-preview')).toContainText('180 kcal');
+  await page.getByRole('button', { name: '加入这一餐' }).click();
+  await expect(page.getByRole('textbox', { name: '第 1 项名称' })).toHaveValue('鸡胸肉');
+  await page.getByRole('button', { name: '保存' }).click();
+  await expect(page.getByTestId('diet-eaten')).toHaveText('180');
+  await expect(page.getByTestId('diet-protein')).toHaveText('33.8 / 144 g');
+
+  // 记过以后，再搜排在最前，标「我常吃」
+  await page.getByRole('button', { name: '快捷搜索' }).click();
+  await page.getByRole('searchbox', { name: '搜索食物' }).fill('jx');
+  await expect(page.getByTestId('food-result').first()).toContainText('我常吃');
+});
+

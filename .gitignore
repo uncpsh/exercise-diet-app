@@ -14,3 +14,6 @@ blob-report
 # 本机工具配置
 .claude
 .vercel
+
+# 构建食材表时下载的 USDA 数据（可重新下载）
+.cache
