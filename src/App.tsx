@@ -9,6 +9,9 @@ import { ProgressPage, ExerciseHistoryPage } from './pages/ProgressPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { DietPage } from './pages/DietPage';
 import { EditMealPage, NewMealPage } from './pages/MealPages';
+import { SyncHelpPage } from './pages/SyncHelpPage';
+import { WaterPage } from './pages/WaterPage';
+import { syncHealth } from './lib/healthSync';
 
 const NAV = [
   { to: '/', label: '今天', icon: 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z' },
@@ -71,8 +74,25 @@ function useResumeActiveSession() {
   }, [location.pathname, navigate]);
 }
 
+/** 打开 App 和回到前台时拉取手表数据（没填令牌时什么都不做） */
+function useHealthAutoSync() {
+  useEffect(() => {
+    void syncHealth();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void syncHealth();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('online', onVisible);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('online', onVisible);
+    };
+  }, []);
+}
+
 export default function App() {
   useResumeActiveSession();
+  useHealthAutoSync();
   const location = useLocation();
   // 训练中和记一餐时隐藏底部导航，减少误触
   const inSession = location.pathname.startsWith('/session/') || location.pathname.startsWith('/meal/') || location.pathname.endsWith('/new');
@@ -91,13 +111,15 @@ export default function App() {
           <Route path="/progress" element={<ProgressPage />} />
           <Route path="/progress/:exerciseId" element={<ExerciseHistoryPage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/water/:date" element={<WaterPage />} />
+          <Route path="/help/sync" element={<SyncHelpPage />} />
           <Route path="*" element={<DayPage />} />
         </Routes>
       </div>
       {!inSession && (
         <>
           {/* 饮食页底部有自己的快捷栏，不放篮球按钮 */}
-          {!location.pathname.startsWith('/diet') && <BasketballFab />}
+          {!/^\/(diet|water|help)/.test(location.pathname) && <BasketballFab />}
           <BottomNav />
         </>
       )}

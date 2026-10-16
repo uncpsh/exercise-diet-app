@@ -1,6 +1,6 @@
 /** 快捷指令发来的数据格式：能接受的、要拒绝的、按日期 upsert 的规则 */
 import { describe, expect, it } from 'vitest';
-import { HealthSyncPayloadSchema, mergeDayRecord, normalizeSleepStage, toDayRecord } from './health';
+import { HealthSyncPayloadSchema, mergeDayRecord, normalizeSleepStage, parseLooseNumber, toDayRecord } from './health';
 import { appDefaults } from './appDefaults';
 import { FoodTableSchema } from './foods';
 import { program } from '../data/program';
@@ -39,6 +39,23 @@ describe('健康数据同步格式', () => {
     expect(noTz.error!.issues[0]!.message).toContain('带时区的 ISO 8601');
     expect(HealthSyncPayloadSchema.safeParse({ sentAt: example.sentAt }).success).toBe(false);
     expect(HealthSyncPayloadSchema.safeParse({ ...example, hrv: [{ ...example.hrv[0], value: '很高' }] }).success).toBe(false);
+  });
+
+  it('文字形式的数字：单位、千位分隔、逗号小数点', () => {
+    expect(parseLooseNumber('52 次/分')).toBe(52);
+    expect(parseLooseNumber('9,412')).toBe(9412);
+    expect(parseLooseNumber('12,345.6')).toBe(12345.6);
+    expect(parseLooseNumber('48,5')).toBe(48.5);
+    expect(parseLooseNumber(' 812 ')).toBe(812);
+  });
+
+  it('空列表当作没发：晚上再运行一次（没有新的睡眠样本）不会清掉早上存的睡眠', () => {
+    const morning = toDayRecord(HealthSyncPayloadSchema.parse(example), 1);
+    const evening = toDayRecord(HealthSyncPayloadSchema.parse({ sentAt: '2026-10-16T22:00:00+08:00', sleep: [], steps: [{ start: '2026-10-16T00:00:00+08:00', end: '2026-10-16T22:00:00+08:00', value: '9,001' }] }), 2);
+    expect(evening.sleep).toBeUndefined();
+    const merged = mergeDayRecord(morning, evening);
+    expect(merged.sleep).toEqual(morning.sleep);
+    expect(merged.steps).toEqual([expect.objectContaining({ value: 9001 })]);
   });
 
   it('睡眠类型：中文、英文、HealthKit 数字都认', () => {

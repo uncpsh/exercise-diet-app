@@ -1,6 +1,6 @@
 # 部署说明
 
-App 是纯前端 PWA（数据存在手机浏览器的 IndexedDB 里），只有「AI 估算饮食」需要一个服务器函数 `/api/estimate-food`。部署到 Vercel 免费版就够用。
+App 是纯前端 PWA（数据存在手机浏览器的 IndexedDB 里）。服务器上只有三个小函数：AI 估算饮食 `/api/estimate-food`、扫条码查询 `/api/barcode`、手表数据同步 `/api/health-sync`（外加一个 Upstash Redis 存同步来的健康数据）。部署到 Vercel 免费版就够用。
 
 ## 0. 准备
 
@@ -34,7 +34,7 @@ npx playwright install chromium webkit
 npm run test:e2e
 ```
 
-（单元测试 138 个 + 端到端 15 个，包括 SPEC 第 8 节的 12 个流程和 PWA 可安装 / 离线检查；AI 全部用 mock，不花钱。）
+（单元测试 215 个 + 端到端 20 个，包括 SPEC 列出的训练、饮食、喝水、睡眠同步流程和 PWA 可安装 / 离线检查；AI、扫码、同步全部用 mock，不花钱。）
 
 ## 2. 用真实 key 在本地试 AI 估算
 
@@ -127,6 +127,7 @@ git push -u origin main
    | `ANTHROPIC_MODEL` | `claude-opus-5-5` | 必填 |
    | `ANTHROPIC_EFFORT` | `low` | 选填 |
    | `OFF_CONTACT` | 你的邮箱 | 选填。扫条码查的是 Open Food Facts 公开数据库（不需要 key），它建议在请求里带上联系方式 |
+   | `SYNC_TOKEN` | 一串长随机字符 | 手表同步用，见下面 3.3。不用手表同步可以先不填 |
 
 4. 点 **Deploy**。完成后得到 `https://<项目名>.vercel.app`。
 5. 打开 `https://<项目名>.vercel.app/api/estimate-food`，看到 `{"configured":true,"model":"claude-opus-5-5"}` 就说明 AI 已配置。
@@ -136,6 +137,39 @@ git push -u origin main
 - **改了环境变量后要重新部署才生效**（Deployments → 最新一次 → ⋯ → Redeploy）。
 - 之后每次 `git push`，Vercel 会自动重新部署。手机上的 App 下次打开时自动更新；如果更新时正好在训练，进行中的训练会原样恢复。
 - 也可以用命令行部署：`npm i -g vercel` → `vercel` → `vercel env add ANTHROPIC_API_KEY production` → `vercel --prod`。
+
+### 3.3 手表同步（睡眠、步数、静息心率、HRV）
+
+iPhone 快捷指令把健康数据发到 `/api/health-sync`，服务器存进 Upstash Redis，App 打开时拉取。不用手表同步的话这一节可以跳过，App 其他功能不受影响（睡眠可以手动填）。
+
+1. **生成令牌**：在 Mac 的「终端」里运行，复制输出的那一串（64 个字符）：
+
+   ```bash
+   openssl rand -hex 32
+   ```
+
+   这个令牌相当于同步的密码：**不要发给别人、不要放进代码或截图里**。它只出现在三个地方：Vercel 环境变量、iPhone 快捷指令、App 设置页。
+
+2. **添加存储**：Vercel 项目页 → **Storage** → **Create Database** → 选 **Upstash**（Marketplace 里的 Upstash for Redis）→ 免费套餐（Free）→ 地区选离你近的（如 Tokyo / Singapore）→ 创建后 **Connect** 到这个项目。Vercel 会自动加上 `KV_REST_API_URL`、`KV_REST_API_TOKEN` 等环境变量，不用手动填。
+   - 只存健康数据（每天一条，90 天后自动删除），免费额度远远够用。
+
+3. **添加令牌**：项目 → Settings → Environment Variables → 添加 `SYNC_TOKEN`，值填第 1 步的令牌。
+
+4. **重新部署**：Deployments → 最新一次 → ⋯ → **Redeploy**。
+
+5. **检查**（把令牌和域名换成你的）：
+
+   ```bash
+   curl https://<项目名>.vercel.app/api/health-sync -H "Authorization: Bearer <令牌>"
+   ```
+
+   返回 `{"days":[],"lastReceivedAt":null}` 就配置好了。令牌不对会返回 401；返回「服务器还没配置好」说明第 2 或第 3 步没生效（记得 Redeploy）。
+
+6. **App 里填令牌**：打开 App → 设置 → 手表同步 → 粘贴令牌 → 「保存令牌」→「测试连接」。
+
+7. **设置 iPhone 快捷指令**：按 [SHORTCUT.md](SHORTCUT.md) 一步一步做（约 15 分钟）。
+
+本地开发时：在 `.env.local` 里加一行 `SYNC_TOKEN=...`（随便一串即可）；本地没配 Upstash 时，数据存在开发服务器的内存里，重启就没了。用 curl 模拟快捷指令发数据的方法见 SHORTCUT.md 末尾。
 
 ## 4. 在 iPhone 上添加到主屏幕
 
@@ -159,3 +193,5 @@ git push -u origin main
 | 提示「API key 无效」 | key 填错或已删除，重新创建后更新环境变量并 Redeploy |
 | 休息计时结束没有声音 | iPhone 静音键打开时网页不能出声；震动在 iOS Safari 上不支持（网页限制），以屏幕提示为准 |
 | 屏幕训练中自动熄灭 | iOS 16.4 以上支持「屏幕常亮」；更老的系统会忽略这个功能 |
+| 今天页一直「今日未同步」 | 见 SHORTCUT.md 常见问题；先在 App「设置 → 手表同步」点「测试连接」 |
+| 测试连接提示「服务器还没配置好」 | Vercel 没设 `SYNC_TOKEN` 或没连 Upstash，或改完没 Redeploy |

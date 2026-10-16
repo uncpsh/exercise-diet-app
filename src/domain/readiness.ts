@@ -8,6 +8,8 @@ export interface CheckinAnswers {
   illOrSevereFatigue: boolean;
   /** 热身后才知道；问卷阶段为 null */
   warmupFeel: 'light' | 'heavy' | null;
+  /** 有手表提示（HRV 偏低 / 静息心率偏高）且我没有选择忽略（第二版，SPEC 8.4） */
+  watchAlert?: boolean;
 }
 
 export function readinessReasons(rules: Rules['readiness'], a: CheckinAnswers): { color: ReadinessColor; reasons: string[] } {
@@ -21,6 +23,7 @@ export function readinessReasons(rules: Rules['readiness'], a: CheckinAnswers): 
   if (rules.yellow.onPoorSleep && a.sleep === 'poor') yellow.push('睡眠明显不足');
   if (a.soreness >= rules.yellow.sorenessAtLeast) yellow.push(`腿部酸痛 ${a.soreness}/10`);
   if (rules.yellow.onHeavyWarmup && a.warmupFeel === 'heavy') yellow.push('热身沉重');
+  if (rules.yellow.onWatchAlert && a.watchAlert) yellow.push('手表数据提示状态偏低');
   if (yellow.length) return { color: 'YELLOW', reasons: yellow };
 
   return { color: 'GREEN', reasons: [] };

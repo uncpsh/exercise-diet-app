@@ -15,11 +15,12 @@ export async function jumpTo(page: Page, date: string, time = '09:00', path = '/
 /** 开始训练 → 问卷 → 热身 → 确认颜色 */
 export async function checkIn(
   page: Page,
-  o: { soreness?: number; sleepPoor?: boolean; pain?: boolean; feel?: '轻快' | '沉重'; color?: 'GREEN' | 'YELLOW' | 'RED' } = {},
+  o: { soreness?: number; sleepPoor?: boolean; sleepPrefilled?: boolean; pain?: boolean; feel?: '轻快' | '沉重'; color?: 'GREEN' | 'YELLOW' | 'RED' } = {},
 ) {
   await page.getByRole('button', { name: /^(开始训练|补记这天的训练)$/ }).click();
   await expect(page.getByRole('heading', { name: '开练前状态检查' })).toBeVisible();
-  if (o.sleepPoor) await page.getByRole('radio', { name: '明显不足' }).click();
+  // 没有手表数据时睡眠不预填，要自己选
+  if (!o.sleepPrefilled) await page.getByRole('radiogroup', { name: '昨晚睡眠' }).getByRole('radio', { name: o.sleepPoor ? '明显不足' : '接近平时' }).click();
   const soreness = o.soreness ?? 1;
   await page.getByRole('radio', { name: `腿部酸痛 ${soreness}`, exact: true }).click();
   if (o.pain) await page.getByRole('radiogroup', { name: '疼痛或跛行' }).getByRole('radio', { name: '有', exact: true }).click();

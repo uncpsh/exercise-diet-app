@@ -60,6 +60,15 @@ describe('饮食目标', () => {
     expect(dietLoadType(program, day('2026-10-15', moves), undefined, [])).toMatchObject({ loadType: 'low', reason: '低负荷日（D 日）' });
   });
 
+  it('不受步数和手表消耗影响：同步了大量步数和手表数据，目标不变', () => {
+    const before = target('2026-10-15');
+    // 目标只由个人信息、体重和训练负荷决定；设置里的同步状态、healthDaily 都不是输入
+    const synced = { ...settings, sync: { token: 'x', lastPulledAt: 1, lastReceivedAt: 1 } };
+    const after = dailyTarget(synced, [], '2026-10-15', dietLoadType(program, day('2026-10-15'), undefined, []))!;
+    expect(after).toEqual(before);
+    expect(dailyTarget.length).toBe(4);
+  });
+
   it('没填个人信息时不给目标', () => {
     expect(dailyTarget({ ...settings, profile: null }, [], '2026-10-14', { loadType: 'high', reason: '' })).toBeNull();
   });

@@ -26,9 +26,12 @@ function localApi(): Plugin {
           }
           const chunks: Buffer[] = [];
           for await (const c of req) chunks.push(c as Buffer);
+          const headers = new Headers();
+          for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v);
+          if (!headers.has('content-type')) headers.set('content-type', 'application/json');
           const request = new Request(`http://localhost${req.url}`, {
             method,
-            headers: { 'content-type': String(req.headers['content-type'] ?? 'application/json') },
+            headers,
             body: method === 'GET' || method === 'HEAD' ? undefined : Buffer.concat(chunks),
           });
           const response = await fn(request);
@@ -43,8 +46,10 @@ function localApi(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => {
-  Object.assign(process.env, loadEnv(mode, process.cwd(), ['ANTHROPIC_', 'OFF_', 'SYNC_', 'KV_', 'UPSTASH_']));
+export default defineConfig(({ mode, command }) => {
+  Object.assign(process.env, loadEnv(mode, process.cwd(), ['ANTHROPIC_', 'OFF_', 'SYNC_', 'KV_', 'UPSTASH_', 'HEALTH_']));
+  // 本地开发没配 Upstash 时，健康数据先存在内存里，方便用 curl 模拟快捷指令
+  if (command === 'serve' && !process.env.KV_REST_API_URL && !process.env.UPSTASH_REDIS_REST_URL) process.env.HEALTH_STORE ??= 'memory';
   return {
     plugins: [
       react(),

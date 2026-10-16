@@ -1,4 +1,4 @@
-/** 进度：力量动作重量趋势、每周总负荷、体重趋势（SPEC 4.8） */
+/** 进度：力量动作重量趋势、每周总负荷、体重趋势、睡眠与手表趋势（SPEC 4.8 / 8.3） */
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -6,7 +6,8 @@ import { db } from '../db';
 import { program } from '../data/program';
 import { addDays, fromDayNumber, shortDate, toDayNumber, weekdayLabel } from '../lib/date';
 import { weeklyLoads } from '../domain/stats';
-import type { Session, SetLog } from '../schema/userData';
+import type { HealthDaily, Session, SetLog } from '../schema/userData';
+import { appDefaults } from '../schema/appDefaults';
 import { Legend, LineChart, StackedColumns } from '../components/charts';
 import { Button, Card, ColorChip } from '../ui/primitives';
 import { useToday } from '../hooks/useToday';
@@ -54,6 +55,7 @@ export function ProgressPage() {
         {history?.map((h) => <ExerciseCard key={h.exerciseId} history={h} />)}
       </section>
       <BodyWeightCard />
+      <HealthTrendsCard />
     </main>
   );
 }
@@ -237,6 +239,44 @@ function BodyWeightCard() {
             ariaLabel="体重趋势和 7 天平均"
           />
         </>
+      )}
+    </Card>
+  );
+}
+
+/** 睡眠、静息心率、HRV 最近 30 天（SPEC 8.3）。三个量单位不同，分成三张小图，不共用 y 轴 */
+function HealthTrendsCard() {
+  const today = useToday();
+  const days = useLiveQuery(() => db.healthDaily.where('date').between(addDays(today, -(appDefaults.health.trendDays - 1)), today, true, true).toArray(), [today]);
+  if (!days) return null;
+  const pts = (pick: (d: HealthDaily) => number | null | undefined) =>
+    days.flatMap((d) => {
+      const y = pick(d);
+      return y === null || y === undefined ? [] : [{ x: toDayNumber(d.date), y }];
+    });
+  const charts = [
+    { key: 'sleep', title: '睡眠', unit: '小时', points: pts((d) => (d.sleep ? Math.round((d.sleep.minutes / 60) * 10) / 10 : null)) },
+    { key: 'rhr', title: '静息心率', unit: '次/分', points: pts((d) => d.restingHr?.bpm) },
+    { key: 'hrv', title: 'HRV', unit: 'ms', points: pts((d) => d.hrv?.ms) },
+  ];
+  return (
+    <Card className="space-y-3">
+      <h2 className="font-semibold text-ink">睡眠与手表（最近 {appDefaults.health.trendDays} 天）</h2>
+      {charts.every((c) => c.points.length === 0) ? (
+        <p className="text-sm text-slate-500">还没有数据。在设置里填同步令牌并设置 iPhone 快捷指令后，这里会显示睡眠、静息心率和 HRV 的趋势；也可以在今天页手动填睡眠。</p>
+      ) : (
+        charts.map((c) => (
+          <div key={c.key}>
+            <h3 className="text-sm font-medium text-slate-600">
+              {c.title}（{c.unit}）
+            </h3>
+            {c.points.length === 0 ? (
+              <p className="py-2 text-xs text-slate-500">没有数据</p>
+            ) : (
+              <LineChart series={[{ key: c.key, label: c.title, color: 'var(--viz-series-1)', kind: 'line', points: c.points }]} xLabel={(x) => shortDate(fromDayNumber(x))} unit={c.unit} height={120} ariaLabel={`最近 30 天${c.title}趋势`} />
+            )}
+          </div>
+        ))
       )}
     </Card>
   );

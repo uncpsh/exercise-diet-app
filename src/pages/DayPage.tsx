@@ -16,8 +16,12 @@ import type { Session } from '../schema/userData';
 import { useBasketballSheet } from '../components/BasketballSheet';
 import { MoveDaySheet } from '../components/MoveDaySheet';
 import { SlotSummaryRow } from '../components/SlotText';
-import { DietSummaryCard } from '../components/DietSummaryCard';
+import { TodayGrid } from '../components/TodayCards';
+import { appDefaults } from '../schema/appDefaults';
 import { Button, Card, ColorChip, Collapsible } from '../ui/primitives';
+
+/** 今天页训练卡片先显示前几个动作，其余点「展开全部」，让下面的卡片网格一屏能看到 */
+const PREVIEW_SLOTS = 4;
 
 export const LOAD_LABEL: Record<LoadType, string> = { high: '高负荷', low: '低负荷', rest: '休息', taper: '赛前减量', game: '比赛' };
 
@@ -45,8 +49,6 @@ function DayHeader({ date, today, data }: { date: string; today: string; data: D
     else parts.push('已挪走');
     line = parts.join(' · ');
   }
-  const budget = data?.jumps.budget ?? null;
-  const done = data?.jumps.done ?? 0;
   return (
     <header className="pt-4">
       <div className="flex items-center justify-between gap-2">
@@ -82,50 +84,42 @@ function DayHeader({ date, today, data }: { date: string; today: string; data: D
           </label>
         </div>
       </div>
-      {eff && (
-        <div className="mt-3" data-testid="jump-budget">
-          <div className="flex justify-between text-xs text-slate-500">
-            <span>本周独立跳跃</span>
-            <span className="tabular-nums">
-              {done}
-              {budget !== null ? ` / ${budget}` : ' 次（比赛周不设预算）'}
-            </span>
-          </div>
-          {budget !== null && (
-            <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={budget} aria-valuenow={done} aria-label="本周跳跃预算">
-              <div className={`h-full rounded-full ${done > budget ? 'bg-amber-500' : 'bg-accent'}`} style={{ width: `${Math.min(100, (done / budget) * 100)}%` }} />
-            </div>
-          )}
-          {budget !== null && done > budget && <p className="mt-1 text-xs text-amber-700">本周已超出预算 {done - budget} 次，后面的独立跳跃可以少做一些。</p>}
-        </div>
-      )}
     </header>
   );
 }
 
 function DayBody({ data, today }: { data: DayData; today: string }) {
   const openBasketball = useBasketballSheet();
-  if (data.pos.status === 'before') {
-    return (
-      <Card>
-        <p className="text-lg font-semibold text-ink">计划 {shortDate(program.startDate)} 开始</p>
-        <p className="mt-1 text-sm text-slate-500">{program.name}，共 {program.weeks.length} 周。</p>
-      </Card>
-    );
-  }
-  if (data.pos.status === 'after') return <PlanEnded />;
-
+  const trainingDay = data.pos.status === 'in' && (data.day?.kind === 'training' || data.day?.kind === 'game');
   return (
     <>
-      {data.fullCourt && data.day?.kind === 'training' && data.plan?.banners.length ? (
-        <div role="status" className="rounded-2xl bg-ball-soft p-4 text-sm text-ink" data-testid="fullcourt-banner">
-          <p className="font-semibold">周五打了激烈全场</p>
-          <p className="mt-0.5">{data.plan.banners.join(' ')}</p>
-        </div>
-      ) : null}
-      <TrainingCard data={data} today={today} />
-      <DietSummaryCard data={data} />
-      <BasketballList data={data} onAdd={() => openBasketball({ date: data.date })} />
+      {data.pos.status === 'before' ? (
+        <Card>
+          <p className="text-lg font-semibold text-ink">计划 {shortDate(program.startDate)} 开始</p>
+          <p className="mt-1 text-sm text-slate-500">
+            {program.name}，共 {program.weeks.length} 周。
+          </p>
+        </Card>
+      ) : data.pos.status === 'after' ? (
+        <PlanEnded />
+      ) : (
+        <>
+          {data.fullCourt && data.day?.kind === 'training' && data.plan?.banners.length ? (
+            <div role="status" className="rounded-2xl bg-ball-soft p-4 text-sm text-ink" data-testid="fullcourt-banner">
+              <p className="font-semibold">周五打了激烈全场</p>
+              <p className="mt-0.5">{data.plan.banners.join(' ')}</p>
+            </div>
+          ) : null}
+          <TrainingCard data={data} today={today} />
+          {trainingDay && (
+            <p className="-mt-1 px-1 text-sm text-slate-600" data-testid="water-reminder">
+              💧 {appDefaults.water.trainingDayReminder}
+            </p>
+          )}
+        </>
+      )}
+      <TodayGrid data={data} today={today} />
+      {data.pos.status === 'in' && <BasketballList data={data} onAdd={() => openBasketball({ date: data.date })} />}
     </>
   );
 }
@@ -133,6 +127,7 @@ function DayBody({ data, today }: { data: DayData; today: string }) {
 function TrainingCard({ data, today }: { data: DayData; today: string }) {
   const navigate = useNavigate();
   const [moveOpen, setMoveOpen] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const { eff, day, session, plan } = data;
   if (!eff) return null;
   const isFuture = data.date > today;
@@ -285,10 +280,15 @@ function TrainingCard({ data, today }: { data: DayData; today: string }) {
       )}
 
       <ul className="divide-y divide-slate-100" aria-label="今天的处方">
-        {slots.map((s) => (
+        {(showAll ? slots : slots.slice(0, PREVIEW_SLOTS)).map((s) => (
           <SlotSummaryRow key={s.slotId} slot={s} />
         ))}
       </ul>
+      {slots.length > PREVIEW_SLOTS && (
+        <button type="button" onClick={() => setShowAll((v) => !v)} className="min-h-11 w-full rounded-xl text-sm font-medium text-slate-600 active:bg-slate-50" aria-expanded={showAll}>
+          {showAll ? '收起' : `展开全部 ${slots.length} 个动作`}
+        </button>
+      )}
 
       {day.notes.length > 0 && (
         <Collapsible title="当日要点">

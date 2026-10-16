@@ -117,6 +117,7 @@ test('7. 周五记激烈全场 → 周六今天页显示取消 RSA 和对抗及�
 
   await jumpTo(page, '2026-10-17', '09:00');
   await expect(page.getByTestId('fullcourt-banner')).toContainText('今天取消 RSA 与对抗，改为恢复');
+  await page.getByRole('button', { name: /^展开全部/ }).click();
   for (const id of ['rsa', 'ssg']) {
     const row = page.locator(`[data-slot="${id}"]`);
     await expect(row).toContainText('周五全场后取消');

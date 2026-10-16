@@ -5,7 +5,10 @@ import { db, updateSettings } from '../db';
 import { bundledProgram, program } from '../data/program';
 import { clearAllData, downloadBackup, importBackup, parseBackup } from '../db/backup';
 import { fetchAiStatus, type AiStatus } from '../lib/aiClient';
-import { shortDate } from '../lib/date';
+import { SYNC_ERROR_TEXT, syncHealth, testSyncConnection } from '../lib/healthSync';
+import { monthDayLabel, shortDate } from '../lib/date';
+import { clockTime, localDateOfMs } from '../domain/health';
+import { Link } from 'react-router';
 import { GOAL_LABEL, LOAD_LABEL } from '../domain/diet';
 import { incrementFor } from '../domain/progression';
 import { parseProgram, ProgramValidationError } from '../schema/validateProgram';
@@ -48,7 +51,9 @@ function SettingsSections({ settings, ai }: { settings: Settings; ai: AiStatus |
   return (
     <>
       <ProfileSection profile={settings.profile} />
+      <SyncSection settings={settings} />
       <DietFactorsSection settings={settings} />
+      <WaterSection settings={settings} />
       <IncrementSection settings={settings} />
       <Section title="照片">
         <label className="flex min-h-11 items-center justify-between gap-3">
@@ -89,7 +94,7 @@ function ProfileSection({ profile }: { profile: Profile | null }) {
   );
 }
 
-function FactorInput({ label, value, onSave, unit }: { label: string; value: number; onSave: (v: number) => void; unit?: string }) {
+function FactorInput({ label, value, onSave, unit, max = 10 }: { label: string; value: number; onSave: (v: number) => void; unit?: string; max?: number }) {
   const [v, setV] = useState(String(value));
   useEffect(() => setV(String(value)), [value]);
   return (
@@ -102,7 +107,7 @@ function FactorInput({ label, value, onSave, unit }: { label: string; value: num
         onChange={(x) => {
           setV(x);
           const n = Number(x);
-          if (n > 0 && n < 10) onSave(n);
+          if (n > 0 && n < max) onSave(n);
         }}
       />
     </label>
@@ -127,6 +132,108 @@ function DietFactorsSection({ settings }: { settings: Settings }) {
       </div>
       <div className="border-t border-slate-100 pt-2">
         <FactorInput label="蛋白质（每 kg 体重）" value={d.proteinPerKg} unit="g" onSave={(v) => save({ proteinPerKg: v })} />
+      </div>
+    </Section>
+  );
+}
+
+const dateTime = (ms: number) => `${monthDayLabel(localDateOfMs(ms))} ${clockTime(ms)}`;
+
+/** 手表同步（SPEC 8.3）：令牌只存这台设备，不进备份 */
+function SyncSection({ settings }: { settings: Settings }) {
+  const sync = settings.sync;
+  const [token, setToken] = useState(sync.token ?? '');
+  const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState<null | 'test' | 'sync'>(null);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  useEffect(() => setToken(sync.token ?? ''), [sync.token]);
+  const dirty = token.trim() !== (sync.token ?? '');
+
+  async function save() {
+    const t = token.trim() || null;
+    // 换了令牌就从头拉 30 天
+    await updateSettings({ sync: { token: t, lastPulledAt: null, lastReceivedAt: t === sync.token ? sync.lastReceivedAt : null } });
+    setMsg({ ok: true, text: t ? '令牌已保存。' : '已清除令牌，不再同步。' });
+    if (t) void runSync();
+  }
+  async function test() {
+    setBusy('test');
+    const r = await testSyncConnection(token);
+    setBusy(null);
+    setMsg(r.ok ? { ok: true, text: `连接成功。${r.lastReceivedAt ? `服务器最近一次收到数据：${dateTime(r.lastReceivedAt)}` : '服务器上最近 7 天还没有数据，先在 iPhone 上运行一次快捷指令。'}` } : { ok: false, text: r.detail ?? SYNC_ERROR_TEXT[r.error] });
+  }
+  async function runSync() {
+    setBusy('sync');
+    const r = await syncHealth({ force: true });
+    setBusy(null);
+    if (r.ok === true) setMsg({ ok: true, text: r.days ? `同步完成，收到 ${r.days} 天的数据。` : '同步完成，服务器上还没有数据。' });
+    else if (r.ok === false) setMsg({ ok: false, text: r.detail ?? SYNC_ERROR_TEXT[r.error] });
+  }
+
+  return (
+    <Section title="手表同步" id="sync">
+      <p className="text-xs text-slate-500">
+        iPhone 快捷指令把健康 app 里的睡眠、步数、静息心率、HRV 发到服务器，App 打开时自动拉取。令牌要和 Vercel 里的 SYNC_TOKEN 一样，只存在这台设备上，导出备份时不包含。
+      </p>
+      <label className="block text-sm">
+        <span className="text-slate-700">同步令牌</span>
+        <div className="mt-1 flex gap-2">
+          <input
+            type={show ? 'text' : 'password'}
+            value={token}
+            onChange={(e) => setToken(e.target.value)}
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            aria-label="同步令牌"
+            className="min-h-11 min-w-0 flex-1 rounded-xl bg-white px-3 font-mono text-sm ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-accent"
+          />
+          <Button size="sm" className="min-h-11" onClick={() => setShow((v) => !v)} aria-pressed={show}>
+            {show ? '隐藏' : '显示'}
+          </Button>
+        </div>
+      </label>
+      <div className="grid grid-cols-3 gap-2">
+        <Button variant={dirty ? 'primary' : 'secondary'} disabled={!dirty} onClick={save}>
+          保存令牌
+        </Button>
+        <Button disabled={busy !== null || !token.trim()} onClick={test}>
+          {busy === 'test' ? '测试中…' : '测试连接'}
+        </Button>
+        <Button disabled={busy !== null || !sync.token || dirty} onClick={runSync}>
+          {busy === 'sync' ? '同步中…' : '立即同步'}
+        </Button>
+      </div>
+      {msg && (
+        <p className={`text-sm ${msg.ok ? 'text-emerald-800' : 'text-red-700'}`} role="status" data-testid="sync-message">
+          {msg.text}
+        </p>
+      )}
+      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm" data-testid="sync-times">
+        <dt className="text-slate-500">快捷指令上次发送</dt>
+        <dd className="text-slate-800">{sync.lastReceivedAt ? dateTime(sync.lastReceivedAt) : '还没有'}</dd>
+        <dt className="text-slate-500">App 上次拉取</dt>
+        <dd className="text-slate-800">{sync.lastPulledAt ? dateTime(sync.lastPulledAt) : '还没有'}</dd>
+      </dl>
+      <Link to="/help/sync" className="inline-block text-sm font-medium text-accent underline underline-offset-2">
+        怎么设置 iPhone 快捷指令
+      </Link>
+    </Section>
+  );
+}
+
+function WaterSection({ settings }: { settings: Settings }) {
+  const w = settings.water;
+  const save = (patch: Partial<Settings['water']>) => updateSettings({ water: { ...w, ...patch } });
+  return (
+    <Section title="喝水">
+      <p className="text-xs text-slate-500">每天目标 = 体重 × 每 kg 毫升数 + 训练加量</p>
+      <div className="space-y-2">
+        <FactorInput label="每 kg 体重" value={w.mlPerKg} unit="ml" max={100} onSave={(v) => save({ mlPerKg: Math.round(v) })} />
+        {(['high', 'game', 'taper'] as const).map((k) => (
+          <FactorInput key={k} label={`${LOAD_LABEL[k]}日加量`} value={w.extraMlByLoadType[k] ?? 0} unit="ml" max={3000} onSave={(v) => save({ extraMlByLoadType: { ...w.extraMlByLoadType, [k]: Math.round(v) } })} />
+        ))}
+        <FactorInput label="一杯" value={w.cupMl} unit="ml" max={1500} onSave={(v) => save({ cupMl: Math.round(v) })} />
       </div>
     </Section>
   );

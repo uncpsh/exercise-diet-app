@@ -7,8 +7,10 @@
  * App 拉取后自己算睡眠时长（归到起床那天）、HRV 均值等，写入本地 healthDaily。
  */
 import { z } from 'zod';
-import { IsoDateSchema } from './program';
 import type { SleepStage } from './appDefaults';
+
+// 服务器（api/）也直接用这个文件，所以这里只依赖 zod，不引用其他文件（Node 运行时要求带扩展名的导入）
+const IsoDateSchema = z.iso.date();
 
 /** 带时区的 ISO 8601 时间，快捷指令「格式化日期 → ISO 8601（包含时间）」的输出，如 2026-10-16T07:05:12+08:00 */
 const ISO_WITH_OFFSET = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/;
@@ -20,9 +22,17 @@ export const IsoDateTimeSchema = z
     message: '时间格式要是带时区的 ISO 8601，例如 2026-10-16T07:05:12+08:00',
   });
 
-/** 快捷指令里的数值有时会变成文字（如 "52" 或 "52 次/分"），取开头的数字 */
+/** 文字形式的数字：「52」「52 次/分」「9,412」（千位分隔）「48,5」（逗号小数点） */
+export function parseLooseNumber(v: string): number {
+  let t = v.trim().replace(/\s+/g, '');
+  if (/^\d{1,3}(,\d{3})+(\.\d+)?/.test(t)) t = t.replace(/,/g, '');
+  else t = t.replace(',', '.');
+  return Number.parseFloat(t);
+}
+
+/** 快捷指令里的数值有时会变成文字，取开头的数字 */
 const LooseNumber = z.union([z.number(), z.string()]).transform((v, ctx) => {
-  const n = typeof v === 'number' ? v : Number.parseFloat(v.replace(',', '.'));
+  const n = typeof v === 'number' ? v : parseLooseNumber(v);
   if (!Number.isFinite(n)) {
     ctx.addIssue({ code: 'custom', message: `不是数字：${String(v)}` });
     return z.NEVER;
@@ -30,9 +40,15 @@ const LooseNumber = z.union([z.number(), z.string()]).transform((v, ctx) => {
   return n;
 });
 
-/** 没查到样本时快捷指令可能发空文字或 null，当作没发 */
+/**
+ * 没查到样本时快捷指令可能发空文字或 null，当作没发；
+ * 只有一个样本时快捷指令有时会发成单个对象而不是数组，自动包成数组
+ */
 const optionalList = <T extends z.ZodType>(item: T, max: number) =>
-  z.preprocess((v) => (v === '' || v === null ? undefined : v), z.array(item).max(max).optional());
+  z.preprocess(
+    (v) => (v === '' || v === null ? undefined : v !== undefined && typeof v === 'object' && !Array.isArray(v) ? [v] : v),
+    z.array(item).max(max).optional(),
+  );
 
 export const SleepSampleInSchema = z.object({
   start: IsoDateTimeSchema,
@@ -107,7 +123,7 @@ export function localDateOf(iso: string): string {
   return iso.slice(0, 10);
 }
 
-/** 把一次发送整理成存储格式 */
+/** 把一次发送整理成存储格式。空列表（这段时间没有样本）当作没发，不会清掉之前存的数据 */
 export function toDayRecord(payload: HealthSyncPayload, receivedAt: number): HealthDayRecord {
   const q = (list: { start: string; end: string; value: number }[] | undefined) =>
     list?.map((x) => ({ start: Date.parse(x.start), end: Date.parse(x.end), value: x.value }));
@@ -115,10 +131,10 @@ export function toDayRecord(payload: HealthSyncPayload, receivedAt: number): Hea
     date: localDateOf(payload.sentAt),
     sentAt: Date.parse(payload.sentAt),
     receivedAt,
-    ...(payload.sleep ? { sleep: payload.sleep.map((x) => ({ start: Date.parse(x.start), end: Date.parse(x.end), stage: normalizeSleepStage(x.value), raw: String(x.value) })) } : {}),
-    ...(payload.steps ? { steps: q(payload.steps) } : {}),
-    ...(payload.restingHeartRate ? { restingHeartRate: q(payload.restingHeartRate) } : {}),
-    ...(payload.hrv ? { hrv: q(payload.hrv) } : {}),
+    ...(payload.sleep?.length ? { sleep: payload.sleep.map((x) => ({ start: Date.parse(x.start), end: Date.parse(x.end), stage: normalizeSleepStage(x.value), raw: String(x.value) })) } : {}),
+    ...(payload.steps?.length ? { steps: q(payload.steps) } : {}),
+    ...(payload.restingHeartRate?.length ? { restingHeartRate: q(payload.restingHeartRate) } : {}),
+    ...(payload.hrv?.length ? { hrv: q(payload.hrv) } : {}),
   };
 }
 

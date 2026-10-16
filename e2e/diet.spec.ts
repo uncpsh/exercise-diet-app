@@ -145,8 +145,10 @@ test('12. 导出 JSON → 清除数据 → 导入 → 数据完全一致', async
   await finishSession(page, { minutes: 30, rpe: 5, soreness: 2 });
   await setUpProfile(page);
   await page.goto('/');
+  await page.getByRole('button', { name: '记录体重' }).click();
   await page.getByRole('spinbutton', { name: '体重（kg）' }).fill('79.5');
   await page.getByRole('button', { name: '记录', exact: true }).click();
+  await expect(page.getByTestId('weight-value')).toHaveText('79.5');
   await page.getByRole('button', { name: '记篮球' }).click();
   await page.getByRole('dialog', { name: '记一笔篮球' }).getByRole('radio', { name: '篮球 RPE 6', exact: true }).click();
   await page.getByRole('dialog', { name: '记一笔篮球' }).getByRole('button', { name: '保存' }).click();
@@ -179,7 +181,7 @@ test('12. 导出 JSON → 清除数据 → 导入 → 数据完全一致', async
   const after = await exportJson();
   expect(after.data.tables).toEqual(before.data.tables);
   await page.goto('/');
-  await expect(page.getByText('体重 79.5 kg')).toBeVisible();
+  await expect(page.getByTestId('weight-value')).toHaveText('79.5');
 });
 
 test('11（第二版）. 扫码命中 → 填量 → 保存；扫码未命中 → 拍营养成分表 → 保存后再扫同一条码直接命中', async ({ page }) => {

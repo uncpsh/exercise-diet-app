@@ -8,7 +8,9 @@ import { program } from '../data/program';
 import { createDefaultSettings } from '../data/defaultSettings';
 import { applyMove } from '../domain/calendar';
 import type { IsoDate } from '../lib/date';
-import type { BasketballLog, DayMove, Meal, Nutrition, ReadinessLog, Session, SetLog, Settings } from '../schema/userData';
+import type { BasketballLog, DayMove, HealthDaily, Meal, Nutrition, ReadinessLog, Session, SetLog, Settings, WaterLog } from '../schema/userData';
+import { emptyHealthDay, manualSleep, mergeSynced, type SyncedDay } from '../domain/health';
+import { lastWaterLog } from '../domain/water';
 import { mergeIntoLibrary, nameKeyOf } from '../domain/nutrition';
 
 export const db = new AppDB();
@@ -239,4 +241,66 @@ export async function saveNewMealWithLibrary(
     await db.meals.put(full);
     return full;
   });
+}
+
+// ---------------- 喝水 ----------------
+
+export async function addWater(date: IsoDate, ml: number, at = Date.now()): Promise<WaterLog> {
+  const log: WaterLog = { id: newId(), date, at, ml: Math.round(ml), createdAt: Date.now() };
+  await db.waterLogs.add(log);
+  return log;
+}
+
+export async function updateWater(id: string, patch: Partial<Pick<WaterLog, 'ml' | 'at' | 'date'>>): Promise<void> {
+  await db.waterLogs.update(id, patch);
+}
+
+export async function deleteWater(id: string): Promise<void> {
+  await db.waterLogs.delete(id);
+}
+
+/** 撤销这一天最后记的一次 */
+export async function undoLastWater(date: IsoDate): Promise<WaterLog | undefined> {
+  const last = lastWaterLog(await db.waterLogs.where('date').equals(date).toArray());
+  if (last) await db.waterLogs.delete(last.id);
+  return last;
+}
+
+// ---------------- 睡眠与手表数据 ----------------
+
+/** 把同步算出的每天数据写进 healthDaily；手动改过的项保留。返回有变化的天数 */
+export async function applySyncedDays(days: ReadonlyMap<IsoDate, SyncedDay>, now = Date.now()): Promise<number> {
+  return db.transaction('rw', db.healthDaily, async () => {
+    let changed = 0;
+    for (const [date, synced] of days) {
+      const existing = await db.healthDaily.get(date);
+      const merged = mergeSynced(existing, date, synced, now);
+      if (merged === existing) continue;
+      await db.healthDaily.put(merged);
+      changed++;
+    }
+    return changed;
+  });
+}
+
+async function patchHealthDay(date: IsoDate, patch: Partial<Omit<HealthDaily, 'date'>>): Promise<void> {
+  await db.transaction('rw', db.healthDaily, async () => {
+    const existing = (await db.healthDaily.get(date)) ?? emptyHealthDay(date);
+    await db.healthDaily.put({ ...existing, ...patch });
+  });
+}
+
+/** 手动填入睡 / 起床时间（HH:mm）；之后的同步不会覆盖 */
+export async function saveManualSleep(date: IsoDate, bedtime: string, wake: string): Promise<void> {
+  await patchHealthDay(date, { sleep: manualSleep(date, bedtime, wake, Date.now()) });
+}
+
+export async function saveManualSteps(date: IsoDate, count: number): Promise<void> {
+  const now = Date.now();
+  await patchHealthDay(date, { steps: { count: Math.max(0, Math.round(count)), asOf: now, source: 'manual', updatedAt: now } });
+}
+
+/** 去掉手动值，下次同步重新用手表数据 */
+export async function clearHealthMetric(date: IsoDate, metric: 'sleep' | 'steps'): Promise<void> {
+  await patchHealthDay(date, { [metric]: null });
 }
