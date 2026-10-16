@@ -6,6 +6,8 @@
  * - 时间点（startedAt、loggedAt…）一律是 epoch 毫秒，只用来算时长和排序。
  * - 可以由记录推导的东西不存：进阶建议、跳跃累计、每周负荷、session 负荷（= 分钟 × sRPE）都实时计算。
  * - 导出 JSON 就是这些表的原样快照；导入时用这里的 zod schema 逐条校验。
+ * - 第二版（数据库 version 2）新增：myFoods、waterLogs、healthDaily 三张表；食物条目加克数和来源；
+ *   状态检查加睡眠预填和手表提示；设置加喝水参数和同步令牌。旧数据在升级时自动补默认值。
  */
 import { z } from 'zod';
 import { IsoDateSchema, LoadTypeSchema, ReadinessColorSchema } from './program';
@@ -143,6 +145,12 @@ export const ReadinessLogSchema = z.strictObject({
   illOrSevereFatigue: z.boolean(),
   /** 热身后才填 */
   warmupFeel: z.enum(['light', 'heavy']).nullable(),
+  /** App 按同步的睡眠数据预填的睡眠判断；没有昨晚数据时为 null（我手选） */
+  sleepPrefill: z.enum(['normal', 'poor']).nullable(),
+  /** 预填依据：昨晚实际睡眠分钟数 */
+  sleepMinutes: z.number().int().nonnegative().nullable(),
+  /** 手表提示（HRV 偏低 / 静息心率偏高）；数据不足或正常时为 null。ignored = 我选择忽略，不计入 YELLOW */
+  watchAlert: z.strictObject({ reasons: z.array(z.string()).min(1), ignored: z.boolean() }).nullable(),
   /** 问卷后的初步颜色 */
   preliminaryColor: ReadinessColorSchema,
   /** 热身后的建议颜色 */
@@ -165,6 +173,18 @@ export type BodyWeight = z.output<typeof BodyWeightSchema>;
 
 // ---------- meals ----------
 
+/** 一条食物是怎么记进来的 */
+export const FoodSourceSchema = z.enum([
+  'photo', // 拍照 AI 估算
+  'text', // 文字描述 AI 估算
+  'barcode', // 扫条码查到
+  'label', // 拍营养成分表
+  'search', // 搜索：个人食物库 / 内置食材表
+  'reuse', // 复用以前的餐
+  'manual', // 手动填写
+]);
+export type FoodSource = z.output<typeof FoodSourceSchema>;
+
 export const FoodItemSchema = z.strictObject({
   id: Id,
   name: z.string().min(1),
@@ -172,13 +192,18 @@ export const FoodItemSchema = z.strictObject({
   portion: z.string(),
   /** 相对 portion 的倍数；改份量时营养数值按比例缩放 */
   servings: z.number().positive(),
+  /** 当前 servings 下的克数（饮料为毫升）；AI 估算的、扫码 / 搜索时填的；不知道时为 null */
+  grams: z.number().nonnegative().nullable(),
   /** 以下均为当前 servings 下的总量 */
   kcal: z.number().nonnegative(),
   proteinG: z.number().nonnegative(),
   carbsG: z.number().nonnegative(),
   fatG: z.number().nonnegative(),
-  /** AI 给的置信度；手动录入为 null */
+  /** AI 给的置信度；其他来源为 null */
   confidence: z.enum(['high', 'medium', 'low']).nullable(),
+  source: FoodSourceSchema,
+  /** 对应个人食物库里的哪一条（保存时自动存入 / 合并） */
+  myFoodId: Id.nullable(),
 });
 export type FoodItem = z.output<typeof FoodItemSchema>;
 
@@ -187,7 +212,8 @@ export const MealSchema = z.strictObject({
   date: IsoDateSchema,
   mealType: z.enum(['breakfast', 'lunch', 'dinner', 'snack']),
   items: z.array(FoodItemSchema).min(1),
-  source: z.enum(['photo', 'text', 'reuse', 'manual']),
+  /** 这一餐从哪种方式开始记的（每条食物另有自己的 source） */
+  source: FoodSourceSchema,
   isFavorite: z.boolean(),
   /** 小缩略图 data URL（JPEG）；设置里关掉则为 null。原图不保存 */
   thumbnail: z.string().nullable(),
@@ -220,12 +246,108 @@ export const SettingsSchema = z.strictObject({
     /** 体重取最近 N 天平均 */
     weightAvgDays: z.number().int().min(1),
   }),
+  /** 喝水参数（默认值见 appDefaults.json，设置里可改） */
+  water: z.strictObject({
+    mlPerKg: z.number().positive(),
+    extraMlByLoadType: z.record(LoadTypeSchema, z.number().nonnegative()),
+    /** 杯子容量：点「+」一次加多少 */
+    cupMl: z.number().int().positive(),
+    quickAddMl: z.number().int().positive(),
+  }),
   /** 每个力量动作的加重步长（kg），key 为 exerciseId；没有的用 rules.progression.incrementKg 默认值 */
   incrementKg: z.record(z.string(), Kg),
   saveThumbnails: z.boolean(),
+  /** 健康数据同步。令牌只存在这台设备上，导出备份时不包含 */
+  sync: z.strictObject({
+    token: z.string().nullable(),
+    /** App 上次成功拉取的时间 */
+    lastPulledAt: Timestamp.nullable(),
+    /** 服务器上最近一次收到快捷指令数据的时间（拉取时顺带返回） */
+    lastReceivedAt: Timestamp.nullable(),
+  }),
   updatedAt: Timestamp,
 });
 export type Settings = z.output<typeof SettingsSchema>;
+
+// ---------- myFoods：个人食物库 ----------
+
+/** 营养数值的基准：每 100 g / 每 100 ml / 每份（只知道一整份时） */
+export const NutritionBasisSchema = z.enum(['per100g', 'per100ml', 'perServing']);
+
+export const NutritionSchema = z.strictObject({
+  basis: NutritionBasisSchema,
+  kcal: z.number().nonnegative(),
+  proteinG: z.number().nonnegative(),
+  carbsG: z.number().nonnegative(),
+  fatG: z.number().nonnegative(),
+});
+export type Nutrition = z.output<typeof NutritionSchema>;
+
+export const MyFoodSchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  /** 合并用的名字：去空格、统一大小写、全角转半角；同名的食物合并成一条 */
+  nameKey: z.string().min(1),
+  nutrition: NutritionSchema,
+  /** 默认份量，如 { label: '1 盒', grams: 250 }；不知道克数时 grams 为 null */
+  defaultServing: z.strictObject({ label: z.string(), grams: z.number().positive().nullable() }).nullable(),
+  /** 有条码时关联，下次扫同一条码直接命中 */
+  barcode: z.string().regex(/^\d{6,14}$/).nullable(),
+  /** 第一次是怎么记进来的；从内置食材表选的为 builtin */
+  source: z.union([FoodSourceSchema, z.literal('builtin')]),
+  /** 来自内置食材表时对应的条目 id */
+  builtinId: z.string().nullable(),
+  useCount: z.number().int().nonnegative(),
+  lastUsedAt: Timestamp,
+  createdAt: Timestamp,
+  updatedAt: Timestamp,
+});
+export type MyFood = z.output<typeof MyFoodSchema>;
+
+// ---------- waterLogs：喝水 ----------
+
+export const WaterLogSchema = z.strictObject({
+  id: Id,
+  date: IsoDateSchema,
+  /** 喝水的时间点；补记过去日期时是那天我选的时间 */
+  at: Timestamp,
+  ml: z.number().int().min(1).max(3000),
+  createdAt: Timestamp,
+});
+export type WaterLog = z.output<typeof WaterLogSchema>;
+
+// ---------- healthDaily：每天的睡眠 / 步数 / 心率 / HRV ----------
+
+/** 每一项各自记来源；manual = 我手动改过，之后的同步不会覆盖这一项 */
+export const HealthSourceSchema = z.enum(['watch', 'manual']);
+export type HealthSource = z.output<typeof HealthSourceSchema>;
+
+const Minutes = z.number().int().nonnegative();
+
+export const HealthDailySchema = z.strictObject({
+  /** 归属日期：睡眠归到起床那天 */
+  date: IsoDateSchema,
+  sleep: z
+    .strictObject({
+      /** 实际睡眠 = 核心 + 深睡 + REM + 未细分睡眠（不含卧床和清醒，重叠已去重） */
+      minutes: Minutes,
+      /** 入睡 = 第一段睡眠开始；起床 = 最后一段睡眠结束 */
+      start: Timestamp,
+      end: Timestamp,
+      /** 各分段分钟数（手动输入时为 null） */
+      stages: z.strictObject({ core: Minutes, deep: Minutes, rem: Minutes, asleep: Minutes, awake: Minutes, inBed: Minutes }).nullable(),
+      source: HealthSourceSchema,
+      updatedAt: Timestamp,
+    })
+    .nullable(),
+  steps: z.strictObject({ count: z.number().int().nonnegative(), asOf: Timestamp, source: HealthSourceSchema, updatedAt: Timestamp }).nullable(),
+  restingHr: z.strictObject({ bpm: z.number().positive(), at: Timestamp, source: HealthSourceSchema, updatedAt: Timestamp }).nullable(),
+  /** 当天早上的 HRV（SDNN，毫秒）= 昨晚入睡到今早起床之间样本的平均 */
+  hrv: z.strictObject({ ms: z.number().positive(), samples: z.number().int().positive(), source: HealthSourceSchema, updatedAt: Timestamp }).nullable(),
+  /** 最近一次被同步数据更新的时间 */
+  syncedAt: Timestamp.nullable(),
+});
+export type HealthDaily = z.output<typeof HealthDailySchema>;
 
 // ---------- dayMoves：手动把本周其他训练日挪到某天 ----------
 
@@ -256,9 +378,12 @@ export type ProgramRecord = z.output<typeof ProgramRecordSchema>;
 
 export const BACKUP_FORMAT = 'exercise-diet-app-backup';
 
+/** 当前备份格式版本；version 1（第一版导出的文件）导入时先自动升级，见 db/backup.ts */
+export const BACKUP_VERSION = 2;
+
 export const BackupSchema = z.strictObject({
   format: z.literal(BACKUP_FORMAT),
-  version: z.literal(1),
+  version: z.literal(BACKUP_VERSION),
   exportedAt: Timestamp,
   tables: z.strictObject({
     sessions: z.array(SessionSchema),
@@ -270,6 +395,9 @@ export const BackupSchema = z.strictObject({
     settings: z.array(SettingsSchema).max(1),
     dayMoves: z.array(DayMoveSchema),
     programs: z.array(ProgramRecordSchema),
+    myFoods: z.array(MyFoodSchema),
+    waterLogs: z.array(WaterLogSchema),
+    healthDaily: z.array(HealthDailySchema),
   }),
 });
 export type Backup = z.output<typeof BackupSchema>;

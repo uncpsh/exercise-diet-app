@@ -30,7 +30,7 @@ export class AiError extends Error {
   }
 }
 
-export type EstimatedItem = Omit<FoodItem, 'id' | 'servings'>;
+export type EstimatedItem = Omit<FoodItem, 'id' | 'servings' | 'source' | 'myFoodId'>;
 
 export async function estimateFood(input: { image?: { base64: string; mediaType: string }; text?: string }): Promise<{ items: EstimatedItem[]; note: string }> {
   if (navigator.onLine === false) throw new AiError('现在离线，AI 估算需要联网。可以先手动记录。', 'offline');
@@ -73,7 +73,9 @@ export async function estimateFood(input: { image?: { base64: string; mediaType:
       throw new AiError('AI 返回的内容格式不对，请手动记录。', 'bad_output');
     }
     const confidence = raw.confidence === 'high' || raw.confidence === 'medium' || raw.confidence === 'low' ? raw.confidence : null;
-    items.push({ name: raw.name, portion: typeof raw.portion === 'string' ? raw.portion : '', kcal, proteinG, carbsG, fatG, confidence });
+    // 估算克数是第二版新增的；接口还没返回时为 null
+    const grams = num(raw.grams);
+    items.push({ name: raw.name, portion: typeof raw.portion === 'string' ? raw.portion : '', grams, kcal, proteinG, carbsG, fatG, confidence });
   }
   return { items, note: typeof ok.note === 'string' ? ok.note : '' };
 }

@@ -1,20 +1,24 @@
 import type { Settings } from '../schema/userData';
+import { appDefaults } from '../schema/appDefaults';
 import { program } from './program';
 
-/** 第一次打开 App 时写入的设置；饮食系数均可在设置页改 */
+/** 第一次打开 App 时写入的设置；默认值来自 appDefaults.json，饮食和喝水参数都可在设置页改 */
 export function createDefaultSettings(now: number): Settings {
+  const { diet, water, thumbnails } = appDefaults;
   return {
     id: 'singleton',
     activeProgramId: program.id,
     profile: null,
     diet: {
-      loadFactors: { high: 1.8, low: 1.6, rest: 1.45, taper: 1.6, game: 1.8 },
-      goalFactors: { maintain: 1.0, bulk: 1.1, cut: 0.85 },
-      proteinPerKg: 1.8,
-      weightAvgDays: 7,
+      loadFactors: { ...diet.loadFactors },
+      goalFactors: { ...diet.goalFactors },
+      proteinPerKg: diet.proteinPerKg,
+      weightAvgDays: diet.weightAvgDays,
     },
+    water: { mlPerKg: water.mlPerKg, extraMlByLoadType: { ...water.extraMlByLoadType }, cupMl: water.cupMl, quickAddMl: water.quickAddMl },
     incrementKg: {},
-    saveThumbnails: true,
+    saveThumbnails: thumbnails.saveByDefault,
+    sync: { token: null, lastPulledAt: null, lastReceivedAt: null },
     updatedAt: now,
   };
 }

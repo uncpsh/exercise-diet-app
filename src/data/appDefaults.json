@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "diet": {
+    "loadFactors": { "high": 1.8, "low": 1.6, "rest": 1.45, "taper": 1.6, "game": 1.8 },
+    "goalFactors": { "maintain": 1.0, "bulk": 1.1, "cut": 0.85 },
+    "proteinPerKg": 1.8,
+    "weightAvgDays": 7
+  },
+  "water": {
+    "mlPerKg": 35,
+    "extraMlByLoadType": { "high": 750, "game": 750, "taper": 250, "low": 0, "rest": 0 },
+    "cupMl": 250,
+    "quickAddMl": 500,
+    "trainingDayReminder": "训练日记得多喝水"
+  },
+  "health": {
+    "sleepStagesCounted": ["core", "deep", "rem", "asleep"],
+    "sleepBaselineDays": 14,
+    "sleepBaselineMinDays": 5,
+    "shortSleepMinutes": 360,
+    "sleepDeficitMinutes": 60,
+    "watchAlertMinDays": 7,
+    "watchWindowDays": 7,
+    "hrvSdMultiplier": 1,
+    "restingHrRiseBpm": 5,
+    "serverRetentionDays": 90,
+    "initialPullDays": 30,
+    "trendDays": 30
+  },
+  "requests": {
+    "timeoutMs": 15000
+  },
+  "thumbnails": {
+    "saveByDefault": true,
+    "maxEdgePx": 160
+  }
+}

@@ -29,6 +29,10 @@ export function CheckinStage({ data }: { data: SessionData }) {
       painOrLimp: answers.painOrLimp,
       illOrSevereFatigue: answers.illOrSevereFatigue,
       warmupFeel: null,
+      // 第二版：按同步的睡眠预填、手表提示（阶段七接入）
+      sleepPrefill: null,
+      sleepMinutes: null,
+      watchAlert: null,
       preliminaryColor: color,
       suggestedColor: null,
       finalColor: null,

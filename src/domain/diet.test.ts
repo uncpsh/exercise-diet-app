@@ -66,10 +66,10 @@ describe('饮食目标', () => {
 });
 
 describe('份量缩放与合计', () => {
-  const rice: FoodItem = { id: 'r', name: '米饭', portion: '1 碗（约 200 g）', servings: 1, kcal: 232, proteinG: 5.2, carbsG: 51, fatG: 0.6, confidence: 'high' };
+  const rice: FoodItem = { id: 'r', name: '米饭', portion: '1 碗（约 200 g）', servings: 1, grams: 200, kcal: 232, proteinG: 5.2, carbsG: 51, fatG: 0.6, confidence: 'high', source: 'search', myFoodId: null };
 
   it('份量改变时营养数值按比例变化', () => {
-    expect(scaleItem(rice, 1.5)).toMatchObject({ servings: 1.5, kcal: 348, proteinG: 7.8, carbsG: 76.5, fatG: 0.9 });
+    expect(scaleItem(rice, 1.5)).toMatchObject({ servings: 1.5, grams: 300, kcal: 348, proteinG: 7.8, carbsG: 76.5, fatG: 0.9 });
     expect(scaleItem(scaleItem(rice, 0.5), 1)).toMatchObject({ kcal: 232, proteinG: 5.2, carbsG: 51 });
     expect(scaleItem(rice, 0)).toBe(rice);
   });

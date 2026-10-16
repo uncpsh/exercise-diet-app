@@ -642,7 +642,7 @@
 
     "readiness": {
       "red": { "sorenessAtLeast": 7, "onPainOrLimp": true, "onIllnessOrSevereFatigue": true },
-      "yellow": { "sorenessAtLeast": 4, "onPoorSleep": true, "onHeavyWarmup": true },
+      "yellow": { "sorenessAtLeast": 4, "onPoorSleep": true, "onHeavyWarmup": true, "onWatchAlert": true },
       "descriptions": {
         "GREEN": "睡眠接近平时、酸痛 0-3/10、热身轻快、无疼痛 → 正常练。",
         "YELLOW": "睡眠明显不足、酸痛 4-6/10 或热身沉重 → 跳跃/冲刺/COD 减 30-50%；力量减约 1/3 组，RPE ≤ 7；取消 RSA 与对抗。",

@@ -253,6 +253,8 @@ export const RulesSchema = z.strictObject({
       sorenessAtLeast: z.number().int(),
       onPoorSleep: z.boolean(),
       onHeavyWarmup: z.boolean(),
+      /** 第二版：手表提示（HRV 偏低 / 静息心率偏高）也算 YELLOW 条件；旧计划文件没有这一项时默认算 */
+      onWatchAlert: z.boolean().default(true),
     }),
     descriptions: z.record(ReadinessColorSchema, z.string()),
     src: z.string().optional(),

@@ -20,12 +20,15 @@ type Source = Meal['source'];
 
 const MEAL_OPTIONS = MEAL_ORDER.map((m) => ({ value: m, label: MEAL_LABEL[m] }));
 
-function toItem(e: Partial<EstimatedItem> & { name: string }): FoodItem {
+function toItem(e: Partial<EstimatedItem> & { name: string }, source: FoodItem['source']): FoodItem {
   return {
     id: newId(),
     name: e.name,
     portion: e.portion ?? '',
     servings: 1,
+    grams: e.grams ?? null,
+    source,
+    myFoodId: null,
     kcal: e.kcal ?? 0,
     proteinG: e.proteinG ?? 0,
     carbsG: e.carbsG ?? 0,
@@ -93,7 +96,7 @@ export function NewMealPage() {
     try {
       const result = await estimateFood(input);
       confirmWith(
-        result.items.map((i) => toItem(i)),
+        result.items.map((i) => toItem(i, input.image ? 'photo' : 'text')),
         input.image ? 'photo' : 'text',
         { thumbnail: input.image && settings?.saveThumbnails !== false ? (photo?.thumb ?? null) : null, note: result.note || null },
       );
@@ -116,7 +119,7 @@ export function NewMealPage() {
       try {
         const result = await estimateFood({ image: p });
         confirmWith(
-          result.items.map((i) => toItem(i)),
+          result.items.map((i) => toItem(i, 'photo')),
           'photo',
           { thumbnail: settings?.saveThumbnails !== false ? thumb : null, note: result.note || null },
         );
@@ -132,7 +135,7 @@ export function NewMealPage() {
 
   function manual() {
     const name = lastInput.current === 'text' && text.trim() ? text.trim().slice(0, 40) : '';
-    confirmWith([toItem({ name })], 'manual', { thumbnail: lastInput.current === 'photo' && photo && settings?.saveThumbnails !== false ? photo.thumb : null });
+    confirmWith([toItem({ name }, 'manual')], 'manual', { thumbnail: lastInput.current === 'photo' && photo && settings?.saveThumbnails !== false ? photo.thumb : null });
   }
 
   if (mode === 'confirm' && draft) {
@@ -241,7 +244,7 @@ export function NewMealPage() {
         </Card>
       )}
 
-      {mode === 'reuse' && <ReuseList date={date} onPick={(m) => confirmWith(m.items.map((i) => ({ ...i, id: newId() })), 'reuse', { thumbnail: m.thumbnail })} onBack={() => setMode('choose')} />}
+      {mode === 'reuse' && <ReuseList date={date} onPick={(m) => confirmWith(m.items.map((i) => ({ ...i, id: newId(), source: 'reuse' as const })), 'reuse', { thumbnail: m.thumbnail })} onBack={() => setMode('choose')} />}
     </main>
   );
 }
@@ -427,7 +430,7 @@ function MealEditor({ initial, isNew, onSaved, onCancel }: { initial: Draft; isN
           </li>
         ))}
       </ul>
-      <Button block variant="outline" onClick={() => setItems((l) => [...l, toItem({ name: '' })])}>
+      <Button block variant="outline" onClick={() => setItems((l) => [...l, toItem({ name: '' }, 'manual')])}>
         + 添加一项
       </Button>
 

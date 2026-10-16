@@ -98,6 +98,7 @@ export function scaleItem(item: FoodItem, servings: number): FoodItem {
   return {
     ...item,
     servings,
+    grams: item.grams === null ? null : Math.round(item.grams * f),
     kcal: Math.round(item.kcal * f),
     proteinG: round1(item.proteinG * f),
     carbsG: round1(item.carbsG * f),
