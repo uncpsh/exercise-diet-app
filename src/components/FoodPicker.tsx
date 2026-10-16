@@ -172,9 +172,9 @@ export function FoodSearch({
                   </span>
                 </span>
                 <span className="block text-xs text-slate-500 tabular-nums">{nutritionLine(r.nutrition)}</span>
-                {r.hint && <span className="block truncate text-xs text-slate-400">{r.hint}</span>}
+                {r.hint && <span className="block truncate text-xs text-slate-500">{r.hint}</span>}
               </span>
-              <span className="text-slate-400">›</span>
+              <span className="text-slate-500">›</span>
             </button>
           </li>
         ))}

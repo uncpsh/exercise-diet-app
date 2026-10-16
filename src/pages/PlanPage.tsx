@@ -14,11 +14,11 @@ const STATUS_STYLE: Record<DayStatus, string> = {
   replaced: 'bg-ball-soft text-ink',
   rested: 'bg-slate-100 text-slate-600',
   in_progress: 'bg-accent-soft text-accent',
-  unrecorded: 'bg-slate-50 text-slate-400',
+  unrecorded: 'bg-slate-50 text-slate-500',
   upcoming: 'bg-white text-slate-700',
-  rest: 'bg-slate-50 text-slate-400',
+  rest: 'bg-slate-50 text-slate-500',
   game: 'bg-ball-soft text-ink',
-  moved_away: 'bg-slate-50 text-slate-400',
+  moved_away: 'bg-slate-50 text-slate-500',
 };
 
 const STATUS_SHORT: Record<DayStatus, string> = {
@@ -55,7 +55,7 @@ export function PlanPage() {
         <div key={w.week} className="grid grid-cols-[2.25rem_repeat(7,minmax(0,1fr))] gap-1">
           <div className="flex flex-col items-center justify-center text-xs font-semibold text-slate-600">
             W{w.week}
-            {w.label && <span className="text-[10px] font-normal text-slate-400">{w.label.slice(0, 2)}</span>}
+            {w.label && <span className="text-[10px] font-normal text-slate-500">{w.label.slice(0, 2)}</span>}
           </div>
           {weekDates(w.startDate).map((date) => {
             const eff = effectiveDay(program, date, data?.moves ?? []);

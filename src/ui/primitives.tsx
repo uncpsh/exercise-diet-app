@@ -51,7 +51,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
           <h2 id={titleId} className="text-lg font-semibold text-ink">
             {title}
           </h2>
-          <button type="button" onClick={onClose} className="-mr-2 min-h-11 min-w-11 rounded-full text-2xl leading-none text-slate-400" aria-label="关闭">
+          <button type="button" onClick={onClose} className="-mr-2 min-h-11 min-w-11 rounded-full text-2xl leading-none text-slate-500" aria-label="关闭">
             ×
           </button>
         </div>
@@ -146,7 +146,7 @@ export function Collapsible({ title, children, defaultOpen = false }: { title: R
     <details className="group" open={defaultOpen}>
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-medium text-slate-700">
         {title}
-        <span className="text-slate-400 transition-transform group-open:rotate-90">›</span>
+        <span className="text-slate-500 transition-transform group-open:rotate-90">›</span>
       </summary>
       <div className="pb-2">{children}</div>
     </details>

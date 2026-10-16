@@ -26,7 +26,7 @@ const STATUS_ICON: Record<DisplaySlot['progress'], { icon: string; cls: string; 
   todo: { icon: '○', cls: 'text-slate-300', label: '待做' },
   partial: { icon: '◐', cls: 'text-accent', label: '进行中' },
   done: { icon: '✓', cls: 'text-emerald-600', label: '完成' },
-  skipped: { icon: '–', cls: 'text-slate-400', label: '跳过' },
+  skipped: { icon: '–', cls: 'text-slate-500', label: '跳过' },
   ended_early: { icon: '■', cls: 'text-slate-500', label: '已结束' },
   removed: { icon: '×', cls: 'text-slate-300', label: '已删' },
 };
@@ -135,7 +135,7 @@ export function SlotCard({
             {!slot.removed && finishedState && <span className="ml-2 text-xs text-slate-500">{status.label}</span>}
           </span>
         </span>
-        <span className={`text-slate-400 transition-transform ${expanded ? 'rotate-90' : ''}`} aria-hidden>
+        <span className={`text-slate-500 transition-transform ${expanded ? 'rotate-90' : ''}`} aria-hidden>
           ›
         </span>
       </button>
@@ -192,7 +192,7 @@ export function SlotCard({
                 );
               }
               return (
-                <li key={unitKey(u.setIndex, u.side)} className="flex min-h-10 items-center justify-between rounded-xl px-3 text-sm text-slate-400 ring-1 ring-slate-100">
+                <li key={unitKey(u.setIndex, u.side)} className="flex min-h-10 items-center justify-between rounded-xl px-3 text-sm text-slate-500 ring-1 ring-slate-100">
                   <span>{u.label}</span>
                   <span className="tabular-nums">{targetText(display, defaultWeight)}</span>
                 </li>

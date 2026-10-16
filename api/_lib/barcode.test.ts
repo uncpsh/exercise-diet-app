@@ -1,6 +1,6 @@
 /** 条码查询：全部用假的 fetch，不会请求 Open Food Facts */
 import { describe, expect, it, vi } from 'vitest';
-import { lookupBarcode, normalizeProduct } from './_lib/barcode';
+import { lookupBarcode, normalizeProduct } from './barcode';
 
 const cola = {
   code: '6901939621257',

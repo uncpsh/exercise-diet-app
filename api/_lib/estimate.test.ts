@@ -1,7 +1,7 @@
 /** AI 估算接口：全部用假的 Anthropic 客户端，不会真的调用 API */
 import { describe, expect, it, vi } from 'vitest';
 import Anthropic from '@anthropic-ai/sdk';
-import { estimateFood, statusBody } from './_lib/estimate.js';
+import { estimateFood, statusBody } from './estimate.js';
 
 const env = { ANTHROPIC_API_KEY: 'test-key', ANTHROPIC_MODEL: 'claude-opus-5-5' };
 

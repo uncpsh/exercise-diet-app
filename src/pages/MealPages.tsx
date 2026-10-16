@@ -460,7 +460,7 @@ function ReuseList({ date, onPick, onBack }: { date: string; onPick: (m: Meal) =
                 {m.date === date ? '今天' : `${shortDate(m.date)} ${weekdayLabel(m.date)}`} · {MEAL_LABEL[m.mealType]} · {t.kcal} kcal · 蛋白质 {t.proteinG} g
               </span>
             </span>
-            <span className="text-slate-400">›</span>
+            <span className="text-slate-500">›</span>
           </button>
         );
       })}

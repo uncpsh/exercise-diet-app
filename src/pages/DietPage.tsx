@@ -79,7 +79,7 @@ function WeekStrip({ date, today, onPick }: { date: string; today: string; onPic
   const logged = useLiveQuery(async () => new Set((await db.meals.where('date').between(start, days[6]!, true, true).toArray()).map((m) => m.date)), [start]);
   return (
     <nav className="flex items-center gap-1" aria-label="选择日期">
-      <button type="button" onClick={() => onPick(addDays(start, -7))} className="min-h-14 w-8 shrink-0 text-xl text-slate-400" aria-label="上一周">
+      <button type="button" onClick={() => onPick(addDays(start, -7))} className="min-h-14 w-8 shrink-0 text-xl text-slate-500" aria-label="上一周">
         ‹
       </button>
       <div className="grid flex-1 grid-cols-7 gap-1">
@@ -94,14 +94,14 @@ function WeekStrip({ date, today, onPick }: { date: string; today: string; onPic
               aria-label={`${parseIsoDate(d)!.m}月${parseIsoDate(d)!.d}日`}
               className={`flex min-h-14 flex-col items-center justify-center rounded-xl text-xs ${selected ? 'bg-ink text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200/70'}`}
             >
-              <span className={selected ? 'text-white/80' : 'text-slate-400'}>{d === today ? '今' : WEEK[i]}</span>
+              <span className={selected ? 'text-white/80' : 'text-slate-500'}>{d === today ? '今' : WEEK[i]}</span>
               <span className="text-base font-semibold tabular-nums">{parseIsoDate(d)!.d}</span>
               <span className={`mt-0.5 h-1 w-1 rounded-full ${logged?.has(d) ? (selected ? 'bg-white' : 'bg-accent') : 'bg-transparent'}`} aria-hidden />
             </button>
           );
         })}
       </div>
-      <button type="button" onClick={() => onPick(addDays(start, 7))} className="min-h-14 w-8 shrink-0 text-xl text-slate-400" aria-label="下一周">
+      <button type="button" onClick={() => onPick(addDays(start, 7))} className="min-h-14 w-8 shrink-0 text-xl text-slate-500" aria-label="下一周">
         ›
       </button>
     </nav>
@@ -184,7 +184,7 @@ function MealSection({ type, meals, onAdd }: { type: Meal['mealType']; meals: Me
         </button>
       </div>
       {meals.length === 0 ? (
-        <p className="px-4 pb-3 text-sm text-slate-400">还没记</p>
+        <p className="px-4 pb-3 text-sm text-slate-500">还没记</p>
       ) : (
         <ul className="divide-y divide-slate-100 px-2 pb-2">
           {meals.map((m) => {
@@ -208,7 +208,7 @@ function MealSection({ type, meals, onAdd }: { type: Meal['mealType']; meals: Me
                       {t.kcal} 千卡 · 蛋白质 {t.proteinG} g
                     </span>
                   </span>
-                  <span className="text-slate-400">›</span>
+                  <span className="text-slate-500">›</span>
                 </Link>
               </li>
             );

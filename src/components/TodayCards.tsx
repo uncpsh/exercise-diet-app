@@ -132,7 +132,7 @@ function WaterTile({ water, date, today, future }: { water: WaterDay; date: stri
   return (
     <section className={`${TILE} col-span-2`} data-testid="water-card">
       <Link to={`/water/${date}`} className="block">
-        <TileHead title="喝水" corner={<span className="text-xs text-slate-400">详情 ›</span>} />
+        <TileHead title="喝水" corner={<span className="text-xs text-slate-500">详情 ›</span>} />
         <Big value={water.total} unit={target ? `/ ${target} ml` : 'ml'} testId="water-today" />
         {target && <Bar value={water.total} target={target} label="喝水进度" />}
         {water.target && water.target.extraMl > 0 && <p className="mt-1 text-xs text-slate-500">{water.target.reason}</p>}
@@ -158,13 +158,13 @@ function SyncCorner({ health, date, today }: { health: HealthView; date: string;
   const last = health.sync?.lastReceivedAt ?? null;
   if (last !== null && localDateOfMs(last) === today) {
     return (
-      <span className="text-[11px] text-slate-400 tabular-nums" data-testid="sync-corner">
+      <span className="text-[11px] text-slate-500 tabular-nums" data-testid="sync-corner">
         上次同步 {clockTime(last)}
       </span>
     );
   }
   return (
-    <span className="text-[11px] text-slate-400" data-testid="sync-corner">
+    <span className="text-[11px] text-slate-500" data-testid="sync-corner">
       今日未同步
     </span>
   );
@@ -174,13 +174,14 @@ function SourceTag({ source }: { source: 'watch' | 'manual' }) {
   return source === 'manual' ? <span className="ml-1 rounded bg-slate-100 px-1 text-[11px] text-slate-500">手动</span> : null;
 }
 
+// 睡眠、步数、体重卡片整张是一个按钮：按钮的名字就是卡片上的文字（读屏和眼睛看到的一致），末尾补一句「点击修改」
 function SleepTile({ health, date, today, future }: { health: HealthView; date: string; today: string; future: boolean }) {
   const [open, setOpen] = useState(false);
   const s = health.day?.sleep ?? null;
   const notSynced = date === today && !(health.sync?.lastReceivedAt && localDateOfMs(health.sync.lastReceivedAt) === today);
   return (
     <section className={TILE} data-testid="sleep-card">
-      <button type="button" className="flex flex-1 flex-col justify-start text-left disabled:cursor-default" disabled={future} onClick={() => setOpen(true)} aria-label={s ? `睡眠 ${Math.floor(s.minutes / 60)} 小时 ${s.minutes % 60} 分，点击修改` : '填写昨晚睡眠'}>
+      <button type="button" className="flex flex-1 flex-col justify-start text-left disabled:cursor-default" disabled={future} onClick={() => setOpen(true)} data-testid="sleep-edit">
         <TileHead title="睡眠" corner={<SyncCorner health={health} date={date} today={today} />} />
         {s ? (
           <>
@@ -201,6 +202,7 @@ function SleepTile({ health, date, today, future }: { health: HealthView; date: 
             <p className="mt-1 text-xs text-slate-500">{future ? '还没到这一天' : '点这里手动填'}</p>
           </>
         )}
+        <span className="sr-only">，点击修改</span>
       </button>
       {notSynced && (
         <Link to="/help/sync" className="mt-2 text-xs font-medium text-accent underline underline-offset-2">
@@ -231,7 +233,7 @@ function StepsTile({ health, date, today, future }: { health: HealthView; date: 
         className="flex flex-1 flex-col justify-start text-left disabled:cursor-default"
         disabled={future}
         onClick={() => setOpen(true)}
-        aria-label={`步数${isToday ? `：昨天 ${yesterday ? fmt(yesterday.count) : '没有数据'}，今天 ${own ? fmt(own.count) : '没有数据'}` : ` ${own ? fmt(own.count) : '没有数据'}`}，点击修改`}
+        data-testid="steps-edit"
       >
         <TileHead title="步数" corner={<SyncCorner health={health} date={date} today={today} />} />
         <Big value={main ? fmt(main.count) : '—'} testId="steps-value" />
@@ -240,6 +242,7 @@ function StepsTile({ health, date, today, future }: { health: HealthView; date: 
           {isToday && (own ? `今天${own.source === 'watch' ? `截至 ${clockTime(own.asOf)}` : ''} ${fmt(own.count)} 步` : '今天还没有数据')}
           {main && <SourceTag source={main.source} />}
         </p>
+        <span className="sr-only">，点击修改</span>
       </button>
       <StepsEditSheet
         open={open}
@@ -256,10 +259,11 @@ function WeightTile({ diet, date, future }: { diet: DietDay; date: string; futur
   const avg = diet.target?.weightSource === 'avg7' ? diet.target.weightKg : null;
   return (
     <section className={TILE} data-testid="weight-card">
-      <button type="button" className="flex flex-1 flex-col justify-start text-left disabled:cursor-default" disabled={future} onClick={() => setOpen(true)} aria-label={current !== null ? `体重 ${current} kg，点击修改` : '记录体重'}>
+      <button type="button" className="flex flex-1 flex-col justify-start text-left disabled:cursor-default" disabled={future} onClick={() => setOpen(true)} data-testid="weight-edit">
         <TileHead title="体重" />
         <Big value={current ?? '—'} unit={current !== null ? 'kg' : undefined} testId="weight-value" />
         <p className="mt-1 text-xs text-slate-500">{avg !== null ? `7 天平均 ${avg.toFixed(1)} kg` : current === null ? '今天还没记' : ''}</p>
+        <span className="sr-only">，点击修改</span>
       </button>
       <WeightSheet open={open} onClose={() => setOpen(false)} date={date} current={current} />
     </section>

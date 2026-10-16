@@ -1,4 +1,4 @@
-/** SPEC 第 8 节端到端 9–12（AI 全部 mock，不调用真实 API） */
+/** SPEC 第 11 节端到端 9–13、17（AI 和扫码全部 mock，不调用真实 API） */
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { checkIn, completeSlot, finishSession, openAt } from './helpers';
@@ -93,7 +93,7 @@ test('10. AI 失败 → 提示并转手动记录，保留已输入的内容', as
   await expect(page.getByTestId('diet-eaten')).toHaveText('650');
 });
 
-test('10b. 未配置 key 时 AI 按钮显示「未配置」，其他功能照常', async ({ page }) => {
+test('附加：未配置 key 时 AI 按钮显示「未配置」，其他功能照常', async ({ page }) => {
   await mockAi(page, 'not_configured');
   await openAt(page, '2026-10-14', '19:00');
   await setUpProfile(page);
@@ -104,87 +104,7 @@ test('10b. 未配置 key 时 AI 按钮显示「未配置」，其他功能照常
   await expect(page.getByRole('button', { name: '手动填写' })).toBeEnabled();
 });
 
-test('11. 复用昨天的午饭', async ({ page }) => {
-  await mockAi(page, 'not_configured');
-  await openAt(page, '2026-10-14', '12:00');
-  await setUpProfile(page);
-
-  // 补记昨天的午饭
-  await page.goto('/diet/2026-10-13');
-  await page.getByRole('button', { name: '记一餐' }).click();
-  await page.getByRole('button', { name: '手动填写' }).click();
-  await page.getByRole('textbox', { name: '第 1 项名称' }).fill('鸡胸肉沙拉');
-  await page.getByRole('spinbutton', { name: '第 1 项热量' }).fill('450');
-  await page.getByRole('spinbutton', { name: '第 1 项蛋白质' }).fill('40');
-  await page.getByRole('button', { name: '保存' }).click();
-  await expect(page.getByTestId('meal-row')).toContainText('鸡胸肉沙拉');
-
-  // 今天复用
-  await page.goto('/');
-  await page.getByRole('button', { name: '记一餐' }).click();
-  await page.getByRole('button', { name: /复用/ }).click();
-  const row = page.getByTestId('reuse-row').filter({ hasText: '鸡胸肉沙拉' });
-  await expect(row).toContainText('10/13 周二 · 午餐');
-  await row.click();
-  await expect(page.getByRole('textbox', { name: '第 1 项名称' })).toHaveValue('鸡胸肉沙拉');
-  await page.getByRole('button', { name: '保存' }).click();
-  await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByTestId('ring-kcal-value')).toHaveText('450');
-  await expect(page.getByTestId('ring-protein-value')).toHaveText('40');
-  // 昨天那一餐还在
-  await page.goto('/diet/2026-10-13');
-  await expect(page.getByTestId('meal-row')).toHaveCount(1);
-});
-
-test('12. 导出 JSON → 清除数据 → 导入 → 数据完全一致', async ({ page }) => {
-  await mockAi(page, 'not_configured');
-  await openAt(page, '2026-09-21', '08:00');
-  // 造一些数据：训练、体重、篮球、饮食
-  await checkIn(page);
-  await completeSlot(page, 'pogo');
-  await finishSession(page, { minutes: 30, rpe: 5, soreness: 2 });
-  await setUpProfile(page);
-  await page.goto('/');
-  await page.getByRole('button', { name: '记录体重' }).click();
-  await page.getByRole('spinbutton', { name: '体重（kg）' }).fill('79.5');
-  await page.getByRole('button', { name: '记录', exact: true }).click();
-  await expect(page.getByTestId('weight-value')).toHaveText('79.5');
-  await page.getByRole('button', { name: '记篮球' }).click();
-  await page.getByRole('dialog', { name: '记一笔篮球' }).getByRole('radio', { name: '篮球 RPE 6', exact: true }).click();
-  await page.getByRole('dialog', { name: '记一笔篮球' }).getByRole('button', { name: '保存' }).click();
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-
-  const exportJson = async () => {
-    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: '导出 JSON' }).click()]);
-    const text = await readFile((await download.path())!, 'utf8');
-    return { text, data: JSON.parse(text) as { exportedAt: number; tables: Record<string, unknown[]> } };
-  };
-
-  await page.goto('/settings');
-  const before = await exportJson();
-  expect(before.data.tables.sessions).toHaveLength(1);
-  expect(before.data.tables.setLogs).toHaveLength(2);
-  expect(before.data.tables.bodyWeights).toHaveLength(1);
-  expect(before.data.tables.basketballLogs).toHaveLength(1);
-
-  await page.getByRole('button', { name: '清除全部数据' }).click();
-  await page.getByRole('button', { name: '继续' }).click();
-  await page.getByRole('button', { name: '确认清除' }).click();
-  await expect(page.getByTestId('data-message')).toHaveText('已清除全部数据。');
-  const empty = await exportJson();
-  expect(empty.data.tables.sessions).toHaveLength(0);
-
-  await page.getByTestId('import-file').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(before.text) });
-  await page.getByRole('button', { name: '覆盖并导入' }).click();
-  await expect(page.getByTestId('data-message')).toHaveText('导入完成。');
-
-  const after = await exportJson();
-  expect(after.data.tables).toEqual(before.data.tables);
-  await page.goto('/');
-  await expect(page.getByTestId('weight-value')).toHaveText('79.5');
-});
-
-test('11（第二版）. 扫码命中 → 填量 → 保存；扫码未命中 → 拍营养成分表 → 保存后再扫同一条码直接命中', async ({ page }) => {
+test('11. 扫码命中 → 填量 → 保存；扫码未命中 → 拍营养成分表 → 保存后再扫同一条码直接命中', async ({ page }) => {
   const barcodeCalls: string[] = [];
   await page.route('**/api/barcode**', async (route) => {
     const code = new URL(route.request().url()).searchParams.get('code')!;
@@ -247,7 +167,7 @@ test('11（第二版）. 扫码命中 → 填量 → 保存；扫码未命中 �
   expect(barcodeCalls.length).toBe(callsBefore);
 });
 
-test('12（第二版）. 搜索「鸡胸」→ 选中 → 填 150 g → 保存', async ({ page }) => {
+test('12. 搜索「鸡胸」→ 选中 → 填 150 g → 保存', async ({ page }) => {
   await mockAi(page, 'not_configured');
   await openAt(page, '2026-10-14', '12:30');
   await setUpProfile(page);
@@ -272,3 +192,111 @@ test('12（第二版）. 搜索「鸡胸」→ 选中 → 填 150 g → 保存',
   await expect(page.getByTestId('food-result').first()).toContainText('我常吃');
 });
 
+test('13. 复用昨天的午饭', async ({ page }) => {
+  await mockAi(page, 'not_configured');
+  await openAt(page, '2026-10-14', '12:00');
+  await setUpProfile(page);
+
+  // 补记昨天的午饭
+  await page.goto('/diet/2026-10-13');
+  await page.getByRole('button', { name: '记一餐' }).click();
+  await page.getByRole('button', { name: '手动填写' }).click();
+  await page.getByRole('textbox', { name: '第 1 项名称' }).fill('鸡胸肉沙拉');
+  await page.getByRole('spinbutton', { name: '第 1 项热量' }).fill('450');
+  await page.getByRole('spinbutton', { name: '第 1 项蛋白质' }).fill('40');
+  await page.getByRole('button', { name: '保存' }).click();
+  await expect(page.getByTestId('meal-row')).toContainText('鸡胸肉沙拉');
+
+  // 今天复用
+  await page.goto('/');
+  await page.getByRole('button', { name: '记一餐' }).click();
+  await page.getByRole('button', { name: /复用/ }).click();
+  const row = page.getByTestId('reuse-row').filter({ hasText: '鸡胸肉沙拉' });
+  await expect(row).toContainText('10/13 周二 · 午餐');
+  await row.click();
+  await expect(page.getByRole('textbox', { name: '第 1 项名称' })).toHaveValue('鸡胸肉沙拉');
+  await page.getByRole('button', { name: '保存' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByTestId('ring-kcal-value')).toHaveText('450');
+  await expect(page.getByTestId('ring-protein-value')).toHaveText('40');
+  // 昨天那一餐还在
+  await page.goto('/diet/2026-10-13');
+  await expect(page.getByTestId('meal-row')).toHaveCount(1);
+});
+
+test('17. 导出 JSON → 清除数据 → 导入 → 数据完全一致', async ({ page }) => {
+  await mockAi(page, 'not_configured');
+  await openAt(page, '2026-09-21', '08:00');
+  // 造一些数据：训练、体重、篮球、饮食
+  await checkIn(page);
+  await completeSlot(page, 'pogo');
+  await finishSession(page, { minutes: 30, rpe: 5, soreness: 2 });
+  await setUpProfile(page);
+  await page.goto('/');
+  await page.getByTestId('weight-edit').click();
+  await page.getByRole('spinbutton', { name: '体重（kg）' }).fill('79.5');
+  await page.getByRole('button', { name: '记录', exact: true }).click();
+  await expect(page.getByTestId('weight-value')).toHaveText('79.5');
+  await page.getByRole('button', { name: '记篮球' }).click();
+  await page.getByRole('dialog', { name: '记一笔篮球' }).getByRole('radio', { name: '篮球 RPE 6', exact: true }).click();
+  await page.getByRole('dialog', { name: '记一笔篮球' }).getByRole('button', { name: '保存' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  // 第二版的数据：一餐（同时进个人食物库）、喝水、手动睡眠、同步令牌
+  await page.getByRole('button', { name: '记一餐' }).click();
+  await page.getByRole('button', { name: '手动填写' }).click();
+  await page.getByRole('textbox', { name: '第 1 项名称' }).fill('燕麦牛奶');
+  await page.getByRole('spinbutton', { name: '第 1 项热量' }).fill('320');
+  await page.getByRole('spinbutton', { name: '第 1 项蛋白质' }).fill('15');
+  await page.getByRole('button', { name: '保存' }).click();
+  await expect(page.getByTestId('ring-kcal-value')).toHaveText('320');
+  for (let i = 0; i < 2; i++) await page.getByTestId('water-card').getByRole('button', { name: '加一杯 250 ml' }).click();
+  await expect(page.getByTestId('water-today')).toHaveText('500');
+  await page.getByTestId('sleep-edit').click();
+  await page.getByLabel('入睡时间').fill('23:15');
+  await page.getByLabel('起床时间').fill('07:00');
+  await page.getByRole('button', { name: '保存', exact: true }).click();
+  await expect(page.getByTestId('sleep-value')).toHaveText('7小时45分');
+  await page.route('**/api/health-sync**', (route) => route.fulfill({ json: { days: [], lastReceivedAt: null } }));
+  await page.goto('/settings');
+  await page.getByLabel('同步令牌').fill('e2e-token-should-not-be-exported');
+  await page.getByRole('button', { name: '保存令牌' }).click();
+  await expect(page.getByTestId('sync-message')).toContainText('同步完成');
+
+  const exportJson = async () => {
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: '导出 JSON' }).click()]);
+    const text = await readFile((await download.path())!, 'utf8');
+    return { text, data: JSON.parse(text) as { exportedAt: number; tables: Record<string, unknown[]> } };
+  };
+
+  await page.goto('/settings');
+  const before = await exportJson();
+  expect(before.data.tables.sessions).toHaveLength(1);
+  expect(before.data.tables.setLogs).toHaveLength(2);
+  expect(before.data.tables.bodyWeights).toHaveLength(1);
+  expect(before.data.tables.basketballLogs).toHaveLength(1);
+  expect(before.data.tables.meals).toHaveLength(1);
+  expect(before.data.tables.myFoods).toHaveLength(1);
+  expect(before.data.tables.waterLogs).toHaveLength(2);
+  expect(before.data.tables.healthDaily).toHaveLength(1);
+  // 同步令牌不进备份
+  expect(before.text).not.toContain('e2e-token-should-not-be-exported');
+
+  await page.getByRole('button', { name: '清除全部数据' }).click();
+  await page.getByRole('button', { name: '继续' }).click();
+  await page.getByRole('button', { name: '确认清除' }).click();
+  await expect(page.getByTestId('data-message')).toHaveText('已清除全部数据。');
+  const empty = await exportJson();
+  expect(empty.data.tables.sessions).toHaveLength(0);
+
+  await page.getByTestId('import-file').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(before.text) });
+  await page.getByRole('button', { name: '覆盖并导入' }).click();
+  await expect(page.getByTestId('data-message')).toHaveText('导入完成。');
+
+  const after = await exportJson();
+  expect(after.data.tables).toEqual(before.data.tables);
+  await page.goto('/');
+  await expect(page.getByTestId('weight-value')).toHaveText('79.5');
+  await expect(page.getByTestId('water-today')).toHaveText('500');
+  await expect(page.getByTestId('sleep-value')).toHaveText('7小时45分');
+  await expect(page.getByTestId('ring-kcal-value')).toHaveText('320');
+});

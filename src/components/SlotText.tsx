@@ -7,7 +7,7 @@ export function Diff({ from, to }: { from: string; to: string }) {
   if (!from || from === to) return <>{to}</>;
   return (
     <>
-      <del className="mr-1 text-slate-400 decoration-slate-400" aria-label={`原处方 ${from}`}>
+      <del className="mr-1 text-slate-500 decoration-slate-400" aria-label={`原处方 ${from}`}>
         {from}
       </del>
       <span className="font-semibold text-ink">{to}</span>
@@ -30,7 +30,7 @@ export function SlotName({ slot }: { slot: PlannedSlot }) {
   if (slot.original.name !== slot.name) {
     return (
       <>
-        <del className="mr-1 font-normal text-slate-400">{slot.original.name}</del>
+        <del className="mr-1 font-normal text-slate-500">{slot.original.name}</del>
         {slot.name}
       </>
     );
@@ -54,7 +54,7 @@ export function SlotSummaryRow({ slot, extra }: { slot: PlannedSlot; extra?: Rea
       <div className="flex items-start justify-between gap-3">
         <div className={`min-w-0 font-medium ${removed ? 'line-through' : ''}`}>
           <SlotName slot={slot} />
-          {slot.priority === 'accessory' && <span className="ml-1.5 align-middle text-[11px] font-normal text-slate-400">辅助</span>}
+          {slot.priority === 'accessory' && <span className="ml-1.5 align-middle text-[11px] font-normal text-slate-500">辅助</span>}
         </div>
         {!long && volume}
       </div>

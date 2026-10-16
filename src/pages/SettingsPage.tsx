@@ -255,7 +255,7 @@ function IncrementSection({ settings }: { settings: Settings }) {
             <li key={id} className="flex min-h-12 items-center justify-between gap-2">
               <span className="text-sm">
                 {e.name}
-                <span className="ml-1 text-xs text-slate-400">{e.bodyRegion === 'upper' ? '上肢' : '下肢'}</span>
+                <span className="ml-1 text-xs text-slate-500">{e.bodyRegion === 'upper' ? '上肢' : '下肢'}</span>
               </span>
               <select
                 value={current}

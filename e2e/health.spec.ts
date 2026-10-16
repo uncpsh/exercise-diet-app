@@ -1,4 +1,4 @@
-/** 端到端测试 14–16（第二版）：喝水、同步睡眠预填、手动改睡眠不被同步覆盖 */
+/** SPEC 第 11 节端到端 14–16：喝水、同步睡眠预填、手动改睡眠不被同步覆盖 */
 import { expect, test, type Page } from '@playwright/test';
 import { HealthSyncPayloadSchema, toDayRecord, type HealthDayRecord } from '../src/schema/health';
 import { openAt } from './helpers';
@@ -102,7 +102,7 @@ test('16. 手动改睡眠后再次同步，手动值不变', async ({ page }) =>
   await expect(page.getByTestId('sleep-value')).toHaveText('7小时0分');
 
   // 手表把午夜醒来的时间也算进去了，我改成实际的 23:30–07:15
-  await page.getByRole('button', { name: /^睡眠 7 小时 0 分/ }).click();
+  await page.getByTestId('sleep-edit').click();
   await page.getByLabel('入睡时间').fill('23:30');
   await page.getByLabel('起床时间').fill('07:15');
   await expect(page.getByTestId('sleep-preview')).toContainText('睡了 7 小时 45 分');
@@ -120,7 +120,7 @@ test('16. 手动改睡眠后再次同步，手动值不变', async ({ page }) =>
   await expect(page.getByTestId('sleep-card')).toContainText('23:30–07:15');
 
   // 改回手表数据 → 用最新的同步值
-  await page.getByRole('button', { name: /^睡眠 7 小时 45 分/ }).click();
+  await page.getByTestId('sleep-edit').click();
   await page.getByRole('button', { name: '改回手表数据' }).click();
   await expect(page.getByTestId('sleep-value')).toHaveText('7小时40分');
 });

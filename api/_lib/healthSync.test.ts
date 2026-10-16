@@ -1,6 +1,6 @@
 /** SPEC 第 11 节：后端令牌错误 401；格式错误 400；同一日期重复发送不重复；部分字段缺失可保存 */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { datesSince, handleGet, handlePost, memoryStore, resetMemoryStore, storeFromEnv, tokenMatches, upstashStore } from './_lib/healthSync.js';
+import { datesSince, handleGet, handlePost, memoryStore, resetMemoryStore, storeFromEnv, tokenMatches, upstashStore } from './healthSync.js';
 
 const TOKEN = 'test-token-0123456789abcdef';
 const NOW = Date.parse('2026-10-16T07:05:30+08:00');

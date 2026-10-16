@@ -1,4 +1,4 @@
-/** SPEC 第 8 节端到端 1–8（iPhone 视口，固定日期，Asia/Shanghai） */
+/** SPEC 第 11 节端到端 1–8（iPhone 视口，固定日期，Asia/Shanghai） */
 import { expect, test } from '@playwright/test';
 import { checkIn, completeSlot, finishSession, jumpTo, logUnit, openAt, openSlot, slot } from './helpers';
 
