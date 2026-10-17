@@ -49,11 +49,11 @@ export function BarcodeScanner({ onCode }: { onCode: (code: string) => void }) {
   const code = manual.replace(/\D/g, '');
   return (
     <div className="space-y-3">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-900">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-black">
         <video ref={videoRef} className="h-full w-full object-cover" muted playsInline aria-label="扫码画面" />
         {status === 'scanning' && <div className="pointer-events-none absolute inset-x-8 top-1/2 h-0.5 -translate-y-1/2 bg-ball/80" aria-hidden />}
         {status !== 'scanning' && (
-          <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-white/80">
+          <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-slate-700">
             {status === 'starting' ? '正在打开摄像头…' : '打不开摄像头（没有权限或设备不支持），请在下面手动输入条码数字。'}
           </p>
         )}

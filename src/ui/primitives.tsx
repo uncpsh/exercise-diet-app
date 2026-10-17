@@ -1,16 +1,17 @@
 /** 通用小组件：按钮、底部弹层、选择器。训练中的按钮至少 44px 高。 */
-import { useEffect, useId, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useId, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
 import type { ReadinessColor } from '../schema/program';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'danger' | 'ball';
 
+// 深色主题：主按钮是亮色底 + 深色字（ink 在 index.css 里是亮色），其余按钮是半透明深色
 const VARIANT: Record<Variant, string> = {
-  primary: 'bg-ink text-white active:bg-ink-soft disabled:bg-slate-300',
-  secondary: 'bg-white text-ink ring-1 ring-slate-200 active:bg-slate-50 disabled:text-slate-400',
-  ghost: 'text-ink active:bg-slate-200/60 disabled:text-slate-400',
-  outline: 'bg-transparent text-ink ring-1 ring-slate-300 active:bg-slate-100 disabled:text-slate-400',
-  danger: 'bg-white text-rose-700 ring-1 ring-rose-200 active:bg-rose-50',
-  ball: 'bg-ball text-white active:brightness-95',
+  primary: 'bg-ink text-canvas font-semibold active:bg-ink-soft disabled:bg-slate-200 disabled:text-slate-500',
+  secondary: 'bg-slate-100 text-ink ring-1 ring-white/5 active:bg-slate-200 disabled:text-slate-500',
+  ghost: 'text-ink active:bg-slate-100 disabled:text-slate-500',
+  outline: 'bg-transparent text-ink ring-1 ring-slate-300 active:bg-slate-100 disabled:text-slate-500',
+  danger: 'bg-rose-50 text-rose-700 ring-1 ring-rose-200 active:bg-rose-100',
+  ball: 'bg-ball text-canvas font-semibold shadow-[0_8px_24px_-8px_var(--color-ball)] active:brightness-95',
 };
 
 export function Button({
@@ -24,14 +25,19 @@ export function Button({
   return (
     <button
       type="button"
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors disabled:cursor-not-allowed ${sizing} ${VARIANT[variant]} ${block ? 'w-full' : ''} ${className}`}
+      className={`press inline-flex items-center justify-center gap-2 rounded-2xl font-medium disabled:cursor-not-allowed ${sizing} ${VARIANT[variant]} ${block ? 'w-full' : ''} ${className}`}
       {...props}
     />
   );
 }
 
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 ${className}`}>{children}</section>;
+/** 卡片；i 给了就按顺序浮现（第 i 张晚 i × 50ms） */
+export function Card({ children, className = '', i }: { children: ReactNode; className?: string; i?: number }) {
+  return (
+    <section className={`tile rounded-[22px] p-4 ${i !== undefined ? 'rise' : ''} ${className}`} style={i !== undefined ? ({ '--i': i } as CSSProperties) : undefined}>
+      {children}
+    </section>
+  );
 }
 
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
@@ -45,9 +51,10 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center">
-      <div className="absolute inset-0 bg-slate-900/40" onClick={onClose} aria-hidden />
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="sheet-in pb-safe relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-white">
-        <div className="sticky top-0 z-10 flex items-center justify-between bg-white px-5 pt-4 pb-2">
+      <div className="backdrop-in absolute inset-0 bg-black/65 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
+      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="sheet-in pb-safe relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] bg-[#171a20] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.07]">
+        <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-slate-300" aria-hidden />
+        <div className="sticky top-0 z-10 flex items-center justify-between bg-[#171a20] px-5 pt-2 pb-2">
           <h2 id={titleId} className="text-lg font-semibold text-ink">
             {title}
           </h2>
@@ -81,8 +88,8 @@ export function Segmented<T extends string>({
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`min-h-11 rounded-xl px-2 text-sm font-medium ring-1 transition-colors ${
-            value === o.value ? 'bg-ink text-white ring-ink' : 'bg-white text-slate-700 ring-slate-200 active:bg-slate-50'
+          className={`press min-h-11 rounded-xl px-2 text-sm font-medium ring-1 ${
+            value === o.value ? 'bg-ink font-semibold text-canvas ring-ink' : 'bg-slate-50 text-slate-700 ring-white/5 active:bg-slate-100'
           }`}
         >
           {o.label}
@@ -105,7 +112,7 @@ export function ScorePicker({ value, onChange, label, min = 0, max = 10 }: { val
           aria-checked={value === v}
           aria-label={`${label} ${v}`}
           onClick={() => onChange(v)}
-          className={`min-h-11 rounded-xl text-base font-semibold tabular-nums ring-1 ${value === v ? 'bg-ink text-white ring-ink' : 'bg-white text-slate-700 ring-slate-200 active:bg-slate-50'}`}
+          className={`press num min-h-11 rounded-xl text-xl font-semibold ring-1 ${value === v ? 'bg-ink text-canvas ring-ink' : 'bg-slate-50 text-slate-700 ring-white/5 active:bg-slate-100'}`}
         >
           {v}
         </button>
@@ -116,11 +123,11 @@ export function ScorePicker({ value, onChange, label, min = 0, max = 10 }: { val
 
 export function Stepper({ value, onChange, label, step = 1, min = 0, unit }: { value: number; onChange: (v: number) => void; label: string; step?: number; min?: number; unit?: string }) {
   return (
-    <div className="flex items-center rounded-xl ring-1 ring-slate-200" aria-label={label} role="group">
+    <div className="flex items-center rounded-xl bg-slate-50 ring-1 ring-white/5" aria-label={label} role="group">
       <button type="button" className="min-h-11 min-w-11 text-xl text-slate-600 active:bg-slate-100" aria-label={`${label}减少`} onClick={() => onChange(Math.max(min, value - step))}>
         −
       </button>
-      <span className="min-w-10 text-center text-base font-semibold tabular-nums" aria-live="polite">
+      <span className="num min-w-10 text-center text-xl font-semibold" aria-live="polite">
         {value}
         {unit && <span className="ml-0.5 text-xs font-normal text-slate-500">{unit}</span>}
       </span>
@@ -132,13 +139,13 @@ export function Stepper({ value, onChange, label, step = 1, min = 0, unit }: { v
 }
 
 export const COLOR_STYLE: Record<ReadinessColor, { chip: string; label: string; solid: string }> = {
-  GREEN: { chip: 'bg-emerald-100 text-emerald-800 ring-emerald-200', label: 'GREEN', solid: 'bg-emerald-600 text-white' },
-  YELLOW: { chip: 'bg-amber-100 text-amber-900 ring-amber-200', label: 'YELLOW', solid: 'bg-amber-500 text-white' },
-  RED: { chip: 'bg-rose-100 text-rose-800 ring-rose-200', label: 'RED', solid: 'bg-rose-600 text-white' },
+  GREEN: { chip: 'bg-emerald-100 text-emerald-800 ring-emerald-200', label: 'GREEN', solid: 'bg-green text-canvas' },
+  YELLOW: { chip: 'bg-amber-100 text-amber-900 ring-amber-200', label: 'YELLOW', solid: 'bg-yellow text-canvas' },
+  RED: { chip: 'bg-rose-100 text-rose-800 ring-rose-200', label: 'RED', solid: 'bg-red text-canvas' },
 };
 
 export function ColorChip({ color }: { color: ReadinessColor }) {
-  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${COLOR_STYLE[color].chip}`}>{color}</span>;
+  return <span className={`num inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-semibold tracking-wider ring-1 ${COLOR_STYLE[color].chip}`}>{color}</span>;
 }
 
 export function Collapsible({ title, children, defaultOpen = false }: { title: ReactNode; children: ReactNode; defaultOpen?: boolean }) {
@@ -179,7 +186,7 @@ export function NumberInput({
   className?: string;
 }) {
   return (
-    <label className={`flex min-h-11 items-center rounded-xl bg-white px-3 ring-1 ring-slate-200 focus-within:ring-2 focus-within:ring-accent ${className}`}>
+    <label className={`flex min-h-11 items-center rounded-xl bg-slate-50 px-3 ring-1 ring-white/5 transition-shadow focus-within:ring-2 focus-within:ring-accent ${className}`}>
       <span className="sr-only">{label}</span>
       <input
         type="number"
@@ -188,9 +195,9 @@ export function NumberInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label={label}
-        className="w-full min-w-0 bg-transparent text-base font-semibold tabular-nums outline-none"
+        className="num w-full min-w-0 bg-transparent text-xl font-semibold outline-none"
       />
-      {unit && <span className="ml-1 text-sm text-slate-500">{unit}</span>}
+      {unit && <span className="ml-1 shrink-0 text-sm whitespace-nowrap text-slate-500">{unit}</span>}
     </label>
   );
 }

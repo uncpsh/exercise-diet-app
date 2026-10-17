@@ -137,3 +137,22 @@ export function finishStatus(slots: readonly DisplaySlot[]): 'completed' | 'part
 export function firstOpenSlot(slots: readonly DisplaySlot[]): string | null {
   return slots.find((s) => !isFinished(s.progress))?.slot.slotId ?? null;
 }
+
+/**
+ * 今天页「训练」圆环：处方里一共多少个要点「完成」的单元，已经有结果的有几个
+ * （做完的组、跳过 / 提前结束的整项都算有结果；被删掉又没做过的项目不计）。
+ */
+export function planCompletion(plan: SessionPlan, logs: readonly SetLog[], slotStates: Session['slotStates']): { done: number; total: number } {
+  const bySlot = logsBySlot(logs);
+  let done = 0;
+  let total = 0;
+  for (const slot of plan.slots) {
+    const slotLogs = bySlot.get(slot.slotId) ?? [];
+    if (slot.removed && slotLogs.length === 0) continue;
+    const units = slotUnits(slot);
+    const finished = new Set(slotLogs.filter((l) => l.completed).map((l) => unitKey(l.setIndex, l.side)));
+    total += units.length;
+    done += slotStates[slot.slotId] ? units.length : units.filter((u) => finished.has(unitKey(u.setIndex, u.side))).length;
+  }
+  return { done, total };
+}

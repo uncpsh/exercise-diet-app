@@ -23,12 +23,12 @@ export interface UnitLoggedInfo {
 }
 
 const STATUS_ICON: Record<DisplaySlot['progress'], { icon: string; cls: string; label: string }> = {
-  todo: { icon: '○', cls: 'text-slate-300', label: '待做' },
-  partial: { icon: '◐', cls: 'text-accent', label: '进行中' },
-  done: { icon: '✓', cls: 'text-emerald-600', label: '完成' },
+  todo: { icon: '○', cls: 'text-slate-500', label: '待做' },
+  partial: { icon: '◐', cls: 'text-accent [text-shadow:0_0_10px_var(--color-accent)]', label: '进行中' },
+  done: { icon: '✓', cls: 'text-green [text-shadow:0_0_10px_var(--color-green)]', label: '完成' },
   skipped: { icon: '–', cls: 'text-slate-500', label: '跳过' },
   ended_early: { icon: '■', cls: 'text-slate-500', label: '已结束' },
-  removed: { icon: '×', cls: 'text-slate-300', label: '已删' },
+  removed: { icon: '×', cls: 'text-slate-500', label: '已删' },
 };
 
 function prevWeekSets(week: number, dayId: string, slotId: string): number | null {
@@ -120,9 +120,10 @@ export function SlotCard({
   const removed = !!slot.removed && progress === 'removed';
 
   return (
-    <section className={`rounded-2xl bg-white shadow-sm ring-1 ${expanded ? 'ring-ink/30' : 'ring-slate-200/70'} ${removed ? 'opacity-60' : ''}`} data-testid={`slot-${slot.slotId}`} data-progress={progress} data-logged={done.size}>
+    <section className={`tile rounded-[22px] transition-shadow duration-300 ${expanded ? 'shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16),0_16px_40px_-20px_rgb(0_0_0/0.9)]' : ''} ${removed ? 'opacity-60' : ''}`} data-testid={`slot-${slot.slotId}`} data-progress={progress} data-logged={done.size}>
       <button type="button" onClick={onToggle} aria-expanded={expanded} className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left">
-        <span className={`w-5 text-center text-lg ${status.cls}`} aria-label={status.label}>
+        {/* 状态变化时换 key，让新图标轻轻弹一下 */}
+        <span key={progress} className={`pop w-5 text-center text-lg ${status.cls}`} aria-label={status.label}>
           {status.icon}
         </span>
         <span className="min-w-0 flex-1">

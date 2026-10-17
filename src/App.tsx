@@ -23,19 +23,25 @@ const NAV = [
 
 function BottomNav() {
   return (
-    <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur" aria-label="主导航">
+    <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-white/[0.06] bg-canvas/80 backdrop-blur-xl backdrop-saturate-150" aria-label="主导航">
       <div className="mx-auto grid max-w-md grid-cols-5">
         {NAV.map((n) => (
           <NavLink
             key={n.to}
             to={n.to}
             end={n.to === '/'}
-            className={({ isActive }) => `flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs ${isActive ? 'font-semibold text-ink' : 'text-slate-500'}`}
+            className={({ isActive }) => `press relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs ${isActive ? 'font-semibold text-ink' : 'text-slate-500'}`}
           >
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d={n.icon} />
-            </svg>
-            {n.label}
+            {({ isActive }) => (
+              <>
+                {/* 当前页：图标上方一道发光的短线 */}
+                <span className={`absolute top-0 h-0.5 w-6 rounded-full bg-accent shadow-[0_0_10px_2px_var(--color-accent)] transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}`} aria-hidden />
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={isActive ? 2.1 : 1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d={n.icon} />
+                </svg>
+                {n.label}
+              </>
+            )}
           </NavLink>
         ))}
       </div>
@@ -49,7 +55,7 @@ function BasketballFab() {
     <button
       type="button"
       onClick={() => open()}
-      className="fixed right-4 z-30 flex h-14 items-center gap-2 rounded-full bg-ball px-4 font-medium text-white shadow-lg active:brightness-95"
+      className="press fixed right-4 z-30 flex h-14 items-center gap-2 rounded-full bg-ball px-5 font-semibold text-canvas shadow-[0_10px_30px_-6px_var(--color-ball)] active:brightness-95"
       style={{ bottom: 'calc(env(safe-area-inset-bottom) + 72px)' }}
     >
       <span aria-hidden className="text-xl">🏀</span>
@@ -99,22 +105,25 @@ export default function App() {
   return (
     <BasketballProvider>
       <div className={`mx-auto min-h-dvh max-w-md ${inSession ? '' : 'pb-36'}`}>
-        <Routes>
-          <Route path="/" element={<DayPage />} />
-          <Route path="/day/:date" element={<DayPage />} />
-          <Route path="/session/:id" element={<SessionPage />} />
-          <Route path="/plan" element={<PlanPage />} />
-          <Route path="/diet" element={<DietPage />} />
-          <Route path="/diet/:date" element={<DietPage />} />
-          <Route path="/diet/:date/new" element={<NewMealPage />} />
-          <Route path="/meal/:id" element={<EditMealPage />} />
-          <Route path="/progress" element={<ProgressPage />} />
-          <Route path="/progress/:exerciseId" element={<ExerciseHistoryPage />} />
-          <Route path="/settings" element={<SettingsPage />} />
-          <Route path="/water/:date" element={<WaterPage />} />
-          <Route path="/help/sync" element={<SyncHelpPage />} />
-          <Route path="*" element={<DayPage />} />
-        </Routes>
+        {/* 换到另一个页面时整页淡入上推；同一页面里切日期不重播 */}
+        <div key={location.pathname.split('/')[1] ?? ''} className="page-enter">
+          <Routes>
+            <Route path="/" element={<DayPage />} />
+            <Route path="/day/:date" element={<DayPage />} />
+            <Route path="/session/:id" element={<SessionPage />} />
+            <Route path="/plan" element={<PlanPage />} />
+            <Route path="/diet" element={<DietPage />} />
+            <Route path="/diet/:date" element={<DietPage />} />
+            <Route path="/diet/:date/new" element={<NewMealPage />} />
+            <Route path="/meal/:id" element={<EditMealPage />} />
+            <Route path="/progress" element={<ProgressPage />} />
+            <Route path="/progress/:exerciseId" element={<ExerciseHistoryPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/water/:date" element={<WaterPage />} />
+            <Route path="/help/sync" element={<SyncHelpPage />} />
+            <Route path="*" element={<DayPage />} />
+          </Routes>
+        </div>
       </div>
       {!inSession && (
         <>

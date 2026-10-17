@@ -152,15 +152,19 @@ test('截图：今天页卡片网格、喝水页、开练问卷（SCREENS=1 时�
   await page.getByRole('radiogroup', { name: '目标' }).getByRole('radio', { name: '维持' }).click();
   await page.getByRole('button', { name: '开始记录饮食' }).click();
   await saveToken(page);
+  await page.waitForTimeout(1600); // 等入场动画播完
   await page.screenshot({ path: 'test-results/screens/13-settings-sync.png', fullPage: true });
   await page.goto('/');
   await page.getByTestId('water-card').getByRole('button', { name: '加 500 ml' }).click();
   await page.getByTestId('sleep-value').waitFor();
+  await page.waitForTimeout(1600); // 等入场动画播完
   await page.screenshot({ path: 'test-results/screens/11-today-grid.png', fullPage: true });
   await page.getByTestId('water-card').getByRole('link').click();
+  await page.waitForTimeout(1600); // 等入场动画播完
   await page.screenshot({ path: 'test-results/screens/12-water.png', fullPage: true });
   await page.goto('/');
   await page.getByRole('button', { name: '开始训练' }).click();
   await page.getByTestId('watch-alert').waitFor();
+  await page.waitForTimeout(1600); // 等入场动画播完
   await page.screenshot({ path: 'test-results/screens/14-checkin-prefill.png', fullPage: true });
 });

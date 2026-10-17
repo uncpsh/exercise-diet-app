@@ -67,8 +67,8 @@ export default defineConfig(({ mode, command }) => {
           scope: '/',
           display: 'standalone',
           orientation: 'portrait',
-          background_color: '#f8fafc',
-          theme_color: '#1b2a41',
+          background_color: '#08090c',
+          theme_color: '#08090c',
           icons: [
             { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
             { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
@@ -76,7 +76,7 @@ export default defineConfig(({ mode, command }) => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'],
+          globPatterns: ['**/*.{js,css,html,png,svg,webmanifest,woff2}'],
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/api\//],
           cleanupOutdatedCaches: true,

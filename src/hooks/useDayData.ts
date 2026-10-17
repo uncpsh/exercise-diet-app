@@ -18,7 +18,7 @@ import {
 } from '../domain/calendar';
 import { fullCourtDayBefore, plyoWarningLog, totalJumpContacts } from '../domain/stats';
 import type { Day } from '../schema/program';
-import type { BasketballLog, DayMove, Session } from '../schema/userData';
+import type { BasketballLog, DayMove, Session, SetLog } from '../schema/userData';
 
 export interface DayData {
   date: IsoDate;
@@ -33,6 +33,8 @@ export interface DayData {
   plyoWarning: BasketballLog | undefined;
   plan: SessionPlan | null;
   jumps: { done: number; budget: number | null };
+  /** 这天这节训练的逐组记录 */
+  sessionLogs: SetLog[];
   status: DayStatus | null;
   candidates: MoveCandidate[];
 }
@@ -87,6 +89,7 @@ export function useDayData(date: IsoDate, today: IsoDate): DayData | undefined {
       plyoWarning,
       plan,
       jumps: { done: totalJumpContacts(raw.weekLogs, program.exercises), budget },
+      sessionLogs: session ? raw.weekLogs.filter((l) => l.sessionId === session.id) : [],
       status: eff ? dayStatus(program, eff, session, today) : null,
       candidates: eff ? moveCandidates(program, date, raw.moves, raw.sessions) : [],
     };

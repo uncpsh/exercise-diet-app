@@ -2,7 +2,7 @@
  * 今天页的卡片网格（SPEC 5.1）：热量、蛋白质、喝水、睡眠、步数、体重、本周跳跃预算。
  * 每张卡片一个大号数字 + 一个小标签，点卡片进入详情或修改。
  */
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { addWater, saveBodyWeight, undoLastWater } from '../db';
 import { useDiet, type DietDay } from '../hooks/useDiet';
@@ -12,54 +12,53 @@ import type { DayData } from '../hooks/useDayData';
 import { addDays, localTimestamp } from '../lib/date';
 import { clockTime, localDateOfMs } from '../domain/health';
 import { SleepEditSheet, StepsEditSheet } from './HealthSheets';
+import { GlowBar, Ring } from './Ring';
+import { useCountUp } from '../hooks/useCountUp';
 import { Button, NumberInput, Sheet } from '../ui/primitives';
 
-const TILE = 'flex flex-col rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70';
+const TILE = 'tile rise flex flex-col rounded-[22px] p-4';
+/** 卡片依次浮现：第 i 张晚一点 */
+const order = (i: number) => ({ '--i': i }) as CSSProperties;
 
-function TileHead({ title, corner }: { title: string; corner?: ReactNode }) {
+/** 卡片标题：前面一个发光小圆点，颜色就是这项指标的颜色 */
+function TileHead({ title, color, corner }: { title: string; color?: string; corner?: ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-1">
-      <h2 className="text-sm font-medium text-slate-600">{title}</h2>
+      <h2 className="caps flex items-center gap-1.5">
+        {color && <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: color, boxShadow: `0 0 8px ${color}` }} aria-hidden />}
+        {title}
+      </h2>
       {corner}
     </div>
   );
 }
 
+/** 会滚动的数字：小数位和目标值一样 */
+function Rolling({ value, format }: { value: number; format?: (n: number) => string }) {
+  const shown = useCountUp(value, 700);
+  const fmt = format ?? ((n: number) => (Number.isInteger(value) ? String(Math.round(n)) : n.toFixed(1)));
+  return <>{fmt(shown)}</>;
+}
+
 function Big({ value, unit, testId }: { value: ReactNode; unit?: ReactNode; testId?: string }) {
   return (
-    <p className="mt-1 leading-none">
-      <span className="text-3xl font-bold tracking-tight text-ink tabular-nums" data-testid={testId}>
-        {value}
+    <p className="mt-2 leading-none">
+      <span className="num text-[40px] font-bold tracking-tight text-ink" data-testid={testId}>
+        {typeof value === 'number' ? <Rolling value={value} /> : value}
       </span>
       {unit && (
         <>
           {' '}
-          <span className="text-sm text-slate-500">{unit}</span>
+          <span className="num text-lg text-slate-500">{unit}</span>
         </>
       )}
     </p>
   );
 }
 
-/** 小圆环：超过目标也只是满环 */
-function MiniRing({ value, target, label, unit }: { value: number; target: number; label: string; unit: string }) {
-  const r = 18;
-  const c = 2 * Math.PI * r;
-  const pct = target > 0 ? Math.min(1, value / target) : 0;
-  return (
-    <svg viewBox="0 0 44 44" className="h-11 w-11 shrink-0 -rotate-90" role="img" aria-label={`${label} ${Math.round(value)} / ${target} ${unit}`}>
-      <circle cx="22" cy="22" r={r} fill="none" stroke="#cde2fb" strokeWidth="5" />
-      <circle cx="22" cy="22" r={r} fill="none" stroke="var(--viz-series-1)" strokeWidth="5" strokeLinecap="round" strokeDasharray={`${c * pct} ${c}`} />
-    </svg>
-  );
-}
-
-function Bar({ value, target, label }: { value: number; target: number; label: string }) {
-  return (
-    <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#cde2fb]" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={target} aria-valuenow={value}>
-      <div className="h-full rounded-full bg-[var(--viz-series-1)]" style={{ width: `${Math.min(100, target > 0 ? (value / target) * 100 : 0)}%` }} />
-    </div>
-  );
+/** 小圆环（卡片右上角）：超过目标也只是满环 */
+function MiniRing({ value, target, label, unit, color }: { value: number; target: number; label: string; unit: string; color: string }) {
+  return <Ring value={value} max={target} color={color} size={46} stroke={5} tick={false} ariaLabel={`${label} ${Math.round(value)} / ${target} ${unit}`} />;
 }
 
 export function TodayGrid({ data, today }: { data: DayData; today: string }) {
@@ -84,9 +83,9 @@ function KcalTile({ diet, data, future }: { diet: DietDay; data: DayData; future
   const navigate = useNavigate();
   const t = diet.target;
   return (
-    <section className={TILE} data-testid="ring-kcal">
+    <section className={TILE} style={order(5)} data-testid="ring-kcal">
       <Link to={`/diet/${data.date}`} className="flex-1">
-        <TileHead title="热量" corner={t && <MiniRing value={diet.totals.kcal} target={t.kcal} label="热量" unit="kcal" />} />
+        <TileHead title="热量" color="var(--color-kcal)" corner={t && <MiniRing value={diet.totals.kcal} target={t.kcal} label="热量" unit="kcal" color="var(--color-kcal)" />} />
         {t ? (
           <>
             <Big value={Math.round(diet.totals.kcal)} unit={`/ ${t.kcal}`} testId="ring-kcal-value" />
@@ -114,8 +113,8 @@ function KcalTile({ diet, data, future }: { diet: DietDay; data: DayData; future
 function ProteinTile({ diet, date }: { diet: DietDay; date: string }) {
   const t = diet.target;
   return (
-    <Link to={`/diet/${date}`} className={TILE} data-testid="ring-protein">
-      <TileHead title="蛋白质" corner={t && <MiniRing value={diet.totals.proteinG} target={t.proteinG} label="蛋白质" unit="g" />} />
+    <Link to={`/diet/${date}`} className={`${TILE} press`} style={order(6)} data-testid="ring-protein">
+      <TileHead title="蛋白质" color="var(--color-protein)" corner={t && <MiniRing value={diet.totals.proteinG} target={t.proteinG} label="蛋白质" unit="g" color="var(--color-protein)" />} />
       {t ? <Big value={Math.round(diet.totals.proteinG)} unit={`/ ${t.proteinG} g`} testId="ring-protein-value" /> : <Big value="—" />}
       <p className="mt-auto pt-2 text-xs text-slate-500">
         碳水 {Math.round(diet.totals.carbsG)} g · 脂肪 {Math.round(diet.totals.fatG)} g
@@ -124,24 +123,26 @@ function ProteinTile({ diet, date }: { diet: DietDay; date: string }) {
   );
 }
 
+const WATER_BTN = 'num !bg-water/15 text-lg !font-semibold !text-water !ring-water/30 active:!bg-water/25';
+
 function WaterTile({ water, date, today, future }: { water: WaterDay; date: string; today: string; future: boolean }) {
   const cup = water.water?.cupMl ?? 250;
   const quick = water.water?.quickAddMl ?? 500;
   const at = () => (date === today ? Date.now() : localTimestamp(date, 12));
   const target = water.target?.ml ?? null;
   return (
-    <section className={`${TILE} col-span-2`} data-testid="water-card">
+    <section className={`${TILE} col-span-2`} style={order(7)} data-testid="water-card">
       <Link to={`/water/${date}`} className="block">
-        <TileHead title="喝水" corner={<span className="text-xs text-slate-500">详情 ›</span>} />
+        <TileHead title="喝水" color="var(--color-water)" corner={<span className="text-xs text-slate-500">详情 ›</span>} />
         <Big value={water.total} unit={target ? `/ ${target} ml` : 'ml'} testId="water-today" />
-        {target && <Bar value={water.total} target={target} label="喝水进度" />}
+        {target && <GlowBar value={water.total} target={target} label="喝水进度" color="var(--color-water)" />}
         {water.target && water.target.extraMl > 0 && <p className="mt-1 text-xs text-slate-500">{water.target.reason}</p>}
       </Link>
       <div className="mt-3 grid grid-cols-3 gap-2">
-        <Button size="sm" variant="primary" disabled={future} onClick={() => addWater(date, cup, at())} aria-label={`加一杯 ${cup} ml`}>
+        <Button size="sm" disabled={future} className={WATER_BTN} onClick={() => addWater(date, cup, at())} aria-label={`加一杯 ${cup} ml`}>
           +{cup}
         </Button>
-        <Button size="sm" variant="primary" disabled={future} onClick={() => addWater(date, quick, at())} aria-label={`加 ${quick} ml`}>
+        <Button size="sm" disabled={future} className={WATER_BTN} onClick={() => addWater(date, quick, at())} aria-label={`加 ${quick} ml`}>
           +{quick}
         </Button>
         <Button size="sm" disabled={!water.last} onClick={() => undoLastWater(date)}>
@@ -180,15 +181,15 @@ function SleepTile({ health, date, today, future }: { health: HealthView; date: 
   const s = health.day?.sleep ?? null;
   const notSynced = date === today && !(health.sync?.lastReceivedAt && localDateOfMs(health.sync.lastReceivedAt) === today);
   return (
-    <section className={TILE} data-testid="sleep-card">
+    <section className={TILE} style={order(8)} data-testid="sleep-card">
       <button type="button" className="flex flex-1 flex-col justify-start text-left disabled:cursor-default" disabled={future} onClick={() => setOpen(true)} data-testid="sleep-edit">
-        <TileHead title="睡眠" corner={<SyncCorner health={health} date={date} today={today} />} />
+        <TileHead title="睡眠" color="var(--color-sleep)" corner={<SyncCorner health={health} date={date} today={today} />} />
         {s ? (
           <>
-            <p className="mt-1 leading-none text-ink" data-testid="sleep-value">
-              <span className="text-3xl font-bold tabular-nums">{Math.floor(s.minutes / 60)}</span>
+            <p className="mt-2 leading-none text-ink" data-testid="sleep-value">
+              <span className="num text-[40px] font-bold">{Math.floor(s.minutes / 60)}</span>
               <span className="mx-0.5 text-sm text-slate-500">小时</span>
-              <span className="text-3xl font-bold tabular-nums">{s.minutes % 60}</span>
+              <span className="num text-[40px] font-bold">{s.minutes % 60}</span>
               <span className="ml-0.5 text-sm text-slate-500">分</span>
             </p>
             <p className="mt-1 text-xs text-slate-500 tabular-nums">
@@ -227,7 +228,7 @@ function StepsTile({ health, date, today, future }: { health: HealthView; date: 
   const main = isToday ? (yesterday ?? null) : own;
   const fmt = (n: number) => n.toLocaleString('zh-CN');
   return (
-    <section className={TILE} data-testid="steps-card">
+    <section className={TILE} style={order(9)} data-testid="steps-card">
       <button
         type="button"
         className="flex flex-1 flex-col justify-start text-left disabled:cursor-default"
@@ -235,8 +236,8 @@ function StepsTile({ health, date, today, future }: { health: HealthView; date: 
         onClick={() => setOpen(true)}
         data-testid="steps-edit"
       >
-        <TileHead title="步数" corner={<SyncCorner health={health} date={date} today={today} />} />
-        <Big value={main ? fmt(main.count) : '—'} testId="steps-value" />
+        <TileHead title="步数" color="var(--color-steps)" corner={<SyncCorner health={health} date={date} today={today} />} />
+        <Big value={main ? <Rolling value={main.count} format={(n) => fmt(Math.round(n))} /> : '—'} testId="steps-value" />
         {isToday && <p className="mt-1 text-xs font-medium text-slate-600">昨天全天</p>}
         <p className="mt-0.5 text-xs text-slate-500 tabular-nums" data-testid="steps-today">
           {isToday && (own ? `今天${own.source === 'watch' ? `截至 ${clockTime(own.asOf)}` : ''} ${fmt(own.count)} 步` : '今天还没有数据')}
@@ -258,9 +259,9 @@ function WeightTile({ diet, date, future }: { diet: DietDay; date: string; futur
   const current = diet.todayWeight?.weightKg ?? null;
   const avg = diet.target?.weightSource === 'avg7' ? diet.target.weightKg : null;
   return (
-    <section className={TILE} data-testid="weight-card">
+    <section className={TILE} style={order(10)} data-testid="weight-card">
       <button type="button" className="flex flex-1 flex-col justify-start text-left disabled:cursor-default" disabled={future} onClick={() => setOpen(true)} data-testid="weight-edit">
-        <TileHead title="体重" />
+        <TileHead title="体重" color="var(--color-slate-700)" />
         <Big value={current ?? '—'} unit={current !== null ? 'kg' : undefined} testId="weight-value" />
         <p className="mt-1 text-xs text-slate-500">{avg !== null ? `7 天平均 ${avg.toFixed(1)} kg` : current === null ? '今天还没记' : ''}</p>
         <span className="sr-only">，点击修改</span>
@@ -304,10 +305,10 @@ function WeightSheet({ open, onClose, date, current }: { open: boolean; onClose:
 function JumpTile({ data }: { data: DayData }) {
   const { done, budget } = data.jumps;
   return (
-    <Link to="/plan" className={TILE} data-testid="jump-budget">
-      <TileHead title="本周跳跃预算" />
+    <Link to="/plan" className={`${TILE} press`} style={order(11)} data-testid="jump-budget">
+      <TileHead title="本周跳跃" color="var(--color-train)" />
       <Big value={done} unit={budget !== null ? `/ ${budget}` : '次'} />
-      {budget !== null ? <Bar value={done} target={budget} label="本周跳跃预算" /> : <p className="mt-1 text-xs text-slate-500">比赛周不设预算</p>}
+      {budget !== null ? <GlowBar value={done} target={budget} label="本周跳跃预算" color={done > budget ? 'var(--color-yellow)' : 'var(--color-train)'} /> : <p className="mt-1 text-xs text-slate-500">比赛周不设预算</p>}
       {budget !== null && done > budget && <p className="mt-1 text-xs text-amber-700">已超出 {done - budget} 次，后面的独立跳跃少做一些</p>}
     </Link>
   );

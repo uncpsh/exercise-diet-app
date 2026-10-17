@@ -5,6 +5,7 @@ import { useNow } from '../../hooks/useToday';
 import { beep, vibrate } from '../../lib/device';
 import type { Session } from '../../schema/userData';
 import { Button } from '../../ui/primitives';
+import { Ring } from '../../components/Ring';
 
 function mmss(ms: number): string {
   const total = Math.max(0, Math.ceil(ms / 1000));
@@ -30,30 +31,30 @@ export function RestTimerBar({ session }: { session: Session }) {
 
   if (!timer) return null;
   const total = timer.endsAt - timer.startedAt;
-  const pct = total > 0 ? Math.min(100, Math.max(0, (1 - remaining / total) * 100)) : 100;
 
   return (
-    <div className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur" role="timer" aria-label="组间休息">
-      <div className="mx-auto max-w-md px-4 py-2">
-        <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-slate-200">
-          <div className={`h-full ${finished ? 'bg-emerald-500' : 'bg-accent'}`} style={{ width: `${pct}%` }} />
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="flex-1">
-            <div className="text-xs text-slate-500">{finished ? '休息结束' : '组间休息'}</div>
-            <div className={`text-2xl font-bold tabular-nums ${finished ? 'text-emerald-700' : 'text-ink'}`} data-testid="rest-remaining">
-              {finished ? '开始下一组' : mmss(remaining)}
-            </div>
+    <div className="pb-safe sheet-in fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.06] bg-[#111419]/90 backdrop-blur-xl backdrop-saturate-150" role="timer" aria-label="组间休息">
+      <div className="mx-auto flex max-w-md items-center gap-3 px-4 py-3">
+        {/* 剩余时间圆环：随时间缩短，结束时变绿 */}
+        <Ring value={finished ? 1 : Math.max(0, remaining)} max={finished ? 1 : total} color={finished ? 'var(--color-green)' : 'var(--color-accent)'} size={58} stroke={6} tick={false} duration={300} ariaLabel={finished ? '休息结束' : `还剩 ${mmss(remaining)}`}>
+          <span className="text-lg" aria-hidden>
+            {finished ? '✓' : '⏱'}
+          </span>
+        </Ring>
+        <div className="min-w-0 flex-1">
+          <div className="caps">{finished ? '休息结束' : '组间休息'}</div>
+          <div className={`num text-[34px] leading-none font-bold ${finished ? 'text-green' : 'text-ink'}`} data-testid="rest-remaining">
+            {finished ? '开始下一组' : mmss(remaining)}
           </div>
-          {!finished && (
-            <Button onClick={() => updateSession(session.id, { restTimer: { ...timer, endsAt: timer.endsAt + 15_000 } })} aria-label="休息加 15 秒">
-              +15 秒
-            </Button>
-          )}
-          <Button variant={finished ? 'primary' : 'ghost'} onClick={() => updateSession(session.id, { restTimer: null })}>
-            {finished ? '好' : '跳过'}
-          </Button>
         </div>
+        {!finished && (
+          <Button onClick={() => updateSession(session.id, { restTimer: { ...timer, endsAt: timer.endsAt + 15_000 } })} aria-label="休息加 15 秒">
+            +15 秒
+          </Button>
+        )}
+        <Button variant={finished ? 'primary' : 'ghost'} onClick={() => updateSession(session.id, { restTimer: null })}>
+          {finished ? '好' : '跳过'}
+        </Button>
       </div>
     </div>
   );

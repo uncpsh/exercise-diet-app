@@ -1,24 +1,90 @@
 @import 'tailwindcss';
+/* 大号数字用的窄体字（Barlow Condensed，OFL 开源字体，只打包拉丁字符，离线可用） */
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
 
+/*
+ * 深色主题（借鉴运动手环 App 的夜间风格，颜色是我们自己的）。
+ *
+ * 做法：页面里原来写的是浅色主题的 Tailwind 类名（bg-white 卡片、text-slate-500 次要文字……），
+ * 这里把这些颜色「反过来」重新定义：灰阶 slate 倒序（50 最暗、900 最亮），
+ * 浅色底色（emerald-50 等）换成深色调，深色文字（emerald-800 等）换成浅色。
+ * 这样所有页面一次变成深色，组件代码只需要改少数几处（主按钮文字、遮罩）。
+ */
 @theme {
   --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
-  --color-ink: #1b2a41;
-  --color-ink-soft: #2c3e5a;
-  --color-accent: #0f766e;
-  --color-accent-soft: #ccfbf1;
-  --color-ball: #c2410c;
-  --color-ball-soft: #ffedd5;
+  --font-num: 'Barlow Condensed', -apple-system, BlinkMacSystemFont, 'PingFang SC', system-ui, sans-serif;
+
+  /* 底色和卡片 */
+  --color-canvas: #08090c;
+  --color-card: #13161b;
+  --color-card-2: #1a1e24;
+  --color-white: #13161b;
+
+  /* 文字：ink 是主文字色，也是主按钮的底色（亮色按钮 + 深色文字） */
+  --color-ink: #f1f4f8;
+  --color-ink-soft: #c9d0da;
+  --color-accent: #2dd4bf;
+  --color-accent-soft: #0f2d2a;
+  --color-ball: #ff7a2f;
+  --color-ball-soft: #2b1a0e;
+
+  /* 各项指标的颜色（圆环、进度条、活动标签） */
+  --color-sleep: #a5b4fc;
+  --color-train: #4c9aff;
+  --color-kcal: #ff9a3c;
+  --color-protein: #c084fc;
+  --color-water: #22d3ee;
+  --color-steps: #a3e635;
+  --color-green: #34d399;
+  --color-yellow: #fbbf24;
+  --color-red: #fb7185;
+
+  /* 灰阶倒序：50 最暗（卡片里的浅底），900 最亮（主要文字） */
+  --color-slate-50: #1b1f25;
+  --color-slate-100: #21262d;
+  --color-slate-200: #2a3038;
+  --color-slate-300: #3a414b;
+  --color-slate-400: #5f6874;
+  --color-slate-500: #8b95a3;
+  --color-slate-600: #a3acb9;
+  --color-slate-700: #c3cad4;
+  --color-slate-800: #dde2e9;
+  --color-slate-900: #eef1f5;
+  --color-slate-950: #f8fafc;
+
+  /* 状态色：浅底换深色调，深字换浅色 */
+  --color-emerald-50: #0c241c;
+  --color-emerald-100: #0f2f24;
+  --color-emerald-200: #1b5640;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-amber-50: #261c09;
+  --color-amber-100: #33250b;
+  --color-amber-200: #6b4e12;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-rose-50: #2a1015;
+  --color-rose-100: #36141b;
+  --color-rose-200: #6b2632;
+  --color-rose-700: #fda4af;
+  --color-rose-800: #fecdd3;
+  --color-rose-900: #ffe4e6;
+  --color-red-700: #fca5a5;
+  --color-teal-50: #0c2624;
+  --color-teal-800: #99f6e4;
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: #f8fafc;
-  color: #0f172a;
+  background: var(--color-canvas);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;
 }
@@ -47,31 +113,123 @@ input[type='number'] {
   padding-top: env(safe-area-inset-top);
 }
 
+/* 大号数字：窄体、等宽数字 */
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* 小标题：字距拉开、偏灰，像仪表盘上的刻字 */
+.caps {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-slate-500);
+}
+
+/* 卡片：深色底 + 顶部一丝高光 + 细边 */
+.tile {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0) 42%), var(--color-card);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 10px 30px -18px rgb(0 0 0 / 0.9);
+}
+
+/* ---------------- 动效：全部尊重「减少动态效果」设置 ---------------- */
+
 @media (prefers-reduced-motion: no-preference) {
+  /*
+   * 卡片依次浮现：style="--i: 2" 控制先后。
+   * 用 backwards 而不是 both：动画结束后不保留 transform，否则卡片里的弹层（position: fixed）会跟着卡片定位。
+   */
+  .rise {
+    animation: rise 560ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 50ms);
+  }
   .sheet-in {
-    animation: sheet-in 180ms ease-out;
+    animation: sheet-in 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .backdrop-in {
+    animation: fade-in 240ms ease-out both;
+  }
+  /* 按下去微微缩小，松手弹回 */
+  .press {
+    transition:
+      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  .press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  /* 数值变化时轻轻一跳 */
+  .pop {
+    animation: pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  /* 页面切换：新页面淡入（只动透明度，不影响页面里固定在底部的栏和弹层） */
+  .page-enter {
+    animation: fade-in 280ms ease-out backwards;
+  }
+  /* 待开始的训练按钮：一圈呼吸光 */
+  .breathe {
+    animation: breathe 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 @keyframes sheet-in {
   from {
-    transform: translateY(24px);
-    opacity: 0;
+    transform: translateY(100%);
   }
   to {
     transform: translateY(0);
-    opacity: 1;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(241 244 248 / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(241 244 248 / 0.08);
   }
 }
 
-/* 图表色（dataviz 参考调色板，已用校验脚本验证：白色卡片上 2 个系列全部通过） */
+/* 图表色：深色卡片上的版本（dataviz 校验脚本验证，见 docs/decisions.md） */
 :root {
-  --viz-surface: #ffffff;
-  --viz-series-1: #2a78d6;
-  --viz-series-2: #eb6834;
-  --viz-series-1-soft: #86b6ef;
-  --viz-grid: #e1e0d9;
-  --viz-axis: #c3c2b7;
-  --viz-muted: #898781;
-  --viz-text: #0b0b0b;
-  --viz-text-2: #52514e;
+  --viz-surface: #13161b;
+  --viz-series-1: #3987e5;
+  --viz-series-2: #d95926;
+  --viz-series-1-soft: #2f6fbd;
+  --viz-grid: #2a3038;
+  --viz-axis: #3a414b;
+  --viz-muted: #8b95a3;
+  --viz-text: #f1f4f8;
+  --viz-text-2: #a3acb9;
 }

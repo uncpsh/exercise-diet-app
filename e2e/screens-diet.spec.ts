@@ -24,14 +24,14 @@ test('饮食页改版截图', async ({ page }) => {
     await page.getByRole('button', { name: '加入这一餐' }).click();
     await page.getByRole('button', { name: '保存' }).click();
   }
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(1500);
   await page.screenshot({ path: out('20-diet-page') });
   await page.screenshot({ path: out('21-diet-page-full'), fullPage: true });
   await page.getByRole('button', { name: '记一餐' }).click();
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(1500);
   await page.screenshot({ path: out('22-methods') });
   await page.getByRole('button', { name: /搜索食物/ }).click();
   await page.getByRole('searchbox', { name: '搜索食物' }).fill('jd');
-  await page.waitForTimeout(200);
+  await page.waitForTimeout(600);
   await page.screenshot({ path: out('23-search') });
 });

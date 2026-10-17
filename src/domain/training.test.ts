@@ -10,7 +10,7 @@ import { dayStatus, effectiveDay, moveCandidates, planPosition, primarySession }
 import { readinessColor, type CheckinAnswers } from './readiness';
 import { incrementFor, suggestLoad, type HistoryEntry } from './progression';
 import { fullCourtDayBefore, plyoWarningLog, shouldStopSprint, totalJumpContacts, triggersReplaceDay, weeklyLoads } from './stats';
-import { finishStatus, resolveDisplaySlots, slotUnits } from './sessionProgress';
+import { finishStatus, planCompletion, resolveDisplaySlots, slotUnits } from './sessionProgress';
 import { makeBasketball, makeLog, makeMove, makeSession, strengthLogs } from './testUtils';
 import type { ReadinessColor } from '../schema/program';
 import type { SetLog } from '../schema/userData';
@@ -497,6 +497,18 @@ describe('训练中途改颜色', () => {
     expect(finishStatus(resolveDisplaySlots(p, 'GREEN', partialLogs, {}).slots)).toBe('partial');
     const skipped = { mobility: { state: 'skipped' as const, reason: null, at: 0 } };
     expect(finishStatus(resolveDisplaySlots(p, 'GREEN', partialLogs, skipped).slots)).toBe('completed');
+  });
+
+  it('今天页训练圆环：完成单元 / 总单元；跳过的整项算有结果', () => {
+    const p = plans(1, 'D').GREEN;
+    const all = activeSlots(p).flatMap((s) => slotUnits(s).map((u) => makeLog({ slotId: s.slotId, exerciseId: s.exerciseId, setIndex: u.setIndex, side: u.side })));
+    const total = all.length;
+    expect(planCompletion(p, [], {})).toEqual({ done: 0, total });
+    expect(planCompletion(p, all.slice(0, 3), {})).toEqual({ done: 3, total });
+    const first = activeSlots(p)[0]!;
+    const skipped = { [first.slotId]: { state: 'skipped' as const, reason: null, at: 0 } };
+    expect(planCompletion(p, [], skipped)).toEqual({ done: slotUnits(first).length, total });
+    expect(planCompletion(p, all, {})).toEqual({ done: total, total });
   });
 
   it('RSA 按每一次记录：每次之间休 25 秒，组间休 3 分钟', () => {

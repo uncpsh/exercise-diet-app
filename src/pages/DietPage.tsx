@@ -14,6 +14,8 @@ import { itemTotals, MEAL_LABEL, MEAL_ORDER } from '../domain/diet';
 import { setPendingPhoto } from '../lib/foodData';
 import { ProfileForm } from '../components/ProfileForm';
 import { Button, Card } from '../ui/primitives';
+import { GlowBar, Ring } from '../components/Ring';
+import { useCountUp } from '../hooks/useCountUp';
 import type { Meal } from '../schema/userData';
 
 const WEEK = ['一', '二', '三', '四', '五', '六', '日'];
@@ -92,10 +94,10 @@ function WeekStrip({ date, today, onPick }: { date: string; today: string; onPic
               onClick={() => onPick(d)}
               aria-pressed={selected}
               aria-label={`${parseIsoDate(d)!.m}月${parseIsoDate(d)!.d}日`}
-              className={`flex min-h-14 flex-col items-center justify-center rounded-xl text-xs ${selected ? 'bg-ink text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200/70'}`}
+              className={`press flex min-h-14 flex-col items-center justify-center rounded-2xl text-xs ${selected ? 'bg-ink text-white shadow-[0_6px_20px_-6px_rgb(241_244_248/0.45)]' : 'bg-white text-slate-600 ring-1 ring-white/[0.06]'}`}
             >
               <span className={selected ? 'text-white/80' : 'text-slate-500'}>{d === today ? '今' : WEEK[i]}</span>
-              <span className="text-base font-semibold tabular-nums">{parseIsoDate(d)!.d}</span>
+              <span className="num text-xl leading-tight font-semibold">{parseIsoDate(d)!.d}</span>
               <span className={`mt-0.5 h-1 w-1 rounded-full ${logged?.has(d) ? (selected ? 'bg-white' : 'bg-accent') : 'bg-transparent'}`} aria-hidden />
             </button>
           );
@@ -113,36 +115,30 @@ function BigRing({ diet }: { diet: DietDay }) {
   const t = diet.target!;
   const eaten = diet.totals.kcal;
   const left = t.kcal - eaten;
-  const r = 70;
-  const c = 2 * Math.PI * r;
-  const pct = t.kcal > 0 ? Math.min(1, eaten / t.kcal) : 0;
-  const proteinPct = t.proteinG > 0 ? Math.min(100, (diet.totals.proteinG / t.proteinG) * 100) : 0;
+  const leftShown = useCountUp(Math.abs(left), 900);
+  const eatenShown = useCountUp(eaten, 900);
   return (
-    <Card className="space-y-4">
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+    <Card className="space-y-4" i={1}>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-1">
         <div className="text-center">
-          <div className="text-xs text-slate-500">已摄入</div>
-          <div className="text-xl font-bold tabular-nums text-ink" data-testid="diet-eaten">
-            {eaten}
+          <div className="caps">已摄入</div>
+          <div className="num mt-1 text-3xl font-bold text-ink" data-testid="diet-eaten">
+            {Math.round(eatenShown)}
           </div>
           <div className="text-xs text-slate-500">千卡</div>
         </div>
-        <div className="relative h-44 w-44" data-testid="diet-ring">
-          <svg viewBox="0 0 160 160" className="h-44 w-44 -rotate-90" role="img" aria-label={`还可以吃 ${Math.max(0, left)} 千卡，目标 ${t.kcal}`}>
-            <circle cx="80" cy="80" r={r} fill="none" stroke="#cde2fb" strokeWidth="12" />
-            <circle cx="80" cy="80" r={r} fill="none" stroke="#2a78d6" strokeWidth="12" strokeLinecap="round" strokeDasharray={`${c * pct} ${c}`} />
-          </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <div data-testid="diet-ring">
+          <Ring value={eaten} max={t.kcal} color="var(--color-kcal)" size={188} stroke={14} ariaLabel={`还可以吃 ${Math.max(0, left)} 千卡，目标 ${t.kcal}`}>
             <span className="text-xs text-slate-500">{left >= 0 ? '还可以吃' : '比目标多'}</span>
-            <span className="text-4xl font-bold text-ink" data-testid="diet-left">
-              {Math.abs(left)}
+            <span className="num text-[52px] leading-none font-bold text-ink" data-testid="diet-left">
+              {Math.round(leftShown)}
             </span>
             <span className="text-xs text-slate-500">千卡</span>
-          </div>
+          </Ring>
         </div>
         <div className="text-center">
-          <div className="text-xs text-slate-500">目标</div>
-          <div className="text-xl font-bold tabular-nums text-ink" data-testid="diet-target">
+          <div className="caps">目标</div>
+          <div className="num mt-1 text-3xl font-bold text-ink" data-testid="diet-target">
             {t.kcal}
           </div>
           <div className="text-xs text-slate-500">千卡</div>
@@ -152,15 +148,16 @@ function BigRing({ diet }: { diet: DietDay }) {
         {t.reason}
       </p>
       <div className="space-y-1">
-        <div className="flex justify-between text-sm">
-          <span className="font-medium text-slate-700">蛋白质</span>
-          <span className="tabular-nums text-slate-600" data-testid="diet-protein">
+        <div className="flex items-baseline justify-between text-sm">
+          <span className="caps flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-protein shadow-[0_0_8px_var(--color-protein)]" aria-hidden />
+            蛋白质
+          </span>
+          <span className="num text-lg text-slate-700" data-testid="diet-protein">
             {diet.totals.proteinG} / {t.proteinG} g
           </span>
         </div>
-        <div className="h-2 overflow-hidden rounded-full bg-[#cde2fb]" role="progressbar" aria-label="蛋白质进度" aria-valuemin={0} aria-valuemax={t.proteinG} aria-valuenow={diet.totals.proteinG}>
-          <div className="h-full rounded-full bg-[#2a78d6]" style={{ width: `${proteinPct}%` }} />
-        </div>
+        <GlowBar value={diet.totals.proteinG} target={t.proteinG} label="蛋白质进度" color="var(--color-protein)" className="mt-1" />
         <div className="flex gap-4 pt-1 text-xs text-slate-500">
           <span>碳水 {diet.totals.carbsG} g</span>
           <span>脂肪 {diet.totals.fatG} g</span>
@@ -173,13 +170,13 @@ function BigRing({ diet }: { diet: DietDay }) {
 function MealSection({ type, meals, onAdd }: { type: Meal['mealType']; meals: Meal[]; onAdd: () => void }) {
   const kcal = meals.reduce((s, m) => s + itemTotals(m.items).kcal, 0);
   return (
-    <section className="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70" aria-label={MEAL_LABEL[type]}>
+    <section className="tile rounded-[22px]" aria-label={MEAL_LABEL[type]}>
       <div className="flex items-center justify-between px-4 pt-2">
         <h2 className="font-semibold text-ink">
           {MEAL_LABEL[type]}
-          {kcal > 0 && <span className="ml-2 text-sm font-normal text-slate-500 tabular-nums">{kcal} 千卡</span>}
+          {kcal > 0 && <span className="num ml-2 text-base font-normal text-slate-500">{kcal} 千卡</span>}
         </h2>
-        <button type="button" onClick={onAdd} className="min-h-11 min-w-11 rounded-full text-2xl leading-none text-accent" aria-label={`记${MEAL_LABEL[type]}`}>
+        <button type="button" onClick={onAdd} className="press -mr-1 flex h-9 w-9 items-center justify-center rounded-full bg-accent/15 text-2xl leading-none text-accent ring-1 ring-accent/25" aria-label={`记${MEAL_LABEL[type]}`}>
           +
         </button>
       </div>
@@ -221,9 +218,9 @@ function MealSection({ type, meals, onAdd }: { type: Meal['mealType']; meals: Me
 
 /** 底部固定快捷栏（在底部导航上方） */
 function QuickBar({ onPhoto, onMethod }: { onPhoto: (f: File) => void; onMethod: (m: 'text' | 'scan' | 'search' | 'reuse') => void }) {
-  const item = 'flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl text-xs text-slate-700 active:bg-slate-100';
+  const item = 'press flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl text-xs text-slate-700 active:bg-slate-100';
   return (
-    <div className="fixed inset-x-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 57px)' }}>
+    <div className="fixed inset-x-0 z-30 border-t border-white/[0.06] bg-canvas/80 backdrop-blur-xl backdrop-saturate-150" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 57px)' }}>
       <div className="mx-auto grid max-w-md grid-cols-5 gap-1 px-2 py-1" role="toolbar" aria-label="快捷记录">
         <label className={`${item} cursor-pointer`}>
           <span className="text-xl" aria-hidden>

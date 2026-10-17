@@ -1,5 +1,5 @@
 /** 「今天」页，也用于查看任意一天（/day/:date）——SPEC 4.1 */
-import { useState } from 'react';
+import { useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { program } from '../data/program';
@@ -17,6 +17,8 @@ import { useBasketballSheet } from '../components/BasketballSheet';
 import { MoveDaySheet } from '../components/MoveDaySheet';
 import { SlotSummaryRow } from '../components/SlotText';
 import { TodayGrid } from '../components/TodayCards';
+import { Ambient, HeroRings, READINESS_VAR, TodayHeader } from '../components/TodayHero';
+import { useHealth } from '../hooks/useHealth';
 import { appDefaults } from '../schema/appDefaults';
 import { Button, Card, ColorChip, Collapsible } from '../ui/primitives';
 
@@ -30,65 +32,31 @@ export function DayPage() {
   const today = useToday();
   const date = params.date && isValidIsoDate(params.date) ? params.date : today;
   const data = useDayData(date, today);
+  const health = useHealth(date);
+  const trainingRef = useRef<HTMLDivElement>(null);
+  const readiness = data?.session?.readiness;
   return (
-    <main className="space-y-4 px-4 pt-safe pb-4">
-      <DayHeader date={date} today={today} data={data} />
-      {data && <DayBody data={data} today={today} />}
+    <main className="relative space-y-4 px-4 pt-safe pb-4">
+      <Ambient color={readiness ? READINESS_VAR[readiness] : 'var(--color-accent)'} />
+      <TodayHeader date={date} today={today} data={data} line={dayLine(data, date)} />
+      {data && <HeroRings data={data} health={health} onTraining={() => trainingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />}
+      {data && <DayBody data={data} today={today} trainingRef={trainingRef} />}
     </main>
   );
 }
 
-function DayHeader({ date, today, data }: { date: string; today: string; data: DayData | undefined }) {
-  const navigate = useNavigate();
+/** 「W4 · 周三 · C 日 · 高负荷」 */
+function dayLine(data: DayData | undefined, date: string): string {
   const eff = data?.eff;
-  const day = data?.day;
-  let line = '';
-  if (eff) {
-    const parts = [`W${eff.week}`, weekdayLabel(date)];
-    if (day) parts.push(day.label, ...(day.kind === 'training' ? [LOAD_LABEL[day.loadType]] : []));
-    else parts.push('已挪走');
-    line = parts.join(' · ');
-  }
-  return (
-    <header className="pt-4">
-      <div className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-ink">
-            {date === today ? '今天' : monthDayLabel(date)}
-            <span className="ml-2 text-base font-medium text-slate-500">{date === today ? `${monthDayLabel(date)} ${weekdayLabel(date)}` : weekdayLabel(date)}</span>
-          </h1>
-          {line && (
-            <p className="mt-0.5 text-sm font-medium text-slate-600" data-testid="day-line">
-              {line}
-            </p>
-          )}
-        </div>
-        <div className="flex items-center gap-1">
-          {date !== today && (
-            <Button size="sm" variant="ghost" onClick={() => navigate('/')}>
-              回今天
-            </Button>
-          )}
-          <label className="relative flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-white ring-1 ring-slate-200">
-            <span className="sr-only">切换日期</span>
-            <svg viewBox="0 0 24 24" className="h-5 w-5 text-slate-600" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden>
-              <path d="M4 5h16v15H4zM4 9h16M8 3v4M16 3v4" />
-            </svg>
-            <input
-              type="date"
-              value={date}
-              aria-label="切换日期"
-              onChange={(e) => e.target.value && navigate(e.target.value === today ? '/' : `/day/${e.target.value}`)}
-              className="absolute inset-0 opacity-0"
-            />
-          </label>
-        </div>
-      </div>
-    </header>
-  );
+  if (!eff) return '';
+  const day = data.day;
+  const parts = [`W${eff.week}`, weekdayLabel(date)];
+  if (day) parts.push(day.label, ...(day.kind === 'training' ? [LOAD_LABEL[day.loadType]] : []));
+  else parts.push('已挪走');
+  return parts.join(' · ');
 }
 
-function DayBody({ data, today }: { data: DayData; today: string }) {
+function DayBody({ data, today, trainingRef }: { data: DayData; today: string; trainingRef: RefObject<HTMLDivElement | null> }) {
   const openBasketball = useBasketballSheet();
   const trainingDay = data.pos.status === 'in' && (data.day?.kind === 'training' || data.day?.kind === 'game');
   return (
@@ -105,14 +73,16 @@ function DayBody({ data, today }: { data: DayData; today: string }) {
       ) : (
         <>
           {data.fullCourt && data.day?.kind === 'training' && data.plan?.banners.length ? (
-            <div role="status" className="rounded-2xl bg-ball-soft p-4 text-sm text-ink" data-testid="fullcourt-banner">
+            <div role="status" className="rise rounded-[22px] bg-ball-soft p-4 text-sm text-ink ring-1 ring-ball/30" data-testid="fullcourt-banner">
               <p className="font-semibold">周五打了激烈全场</p>
               <p className="mt-0.5">{data.plan.banners.join(' ')}</p>
             </div>
           ) : null}
-          <TrainingCard data={data} today={today} />
+          <div ref={trainingRef} className="scroll-mt-4">
+            <TrainingCard data={data} today={today} />
+          </div>
           {trainingDay && (
-            <p className="-mt-1 px-1 text-sm text-slate-600" data-testid="water-reminder">
+            <p className="rise -mt-1 inline-flex items-center gap-1.5 rounded-full bg-water/10 px-3 py-1 text-sm text-water ring-1 ring-water/20" style={{ '--i': 4 } as CSSProperties} data-testid="water-reminder">
               💧 {appDefaults.water.trainingDayReminder}
             </p>
           )}
@@ -146,8 +116,9 @@ function TrainingCard({ data, today }: { data: DayData; today: string }) {
   if (!day) {
     const to = eff.movedOut!;
     return (
-      <Card>
-        <p className="text-lg font-semibold text-ink" data-testid="day-status">
+      <Card i={3}>
+        <TrainingKicker />
+        <p className="mt-1 text-[22px] font-bold text-ink" data-testid="day-status">
           已挪走
         </p>
         <p className="mt-1 text-sm text-slate-600">
@@ -166,8 +137,9 @@ function TrainingCard({ data, today }: { data: DayData; today: string }) {
 
   if (day.kind === 'rest') {
     return (
-      <Card>
-        <p className="text-lg font-semibold text-ink" data-testid="day-status">
+      <Card i={3}>
+        <TrainingKicker />
+        <p className="mt-1 text-[22px] font-bold text-ink" data-testid="day-status">
           {data.date === today ? '今天休息' : '休息日'}
         </p>
         {day.notes.map((n) => (
@@ -223,10 +195,11 @@ function TrainingCard({ data, today }: { data: DayData; today: string }) {
   );
 
   return (
-    <Card className="space-y-3">
+    <Card className="space-y-3" i={3}>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h2 className="text-lg font-semibold text-ink">
+          <TrainingKicker />
+          <h2 className="mt-1 text-[22px] leading-tight font-bold text-ink">
             {day.label} · {day.title}
           </h2>
           <p className="text-sm text-slate-500">
@@ -308,7 +281,7 @@ function TrainingCard({ data, today }: { data: DayData; today: string }) {
         ) : isFuture ? (
           <p className="text-center text-sm text-slate-500">还没到这一天</p>
         ) : (
-          <Button variant="primary" size="lg" block onClick={start} disabled={activeSlots(plan!).length === 0}>
+          <Button variant="primary" size="lg" block onClick={start} disabled={activeSlots(plan!).length === 0} className={data.date === today ? 'breathe' : ''}>
             {data.date === today ? '开始训练' : '补记这天的训练'}
           </Button>
         )}
@@ -324,6 +297,16 @@ function TrainingCard({ data, today }: { data: DayData; today: string }) {
   );
 }
 
+/** 训练卡片左上角的小标题 */
+function TrainingKicker() {
+  return (
+    <p className="caps flex items-center gap-1.5">
+      <span className="h-1.5 w-1.5 rounded-full bg-train shadow-[0_0_8px_var(--color-train)]" aria-hidden />
+      今天的训练
+    </p>
+  );
+}
+
 function SessionSummary({ session, data }: { session: Session; data: DayData }) {
   const navigate = useNavigate();
   const day = program.days[session.dayId]!;
@@ -332,9 +315,10 @@ function SessionSummary({ session, data }: { session: Session; data: DayData }) 
   const status = data.status ? DAY_STATUS_LABEL[data.status] : '';
   const typeLabel = (id: string) => program.rules.basketball.types.find((t) => t.id === id)?.label ?? id;
   return (
-    <Card className="space-y-2">
+    <Card className="space-y-2" i={3}>
+      <TrainingKicker />
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-ink" data-testid="day-status">
+        <h2 className="text-[22px] font-bold text-ink" data-testid="day-status">
           {session.status === 'rested' ? '今天休息' : `${day.label} · ${status}`}
         </h2>
         {session.readiness && <ColorChip color={session.readiness} />}
@@ -355,7 +339,7 @@ function SessionSummary({ session, data }: { session: Session; data: DayData }) 
           ].map(([k, v]) => (
             <div key={k} className="rounded-xl bg-slate-50 py-2">
               <dt className="text-xs text-slate-500">{k}</dt>
-              <dd className="text-lg font-semibold tabular-nums text-ink">{v}</dd>
+              <dd className="num text-2xl font-semibold text-ink">{v}</dd>
             </div>
           ))}
         </dl>
@@ -374,8 +358,9 @@ function GameCard({ data }: { data: DayData }) {
   const day = data.day!;
   const recorded = data.basketballOnDay.some((b) => b.type === 'game');
   return (
-    <Card className="space-y-3">
-      <h2 className="text-lg font-semibold text-ink" data-testid="day-status">
+    <Card className="space-y-3" i={3}>
+      <TrainingKicker />
+      <h2 className="text-[22px] font-bold text-ink" data-testid="day-status">
         比赛日
       </h2>
       {day.warmup && (
@@ -395,27 +380,40 @@ function GameCard({ data }: { data: DayData }) {
   );
 }
 
+/** 篮球记录：像活动列表一样，左边一枚彩色标签显示负荷 */
 function BasketballList({ data, onAdd }: { data: DayData; onAdd: () => void }) {
   const open = useBasketballSheet();
   const typeLabel = (id: string) => program.rules.basketball.types.find((t) => t.id === id)?.label ?? id;
   return (
-    <Card>
+    <Card i={10}>
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold text-ink">篮球</h2>
+        <h2 className="caps flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-ball shadow-[0_0_8px_var(--color-ball)]" aria-hidden />
+          篮球
+        </h2>
         <Button size="sm" variant="ghost" onClick={onAdd}>
           + 记一笔
         </Button>
       </div>
       {data.basketballOnDay.length === 0 ? (
-        <p className="text-sm text-slate-500">这天没有计划外篮球。</p>
+        <p className="mt-1 text-sm text-slate-500">这天没有计划外篮球。</p>
       ) : (
-        <ul className="mt-1 divide-y divide-slate-100">
+        <ul className="mt-2 space-y-2">
           {data.basketballOnDay.map((b) => (
-            <li key={b.id} className="flex items-center justify-between py-2 text-sm">
-              <button type="button" className="min-h-11 text-left" onClick={() => open({ edit: b })}>
-                <span className="font-medium">{typeLabel(b.type)}</span> · {b.durationMin} 分钟 · RPE {b.rpe}
-                {b.intenseFullCourt && ' · 激烈全场'}
-                <span className="ml-1 text-xs text-slate-500">负荷 {basketballLoad(b)}</span>
+            <li key={b.id} className="flex items-center gap-2 rounded-2xl bg-slate-50 p-2 ring-1 ring-white/[0.04]">
+              <button type="button" className="press flex min-h-11 flex-1 items-center gap-3 text-left" onClick={() => open({ edit: b })}>
+                <span className="num flex h-11 min-w-16 items-center justify-center gap-1 rounded-xl bg-ball/15 px-2 text-xl font-semibold text-ball ring-1 ring-ball/25">
+                  🏀 {basketballLoad(b)}
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-medium text-ink">
+                    {typeLabel(b.type)}
+                    {b.intenseFullCourt && <span className="ml-1.5 rounded-full bg-ball/15 px-1.5 py-0.5 text-[11px] text-ball">激烈全场</span>}
+                  </span>
+                  <span className="block text-xs text-slate-500">
+                    {b.durationMin} 分钟 · RPE {b.rpe} · 负荷 {basketballLoad(b)}
+                  </span>
+                </span>
               </button>
               <Button size="sm" variant="ghost" aria-label="删除这条篮球记录" onClick={() => confirm('删除这条篮球记录？') && deleteBasketballLog(b.id)}>
                 删除
@@ -460,7 +458,7 @@ function PlanEnded() {
           ].map(([k, v]) => (
             <div key={k} className="rounded-xl bg-slate-50 py-2">
               <dt className="text-xs text-slate-500">{k}</dt>
-              <dd className="text-lg font-semibold tabular-nums text-ink">{v}</dd>
+              <dd className="num text-2xl font-semibold text-ink">{v}</dd>
             </div>
           ))}
         </dl>
