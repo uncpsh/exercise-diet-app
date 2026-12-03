@@ -148,7 +148,7 @@ function useRouteCommit() {
   const location = useLocation();
   const navType = useNavigationType();
   useLayoutEffect(() => {
-    restoreScroll(location.key, location.pathname, navType);
+    restoreScroll(location.key, location.pathname, navType, location.hash);
     routeCommitted();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key]);

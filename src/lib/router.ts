@@ -141,9 +141,14 @@ if (typeof window !== 'undefined') {
  * 新路由渲染完时调用（在 View Transition 拍新页面快照之前）：
  * 返回 → 回到离开时的位置；主页面之间切换 → 回到那个页面上次的位置；进入新页面 → 从顶部开始。
  */
-export function restoreScroll(key: string, path: string, navType: 'POP' | 'PUSH' | 'REPLACE'): void {
+export function restoreScroll(key: string, path: string, navType: 'POP' | 'PUSH' | 'REPLACE', hash = ''): void {
   const prev = current;
   current = { key, path };
+  // 带 #锚点 的链接（如 /settings#program）：进入时（含直接打开这个网址）滚到那一栏，不回到顶部；返回时仍回到离开时的位置
+  if (hash.length > 1 && (navType !== 'POP' || prev.key === key)) {
+    scrollToAnchor(key, decodeURIComponent(hash.slice(1)));
+    return;
+  }
   if (prev.key === key) return;
   if (navType === 'POP') notePop(path);
   let y = 0;
@@ -165,4 +170,26 @@ export function restoreScroll(key: string, path: string, navType: 'POP' | 'PUSH'
     if (++tries < 45) requestAnimationFrame(attempt);
   };
   requestAnimationFrame(attempt);
+}
+
+/** 顶部固定标题栏的高度：锚点滚到它下面一点 */
+const ANCHOR_OFFSET = 76;
+
+/** 滚到页面里 id 为 anchor 的元素。页面数据是异步读出来的，元素还没出现或位置还在变时，接下来约 0.7 秒内每帧再对一次 */
+function scrollToAnchor(key: string, anchor: string): void {
+  let tries = 0;
+  let stopped = false;
+  const stop = () => (stopped = true);
+  window.addEventListener('touchstart', stop, { once: true, passive: true });
+  window.addEventListener('wheel', stop, { once: true, passive: true });
+  const attempt = () => {
+    if (stopped || current.key !== key) return;
+    const el = document.getElementById(anchor);
+    if (el) {
+      const target = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - ANCHOR_OFFSET));
+      if (Math.abs(window.scrollY - target) > 2) window.scrollTo(0, target);
+    }
+    if (++tries < 45) requestAnimationFrame(attempt);
+  };
+  attempt();
 }
