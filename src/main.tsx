@@ -1,11 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router';
+import { unstable_HistoryRouter as HistoryRouter } from 'react-router';
 import { registerSW } from 'virtual:pwa-register';
 import { db } from './db';
 import { bundledProgram, setActiveProgram } from './data/program';
 import { parseProgram } from './schema/validateProgram';
 import { installSpringVars } from './lib/motion';
+import { history } from './lib/router';
 import './index.css';
 
 registerSW({ immediate: true });
@@ -29,9 +30,10 @@ async function boot() {
   const { default: App } = await import('./App');
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <BrowserRouter>
+      {/* 自己的 history：换页时套上 View Transition（推入 / 返回滑动） */}
+      <HistoryRouter history={history}>
         <App />
-      </BrowserRouter>
+      </HistoryRouter>
     </StrictMode>,
   );
 }

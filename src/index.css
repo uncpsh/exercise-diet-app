@@ -194,9 +194,44 @@ input[type='number'] {
   .pop {
     animation: pop var(--spring-pop-ms) var(--spring-pop) backwards;
   }
-  /* 页面切换：新页面淡入（只动透明度，不影响页面里固定在底部的栏和弹层） */
+  /* 主页面之间切换：新页面淡入（只动透明度，不影响页面里固定在底部的栏和弹层） */
   .page-enter {
-    animation: fade-in 280ms ease-out backwards;
+    animation: fade-in 220ms ease-out backwards;
+  }
+  /* 推入 / 返回时由 View Transition 负责，不再淡入 */
+  html[data-nav] .page-enter {
+    animation: none;
+  }
+
+  /*
+   * 换页（View Transitions）：推入时新页从右边滑进来、旧页往左退 30% 并变暗；返回反过来。
+   * 只动 transform 和 opacity，曲线是临界阻尼弹簧（--spring-page）。
+   */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--spring-page-ms);
+    animation-timing-function: var(--spring-page);
+    mix-blend-mode: normal;
+  }
+  html[data-nav='push']::view-transition-old(root) {
+    animation-name: vt-back-out;
+  }
+  html[data-nav='push']::view-transition-new(root) {
+    animation-name: vt-front-in;
+    box-shadow: -12px 0 32px rgb(0 0 0 / 0.5);
+  }
+  html[data-nav='pop']::view-transition-old(root) {
+    animation-name: vt-front-out;
+    z-index: 2;
+    box-shadow: -12px 0 32px rgb(0 0 0 / 0.5);
+  }
+  html[data-nav='pop']::view-transition-new(root) {
+    animation-name: vt-back-in;
+    z-index: 1;
+  }
+  /* 底部导航单独成一层：换页时它不跟着滑 */
+  nav[aria-label='主导航'] {
+    view-transition-name: bottom-nav;
   }
   /* 待开始的训练按钮：外面一圈细线慢慢亮起又暗下（只动 opacity） */
   .breathe::after {
@@ -258,6 +293,28 @@ input[type='number'] {
 @keyframes fade-in {
   from {
     opacity: 0;
+  }
+}
+@keyframes vt-front-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes vt-front-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes vt-back-out {
+  to {
+    transform: translateX(-30%);
+    opacity: 0.55;
+  }
+}
+@keyframes vt-back-in {
+  from {
+    transform: translateX(-30%);
+    opacity: 0.55;
   }
 }
 @keyframes pop {

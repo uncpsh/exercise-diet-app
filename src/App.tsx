@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router';
+import { NavLink, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { activeSession, ensureSettings } from './db';
 import { BasketballProvider } from './components/BasketballSheet';
 import { DayPage } from './pages/DayPage';
@@ -13,6 +13,7 @@ import { SyncHelpPage } from './pages/SyncHelpPage';
 import { WaterPage } from './pages/WaterPage';
 import { syncHealth } from './lib/healthSync';
 import { animate, reducedMotion, SPRINGS } from './lib/motion';
+import { restoreScroll, routeCommitted } from './lib/router';
 
 const NAV = [
   { to: '/', label: '今天', icon: 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z' },
@@ -141,9 +142,21 @@ function useHealthAutoSync() {
   }, []);
 }
 
+/** 新页面渲染完：先放好滚动位置，再让换页动画拍新页面的快照 */
+function useRouteCommit() {
+  const location = useLocation();
+  const navType = useNavigationType();
+  useLayoutEffect(() => {
+    restoreScroll(location.key, location.pathname, navType);
+    routeCommitted();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key]);
+}
+
 export default function App() {
   useResumeActiveSession();
   useHealthAutoSync();
+  useRouteCommit();
   const location = useLocation();
   // 训练中和记一餐时隐藏底部导航，减少误触
   const inSession = location.pathname.startsWith('/session/') || location.pathname.startsWith('/meal/') || location.pathname.endsWith('/new');
