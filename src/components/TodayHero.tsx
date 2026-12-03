@@ -27,11 +27,11 @@ export function TodayHeader({ date, today, data, line }: { date: string; today: 
   return (
     <header className="pt-3">
       <div className="flex items-center justify-between gap-2">
-        <Link to="/plan" className="press num flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-lg font-semibold text-ink ring-1 ring-white/10" aria-label={week ? `W${week}，第 ${week} 周` : '计划外'}>
+        <Link to="/plan" className="press num flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-lg font-semibold text-ink ring-1 ring-hair/10" aria-label={week ? `W${week}，第 ${week} 周` : '计划外'}>
           {week ? `W${week}` : '—'}
         </Link>
 
-        <div className="flex items-center rounded-full bg-slate-100/80 p-1 ring-1 ring-white/[0.06] backdrop-blur">
+        <div className="flex items-center rounded-full bg-slate-100/80 p-1 ring-1 ring-hair/[0.06] backdrop-blur">
           <button type="button" onClick={() => go(addDays(date, -1))} className="press flex h-9 w-9 items-center justify-center rounded-full text-lg text-slate-600 active:bg-slate-200" aria-label="前一天">
             ‹
           </button>
@@ -74,7 +74,7 @@ function SyncBadge({ today }: { today: string }) {
   return (
     <Link
       to={fresh ? '/settings#sync' : '/help/sync'}
-      className={`press flex h-11 items-center gap-1.5 rounded-full px-3 text-xs font-medium ring-1 ring-white/[0.06] ${fresh ? 'bg-slate-100 text-slate-700' : 'bg-slate-100/60 text-slate-500'}`}
+      className={`press flex h-11 items-center gap-1.5 rounded-full px-3 text-xs font-medium ring-1 ring-hair/[0.06] ${fresh ? 'bg-slate-100 text-slate-700' : 'bg-slate-100/60 text-slate-500'}`}
       aria-label={fresh ? `手表数据上次同步 ${clockTime(last!)}` : '今日未同步，手动同步帮助'}
     >
       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden>

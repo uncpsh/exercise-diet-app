@@ -21,7 +21,7 @@ export function LargeTitle({ title, className = '' }: { title: string; className
   return (
     <>
       <div className="pointer-events-none fixed inset-x-0 top-0 z-[35] mx-auto max-w-md" style={{ height: 'calc(env(safe-area-inset-top) + 48px)' }} aria-hidden>
-        <div ref={bar} className="absolute inset-0 border-b border-white/[0.06] bg-canvas/75 opacity-0 backdrop-blur-xl backdrop-saturate-150" />
+        <div ref={bar} className="absolute inset-0 border-b border-hair/[0.06] bg-canvas/75 opacity-0 backdrop-blur-xl backdrop-saturate-150" />
         <div ref={small} className="absolute inset-x-16 bottom-0 flex h-12 items-center justify-center truncate text-[17px] font-semibold text-ink opacity-0">
           {title}
         </div>
@@ -55,7 +55,7 @@ export function ParallaxHero({ src, height = 200 }: { src: string; height?: numb
         <img src={src} alt="" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl" aria-hidden />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/50" aria-hidden />
         <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 shadow-[0_12px_32px_-8px_rgb(0_0_0/0.8)]">
-          <Photo src={src} alt="这一餐的照片" className="h-32 w-32 rounded-2xl ring-1 ring-white/10" />
+          <Photo src={src} alt="这一餐的照片" className="h-32 w-32 rounded-2xl ring-1 ring-hair/10" />
         </span>
       </div>
     </div>

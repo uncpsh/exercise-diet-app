@@ -20,6 +20,8 @@
   --color-card: #13161b;
   --color-card-2: #1a1e24;
   --color-white: #13161b;
+  /* 真正的白：细线、底圈、半透明叠色都用它（bg-hair/[0.08]、ring-hair/[0.06]）。white 已经被改成卡片色了 */
+  --color-hair: #ffffff;
 
   /* 文字：ink 是主文字色，也是主按钮的底色（亮色按钮 + 深色文字） */
   --color-ink: #f1f4f8;

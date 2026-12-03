@@ -418,7 +418,7 @@ function BasketballList({ data, onAdd }: { data: DayData; onAdd: () => void }) {
       ) : (
         <ul className="mt-2 space-y-2">
           {data.basketballOnDay.map((b) => (
-            <li key={b.id} className="flex items-center gap-2 rounded-2xl bg-slate-50 p-2 ring-1 ring-white/[0.04]">
+            <li key={b.id} className="flex items-center gap-2 rounded-2xl bg-slate-50 p-2 ring-1 ring-hair/[0.04]">
               <button type="button" className="press flex min-h-11 flex-1 items-center gap-3 text-left" onClick={() => open({ edit: b })}>
                 <span className="num flex h-11 min-w-16 items-center justify-center gap-1 rounded-xl bg-ball/15 px-2 text-xl font-semibold text-ball ring-1 ring-ball/25">
                   🏀 {basketballLoad(b)}

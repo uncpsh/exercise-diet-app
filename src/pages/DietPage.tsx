@@ -97,7 +97,7 @@ function WeekStrip({ date, today, onPick }: { date: string; today: string; onPic
               onClick={() => onPick(d)}
               aria-pressed={selected}
               aria-label={`${parseIsoDate(d)!.m}月${parseIsoDate(d)!.d}日`}
-              className={`press flex min-h-14 flex-col items-center justify-center rounded-2xl text-xs ${selected ? 'bg-ink text-white shadow-[0_6px_20px_-6px_rgb(241_244_248/0.45)]' : 'bg-white text-slate-600 ring-1 ring-white/[0.06]'}`}
+              className={`press flex min-h-14 flex-col items-center justify-center rounded-2xl text-xs ${selected ? 'bg-ink text-white shadow-[0_6px_20px_-6px_rgb(241_244_248/0.45)]' : 'bg-white text-slate-600 ring-1 ring-hair/[0.06]'}`}
             >
               <span className={selected ? 'text-white/80' : 'text-slate-500'}>{d === today ? '今' : WEEK[i]}</span>
               <span className="num text-xl leading-tight font-semibold">{parseIsoDate(d)!.d}</span>
@@ -240,7 +240,7 @@ function MealRow({ meal }: { meal: Meal }) {
 function QuickBar({ onPhoto, onMethod }: { onPhoto: (f: File) => void; onMethod: (m: 'text' | 'scan' | 'search' | 'reuse') => void }) {
   const item = 'press flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl text-xs text-slate-700 active:bg-slate-100';
   return (
-    <div className="fixed inset-x-0 z-30 border-t border-white/[0.06] bg-canvas/80 backdrop-blur-xl backdrop-saturate-150" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 57px)' }}>
+    <div className="fixed inset-x-0 z-30 border-t border-hair/[0.06] bg-canvas/80 backdrop-blur-xl backdrop-saturate-150" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 57px)' }}>
       <div className="mx-auto grid max-w-md grid-cols-5 gap-1 px-2 py-1" role="toolbar" aria-label="快捷记录">
         <label className={`${item} cursor-pointer`}>
           <span className="text-xl" aria-hidden>

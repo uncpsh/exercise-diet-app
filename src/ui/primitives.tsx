@@ -9,7 +9,7 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'danger' | 'ball'
 // 深色主题：主按钮是亮色底 + 深色字（ink 在 index.css 里是亮色），其余按钮是半透明深色
 const VARIANT: Record<Variant, string> = {
   primary: 'bg-ink text-canvas font-semibold active:bg-ink-soft disabled:bg-slate-200 disabled:text-slate-500',
-  secondary: 'bg-slate-100 text-ink ring-1 ring-white/5 active:bg-slate-200 disabled:text-slate-500',
+  secondary: 'bg-slate-100 text-ink ring-1 ring-hair/5 active:bg-slate-200 disabled:text-slate-500',
   ghost: 'text-ink active:bg-slate-100 disabled:text-slate-500',
   outline: 'bg-transparent text-ink ring-1 ring-slate-300 active:bg-slate-100 disabled:text-slate-500',
   danger: 'bg-rose-50 text-rose-700 ring-1 ring-rose-200 active:bg-rose-100',
@@ -140,7 +140,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`pb-safe relative flex max-h-[88dvh] w-full max-w-md flex-col rounded-t-[28px] bg-[#171a20] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.07] ${closing ? 'sheet-out pointer-events-none' : entered ? '' : 'sheet-in'}`}
+        className={`pb-safe relative flex max-h-[88dvh] w-full max-w-md flex-col rounded-t-[28px] bg-[#171a20] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.9)] ring-1 ring-hair/[0.07] ${closing ? 'sheet-out pointer-events-none' : entered ? '' : 'sheet-in'}`}
         onAnimationEnd={(e) => {
           if (e.target === e.currentTarget && !closing) setEntered(true);
         }}
@@ -221,7 +221,7 @@ export function Segmented<T extends string>({
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={`press min-h-11 rounded-xl px-2 text-sm font-medium ring-1 ${
-            value === o.value ? 'bg-ink font-semibold text-canvas ring-ink' : 'bg-slate-50 text-slate-700 ring-white/5 active:bg-slate-100'
+            value === o.value ? 'bg-ink font-semibold text-canvas ring-ink' : 'bg-slate-50 text-slate-700 ring-hair/5 active:bg-slate-100'
           }`}
         >
           {o.label}
@@ -244,7 +244,7 @@ export function ScorePicker({ value, onChange, label, min = 0, max = 10 }: { val
           aria-checked={value === v}
           aria-label={`${label} ${v}`}
           onClick={() => onChange(v)}
-          className={`press num min-h-11 rounded-xl text-xl font-semibold ring-1 ${value === v ? 'bg-ink text-canvas ring-ink' : 'bg-slate-50 text-slate-700 ring-white/5 active:bg-slate-100'}`}
+          className={`press num min-h-11 rounded-xl text-xl font-semibold ring-1 ${value === v ? 'bg-ink text-canvas ring-ink' : 'bg-slate-50 text-slate-700 ring-hair/5 active:bg-slate-100'}`}
         >
           {v}
         </button>
@@ -258,7 +258,7 @@ export function Stepper({ value, onChange, label, step = 1, min = 0, unit }: { v
   const id = useId();
   const box = useRef<HTMLDivElement>(null);
   return (
-    <div ref={box} className="flex items-center rounded-xl bg-slate-50 ring-1 ring-white/5" aria-label={label} role="group">
+    <div ref={box} className="flex items-center rounded-xl bg-slate-50 ring-1 ring-hair/5" aria-label={label} role="group">
       <button type="button" className="press min-h-11 min-w-11 rounded-xl text-xl text-slate-600 active:bg-slate-100" aria-label={`${label}减少`} onClick={() => onChange(Math.max(min, value - step))}>
         −
       </button>
@@ -326,7 +326,7 @@ export function NumberInput({
   className?: string;
 }) {
   return (
-    <label className={`flex min-h-11 items-center rounded-xl bg-slate-50 px-3 ring-1 ring-white/5 transition-shadow focus-within:ring-2 focus-within:ring-accent ${className}`}>
+    <label className={`flex min-h-11 items-center rounded-xl bg-slate-50 px-3 ring-1 ring-hair/5 transition-shadow focus-within:ring-2 focus-within:ring-accent ${className}`}>
       <span className="sr-only">{label}</span>
       <input
         type="number"

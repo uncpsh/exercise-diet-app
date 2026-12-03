@@ -82,11 +82,11 @@ function BottomNav() {
   }, [location.pathname]);
 
   return (
-    <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-white/[0.06] bg-canvas/80 backdrop-blur-xl backdrop-saturate-150" aria-label="主导航">
+    <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-hair/[0.06] bg-canvas/80 backdrop-blur-xl backdrop-saturate-150" aria-label="主导航">
       <div ref={navRef} className="relative mx-auto grid max-w-md grid-cols-5">
         <span
           ref={pillRef}
-          className="pointer-events-none absolute top-1.5 left-0 h-[calc(100%-12px)] origin-left rounded-full bg-white/[0.09] opacity-0 ring-1 ring-white/[0.06] ring-inset will-change-transform"
+          className="pointer-events-none absolute top-1.5 left-0 h-[calc(100%-12px)] origin-left rounded-full bg-hair/[0.09] opacity-0 ring-1 ring-hair/[0.06] ring-inset will-change-transform"
           aria-hidden
         />
         {NAV.map((n) => (

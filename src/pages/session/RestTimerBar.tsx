@@ -33,7 +33,7 @@ export function RestTimerBar({ session }: { session: Session }) {
   const total = timer.endsAt - timer.startedAt;
 
   return (
-    <div className="pb-safe sheet-in fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.06] bg-[#111419]/90 backdrop-blur-xl backdrop-saturate-150" role="timer" aria-label="组间休息">
+    <div className="pb-safe sheet-in fixed inset-x-0 bottom-0 z-40 border-t border-hair/[0.06] bg-[#111419]/90 backdrop-blur-xl backdrop-saturate-150" role="timer" aria-label="组间休息">
       <div className="mx-auto flex max-w-md items-center gap-3 px-4 py-3">
         {/* 剩余时间圆环：随时间缩短，结束时变绿 */}
         <Ring value={finished ? 1 : Math.max(0, remaining)} max={finished ? 1 : total} color={finished ? 'var(--color-green)' : undefined} size={58} stroke={6} ariaLabel={finished ? '休息结束' : `还剩 ${mmss(remaining)}`}>

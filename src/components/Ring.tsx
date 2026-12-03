@@ -53,7 +53,7 @@ export function GlowBar({ value, target, label, color = 'var(--color-ink)', clas
   const mounted = useMounted();
   const pct = Math.min(1, target > 0 ? value / target : 0);
   return (
-    <div className={`h-1.5 overflow-hidden rounded-full bg-white/[0.08] ${className}`} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={target} aria-valuenow={value}>
+    <div className={`h-1.5 overflow-hidden rounded-full bg-hair/[0.08] ${className}`} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={target} aria-valuenow={value}>
       <div
         className="h-full w-full origin-left rounded-full transition-transform duration-[var(--spring-sheet-ms)] ease-[var(--spring-sheet)]"
         style={{ transform: `scaleX(${mounted ? pct : 0})`, background: color }}

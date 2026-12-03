@@ -80,7 +80,7 @@ export function PlanPage() {
                 aria-label={`${shortDate(date)} ${weekdayLabel(date)} ${day?.label ?? '已挪走'} ${STATUS_SHORT[status]}`}
                 data-date={date}
                 data-status={status}
-                className={`press flex min-h-16 flex-col items-center justify-center rounded-xl px-0.5 py-1 ${STATUS_STYLE[status]} ${date === today ? 'ring-2 ring-accent shadow-[0_0_18px_-4px_var(--color-accent)]' : 'ring-1 ring-white/[0.05]'}`}
+                className={`press flex min-h-16 flex-col items-center justify-center rounded-xl px-0.5 py-1 ${STATUS_STYLE[status]} ${date === today ? 'ring-2 ring-accent shadow-[0_0_18px_-4px_var(--color-accent)]' : 'ring-1 ring-hair/[0.05]'}`}
               >
                 <span className="text-[10px] opacity-70">{shortDate(date)}</span>
                 <span className="text-sm leading-tight font-bold">{code}</span>

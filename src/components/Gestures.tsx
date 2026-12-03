@@ -287,12 +287,12 @@ function LiftView({ el, items }: { el: HTMLElement; items: LiftItem[] }) {
         aria-hidden
       >
         {/* 抬起的卡片放在一块深色托盘上，和页面分开 */}
-        <div ref={slot} className="rounded-[20px] bg-[#1a1e24] shadow-[0_24px_60px_-12px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.08]" />
+        <div ref={slot} className="rounded-[20px] bg-[#1a1e24] shadow-[0_24px_60px_-12px_rgb(0_0_0/0.9)] ring-1 ring-hair/[0.08]" />
       </div>
       <div
         role="menu"
         aria-label="操作"
-        className="lift-menu fixed z-[61] w-[220px] divide-y divide-white/[0.06] overflow-hidden rounded-2xl bg-[#1d2128] py-1.5 shadow-[0_16px_40px_-8px_rgb(0_0_0/0.8)] ring-1 ring-white/[0.08]"
+        className="lift-menu fixed z-[61] w-[220px] divide-y divide-hair/[0.06] overflow-hidden rounded-2xl bg-[#1d2128] py-1.5 shadow-[0_16px_40px_-8px_rgb(0_0_0/0.8)] ring-1 ring-hair/[0.08]"
         style={{ left: menuLeft, top: menuTop, transformOrigin: below ? 'top left' : 'bottom left' }}
       >
         {items.map((it) => (
@@ -301,7 +301,7 @@ function LiftView({ el, items }: { el: HTMLElement; items: LiftItem[] }) {
             type="button"
             role="menuitem"
             onClick={() => finish(it.onSelect)}
-            className={`flex h-12 w-full items-center gap-3 px-4 text-left text-[16px] active:bg-white/[0.06] ${it.danger ? 'text-red' : 'text-ink'}`}
+            className={`flex h-12 w-full items-center gap-3 px-4 text-left text-[16px] active:bg-hair/[0.06] ${it.danger ? 'text-red' : 'text-ink'}`}
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d={ICON[it.icon]} />
@@ -337,7 +337,7 @@ export function ToastHost() {
   if (!t) return null;
   return createPortal(
     <div className="pointer-events-none fixed inset-x-0 z-[70] flex justify-center" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 84px)' }}>
-      <div key={t.id} role="status" className="toast-in rounded-full bg-[#262a31] px-4 py-2.5 text-sm font-medium text-ink shadow-[0_12px_32px_-8px_rgb(0_0_0/0.8)] ring-1 ring-white/[0.08]">
+      <div key={t.id} role="status" className="toast-in rounded-full bg-[#262a31] px-4 py-2.5 text-sm font-medium text-ink shadow-[0_12px_32px_-8px_rgb(0_0_0/0.8)] ring-1 ring-hair/[0.08]">
         {t.text}
       </div>
     </div>,

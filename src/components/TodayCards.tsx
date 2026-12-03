@@ -163,7 +163,7 @@ function OverviewBar({ data, diet, health, today, future }: { data: DayData; die
   const avg = diet.target?.weightSource === 'avg7' ? diet.target.weightKg : null;
   const { done, budget } = data.jumps;
   return (
-    <section className="tile rise grid grid-cols-3 divide-x divide-white/[0.06] rounded-[22px]" style={order(8)} aria-label="健康概览">
+    <section className="tile rise grid grid-cols-3 divide-x divide-hair/[0.06] rounded-[22px]" style={order(8)} aria-label="健康概览">
       <button type="button" className={CELL} disabled={future} onClick={() => setStepsOpen(true)} data-testid="steps-edit">
         <span className="caps">{isToday ? '步数 · 昨天' : '步数'}</span>
         <span className="num mt-1 text-2xl leading-none font-bold text-ink" data-testid="steps-value">
