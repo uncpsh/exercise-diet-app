@@ -236,6 +236,28 @@ input[type='number'] {
     animation-name: vt-back-in;
     z-index: 1;
   }
+  /* 长按菜单：背景模糊变暗；卡片从 96% 抬起到约 103% 并移到能放下菜单的位置；菜单从卡片边缘弹出 */
+  .lift-scrim {
+    animation: fade-in 220ms ease both;
+  }
+  .lift-card {
+    animation: lift-up var(--spring-pop-ms) var(--spring-pop) both;
+  }
+  .lift-menu {
+    animation: menu-in var(--spring-pop-ms) var(--spring-pop) 40ms both;
+  }
+  .lift.closing .lift-scrim {
+    animation: fade-out 200ms ease forwards;
+  }
+  .lift.closing .lift-card {
+    animation: lift-down 220ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  .lift.closing .lift-menu {
+    animation: menu-out 160ms ease-in forwards;
+  }
+  .toast-in {
+    animation: toast-in var(--spring-pop-ms) var(--spring-pop) both;
+  }
   /* 底部导航单独成一层：换页时它不跟着滑 */
   nav[aria-label='主导航'] {
     view-transition-name: bottom-nav;
@@ -257,6 +279,11 @@ input[type='number'] {
   border: 1px solid rgb(241 244 248 / 0.25);
   opacity: 0;
   pointer-events: none;
+}
+
+/* 长按抬起的卡片：没有动画时也停在抬起后的位置 */
+.lift-card {
+  transform: translateY(var(--dy, 0px)) scale(var(--lift, 1));
 }
 
 /* 系统开了「减弱动态效果」：所有动画和过渡都瞬间完成（JS 动画在 motion.ts 里单独判断） */
@@ -340,6 +367,40 @@ input[type='number'] {
 @keyframes parallax {
   to {
     transform: translateY(var(--plx, 50%));
+  }
+}
+@keyframes lift-up {
+  from {
+    transform: translateY(0) scale(0.96);
+  }
+  to {
+    transform: translateY(var(--dy, 0px)) scale(var(--lift, 1.03));
+  }
+}
+@keyframes lift-down {
+  from {
+    transform: translateY(var(--dy, 0px)) scale(var(--lift, 1.03));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes menu-out {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
   }
 }
 @keyframes vt-front-in {

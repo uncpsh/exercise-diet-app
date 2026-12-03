@@ -5,7 +5,8 @@
  */
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from '../db';
+import { db, deleteMeal } from '../db';
+import { copyText, useLongPress } from '../components/Gestures';
 import { useToday } from '../hooks/useToday';
 import { useDayData } from '../hooks/useDayData';
 import { useDiet, type DietDay } from '../hooks/useDiet';
@@ -182,35 +183,57 @@ function MealSection({ type, meals, onAdd }: { type: Meal['mealType']; meals: Me
         <p className="px-4 pb-3 text-sm text-slate-500">还没记</p>
       ) : (
         <ul className="divide-y divide-slate-100 px-2 pb-2">
-          {meals.map((m) => {
-            const t = itemTotals(m.items);
-            return (
-              <li key={m.id}>
-                <Link to={`/meal/${m.id}`} className="press flex items-center gap-3 rounded-xl p-2 active:bg-slate-50" data-testid="meal-row">
-                  {m.thumbnail ? (
-                    <img src={m.thumbnail} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
-                  ) : (
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-lg" aria-hidden>
-                      🍽
-                    </span>
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium text-ink">
-                      {m.isFavorite && <span aria-label="已收藏">★ </span>}
-                      {m.items.map((i) => i.name).join('、')}
-                    </span>
-                    <span className="block text-sm text-slate-500 tabular-nums">
-                      {t.kcal} 千卡 · 蛋白质 {t.proteinG} g
-                    </span>
-                  </span>
-                  <span className="text-slate-500">›</span>
-                </Link>
-              </li>
-            );
-          })}
+          {meals.map((m) => (
+            <li key={m.id}>
+              <MealRow meal={m} />
+            </li>
+          ))}
         </ul>
       )}
     </section>
+  );
+}
+
+/** 一餐：点开编辑；长按弹出 编辑 / 复制 / 删除（都是原有功能） */
+function MealRow({ meal }: { meal: Meal }) {
+  const navigate = useNavigate();
+  const t = itemTotals(meal.items);
+  const longPress = useLongPress(() => [
+    { label: '编辑', icon: 'edit', onSelect: () => navigate(`/meal/${meal.id}`) },
+    {
+      label: '复制',
+      icon: 'copy',
+      onSelect: () => void copyText(`${meal.date} ${MEAL_LABEL[meal.mealType]}：${meal.items.map((i) => (i.portion ? `${i.name}（${i.portion}）` : i.name)).join('、')}，共 ${t.kcal} 千卡，蛋白质 ${t.proteinG} g`),
+    },
+    {
+      label: '删除',
+      icon: 'trash',
+      danger: true,
+      onSelect: () => {
+        if (confirm('删除这一餐？不能撤销。')) void deleteMeal(meal.id);
+      },
+    },
+  ]);
+  return (
+    <Link to={`/meal/${meal.id}`} className="press flex items-center gap-3 rounded-xl p-2 active:bg-slate-50" data-testid="meal-row" {...longPress}>
+      {meal.thumbnail ? (
+        <img src={meal.thumbnail} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
+      ) : (
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-lg" aria-hidden>
+          🍽
+        </span>
+      )}
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-medium text-ink">
+          {meal.isFavorite && <span aria-label="已收藏">★ </span>}
+          {meal.items.map((i) => i.name).join('、')}
+        </span>
+        <span className="block text-sm text-slate-500 tabular-nums">
+          {t.kcal} 千卡 · 蛋白质 {t.proteinG} g
+        </span>
+      </span>
+      <span className="text-slate-500">›</span>
+    </Link>
   );
 }
 

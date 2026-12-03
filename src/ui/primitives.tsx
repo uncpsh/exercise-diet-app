@@ -1,5 +1,5 @@
 /** 通用小组件：按钮、底部弹层、选择器。训练中的按钮至少 44px 高。 */
-import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import { animate, reducedMotion, releaseVelocity, SPRINGS } from '../lib/motion';
 import type { ReadinessColor } from '../schema/program';
 
@@ -33,9 +33,9 @@ export function Button({
 }
 
 /** 卡片；i 给了就按顺序浮现（第 i 张晚 i × 50ms） */
-export function Card({ children, className = '', i }: { children: ReactNode; className?: string; i?: number }) {
+export function Card({ children, className = '', i, ...rest }: { children: ReactNode; className?: string; i?: number } & Omit<HTMLAttributes<HTMLElement>, 'children' | 'className'>) {
   return (
-    <section className={`tile rounded-[22px] p-4 ${i !== undefined ? 'rise' : ''} ${className}`} style={i !== undefined ? ({ '--i': i } as CSSProperties) : undefined}>
+    <section {...rest} className={`tile rounded-[22px] p-4 ${i !== undefined ? 'rise' : ''} ${className}`} style={i !== undefined ? ({ '--i': i } as CSSProperties) : undefined}>
       {children}
     </section>
   );

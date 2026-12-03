@@ -19,6 +19,7 @@ import { BarcodeScanner } from '../components/BarcodeScanner';
 import { FoodAmount, FoodSearch, LabelForm, type PickableFood } from '../components/FoodPicker';
 import { Button, Card, Field, Segmented, Sheet } from '../ui/primitives';
 import { ParallaxHero } from '../components/LargeTitle';
+import { SwipeRow } from '../components/Gestures';
 
 type MealType = Meal['mealType'];
 type Mode = 'choose' | 'text' | 'reuse' | 'search' | 'scan' | 'label' | 'labelCheck' | 'amount' | 'busy' | 'failed' | 'confirm';
@@ -547,70 +548,73 @@ function MealEditor({ initial, isNew, onSaved, onCancel }: { initial: Draft; isN
       <ul className="space-y-3">
         {items.map((item, idx) => (
           <li key={item.id}>
-            <Card className="space-y-2">
-              <div className="flex items-center gap-2" data-testid="food-item">
-                <input
-                  value={item.name}
-                  onChange={(e) => update(item.id, { name: e.target.value })}
-                  placeholder="食物名称"
-                  aria-label={`第 ${idx + 1} 项名称`}
-                  className="min-h-11 min-w-0 flex-1 rounded-xl bg-white px-3 font-medium ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-accent"
-                />
-                <Button size="sm" variant="ghost" aria-label={`删除第 ${idx + 1} 项`} onClick={() => setItems((l) => l.filter((i) => i.id !== item.id))}>
-                  删除
-                </Button>
-              </div>
-              <div className="flex items-center gap-2">
-                <input
-                  value={item.portion}
-                  onChange={(e) => update(item.id, { portion: e.target.value })}
-                  placeholder="份量，如 1 碗（约 200 g）"
-                  aria-label={`第 ${idx + 1} 项份量描述`}
-                  className="min-h-11 min-w-0 flex-1 rounded-xl bg-white px-3 text-sm ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-accent"
-                />
-                <div className="flex items-center rounded-xl ring-1 ring-slate-200" role="group" aria-label={`第 ${idx + 1} 项份量倍数`}>
-                  <button type="button" className="press min-h-11 min-w-10 text-lg text-slate-600" aria-label={`第 ${idx + 1} 项少一点`} onClick={() => setItems((l) => l.map((i) => (i.id === item.id ? scaleItem(i, Math.max(0.25, i.servings - 0.25)) : i)))}>
-                    −
-                  </button>
-                  <span className="min-w-12 text-center text-sm font-semibold tabular-nums" data-testid="servings">
-                    ×{item.servings}
-                  </span>
-                  <button type="button" className="press min-h-11 min-w-10 text-lg text-slate-600" aria-label={`第 ${idx + 1} 项多一点`} onClick={() => setItems((l) => l.map((i) => (i.id === item.id ? scaleItem(i, i.servings + 0.25) : i)))}>
-                    +
-                  </button>
+            {/* 左滑露出「删除」，和右上角「删除」按钮是同一个操作 */}
+            <SwipeRow className="rounded-[22px]" onDelete={() => setItems((l) => l.filter((i) => i.id !== item.id))}>
+              <Card className="space-y-2">
+                <div className="flex items-center gap-2" data-testid="food-item">
+                  <input
+                    value={item.name}
+                    onChange={(e) => update(item.id, { name: e.target.value })}
+                    placeholder="食物名称"
+                    aria-label={`第 ${idx + 1} 项名称`}
+                    className="min-h-11 min-w-0 flex-1 rounded-xl bg-white px-3 font-medium ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-accent"
+                  />
+                  <Button size="sm" variant="ghost" aria-label={`删除第 ${idx + 1} 项`} onClick={() => setItems((l) => l.filter((i) => i.id !== item.id))}>
+                    删除
+                  </Button>
                 </div>
-              </div>
-              <div className="grid grid-cols-4 gap-1.5">
-                {(
-                  [
-                    ['kcal', '热量', 'kcal'],
-                    ['proteinG', '蛋白质', 'g'],
-                    ['carbsG', '碳水', 'g'],
-                    ['fatG', '脂肪', 'g'],
-                  ] as const
-                ).map(([key, lab, unit]) => (
-                  <label key={key} className="block">
-                    <span className="mb-0.5 block text-[11px] text-slate-500">
-                      {lab}（{unit}）
+                <div className="flex items-center gap-2">
+                  <input
+                    value={item.portion}
+                    onChange={(e) => update(item.id, { portion: e.target.value })}
+                    placeholder="份量，如 1 碗（约 200 g）"
+                    aria-label={`第 ${idx + 1} 项份量描述`}
+                    className="min-h-11 min-w-0 flex-1 rounded-xl bg-white px-3 text-sm ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-accent"
+                  />
+                  <div className="flex items-center rounded-xl ring-1 ring-slate-200" role="group" aria-label={`第 ${idx + 1} 项份量倍数`}>
+                    <button type="button" className="press min-h-11 min-w-10 text-lg text-slate-600" aria-label={`第 ${idx + 1} 项少一点`} onClick={() => setItems((l) => l.map((i) => (i.id === item.id ? scaleItem(i, Math.max(0.25, i.servings - 0.25)) : i)))}>
+                      −
+                    </button>
+                    <span className="min-w-12 text-center text-sm font-semibold tabular-nums" data-testid="servings">
+                      ×{item.servings}
                     </span>
-                    <input
-                      type="number"
-                      inputMode="decimal"
-                      min={0}
-                      value={Number.isFinite(item[key]) ? item[key] : 0}
-                      aria-label={`第 ${idx + 1} 项${lab}`}
-                      onChange={(e) => update(item.id, { [key]: Math.max(0, Number(e.target.value) || 0) })}
-                      className="min-h-11 w-full rounded-lg bg-white px-2 text-sm font-semibold tabular-nums ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-accent"
-                    />
-                  </label>
-                ))}
-              </div>
-              <p className="text-xs text-slate-500">
-                {SOURCE_LABEL[item.source]}
-                {item.grams !== null && ` · 约 ${item.grams} g`}
-                {item.confidence && ` · AI 估算可信度：${CONFIDENCE_LABEL[item.confidence]}`}
-              </p>
-            </Card>
+                    <button type="button" className="press min-h-11 min-w-10 text-lg text-slate-600" aria-label={`第 ${idx + 1} 项多一点`} onClick={() => setItems((l) => l.map((i) => (i.id === item.id ? scaleItem(i, i.servings + 0.25) : i)))}>
+                      +
+                    </button>
+                  </div>
+                </div>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {(
+                    [
+                      ['kcal', '热量', 'kcal'],
+                      ['proteinG', '蛋白质', 'g'],
+                      ['carbsG', '碳水', 'g'],
+                      ['fatG', '脂肪', 'g'],
+                    ] as const
+                  ).map(([key, lab, unit]) => (
+                    <label key={key} className="block">
+                      <span className="mb-0.5 block text-[11px] text-slate-500">
+                        {lab}（{unit}）
+                      </span>
+                      <input
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        value={Number.isFinite(item[key]) ? item[key] : 0}
+                        aria-label={`第 ${idx + 1} 项${lab}`}
+                        onChange={(e) => update(item.id, { [key]: Math.max(0, Number(e.target.value) || 0) })}
+                        className="min-h-11 w-full rounded-lg bg-white px-2 text-sm font-semibold tabular-nums ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-accent"
+                      />
+                    </label>
+                  ))}
+                </div>
+                <p className="text-xs text-slate-500">
+                  {SOURCE_LABEL[item.source]}
+                  {item.grams !== null && ` · 约 ${item.grams} g`}
+                  {item.confidence && ` · AI 估算可信度：${CONFIDENCE_LABEL[item.confidence]}`}
+                </p>
+              </Card>
+            </SwipeRow>
           </li>
         ))}
       </ul>

@@ -3,7 +3,8 @@ import { useRef, useState, type RefObject } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { program } from '../data/program';
-import { db, deleteBasketballLog, getOrCreatePlannedSession, startSession, undoMove, updateSession } from '../db';
+import { db, deleteBasketballLog, deleteSession, getOrCreatePlannedSession, startSession, undoMove, updateSession } from '../db';
+import { copyText, useLongPress } from '../components/Gestures';
 import { useToday } from '../hooks/useToday';
 import { useDayData, type DayData } from '../hooks/useDayData';
 import { isValidIsoDate, monthDayLabel, shortDate, weekdayLabel } from '../lib/date';
@@ -305,8 +306,30 @@ function SessionSummary({ session, data }: { session: Session; data: DayData }) 
   const load = sessionLoad(session);
   const status = data.status ? DAY_STATUS_LABEL[data.status] : '';
   const typeLabel = (id: string) => program.rules.basketball.types.find((t) => t.id === id)?.label ?? id;
+  // 长按训练记录：编辑 / 复制 / 删除（都是原有功能：打开训练页、复制一段文字、删除这次训练）
+  const longPress = useLongPress(() => [
+    { label: '编辑', icon: 'edit', onSelect: () => navigate(`/session/${session.id}`) },
+    {
+      label: '复制',
+      icon: 'copy',
+      onSelect: () =>
+        void copyText(
+          [`${session.date} ${day.label} · ${day.title}`, session.status === 'rested' ? '休息' : status, session.durationMin !== null ? `${session.durationMin} 分钟` : null, session.sessionRpe !== null ? `sRPE ${session.sessionRpe}` : null, load !== null ? `负荷 ${load}` : null]
+            .filter(Boolean)
+            .join('，'),
+        ),
+    },
+    {
+      label: '删除',
+      icon: 'trash',
+      danger: true,
+      onSelect: () => {
+        if (confirm('删除这次训练记录（包括每组记录）？不能撤销。')) void deleteSession(session.id);
+      },
+    },
+  ]);
   return (
-    <Card className="space-y-2" i={3}>
+    <Card className="press space-y-2" i={3} {...longPress}>
       <TrainingKicker />
       <div className="flex items-center justify-between">
         <h2 className="text-[22px] font-bold text-ink" data-testid="day-status">

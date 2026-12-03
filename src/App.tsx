@@ -14,6 +14,7 @@ import { WaterPage } from './pages/WaterPage';
 import { syncHealth } from './lib/healthSync';
 import { animate, reducedMotion, SPRINGS } from './lib/motion';
 import { restoreScroll, routeCommitted } from './lib/router';
+import { LiftHost, ToastHost } from './components/Gestures';
 
 const NAV = [
   { to: '/', label: '今天', icon: 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z' },
@@ -189,6 +190,8 @@ export default function App() {
           <BottomNav />
         </>
       )}
+      <LiftHost />
+      <ToastHost />
     </BasketballProvider>
   );
 }

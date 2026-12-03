@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { program } from '../../data/program';
 import { addSetLog, deleteSetLog, updateSession, updateSetLog } from '../../db';
+import { SwipeRow } from '../../components/Gestures';
 import { REMOVED_LABEL } from '../../domain/adjust';
 import { formatRange } from '../../domain/format';
 import { resolveDay } from '../../domain/program';
@@ -262,16 +263,21 @@ function logText(log: SetLog, display: DisplaySlot): string {
   return parts.join(' × ').replace(' × RPE', ' · RPE');
 }
 
+/** 记过的一组：左滑露出「删除」（和「修改 → 删除这一组」是同一个操作） */
 function LoggedRow({ unit, log, display, onEdit }: { unit: Unit; log: SetLog; display: DisplaySlot; onEdit: () => void }) {
   return (
-    <li className="flex min-h-11 items-center justify-between rounded-xl bg-emerald-50 px-3 text-sm" data-testid="logged-unit">
-      <span className="text-emerald-800">✓ {unit.label === '完成' ? '' : unit.label}</span>
-      <span className="flex items-center gap-2">
-        <span className="font-semibold tabular-nums text-ink">{logText(log, display)}</span>
-        <button type="button" onClick={onEdit} className="min-h-11 px-2 text-xs text-slate-500" aria-label={`修改 ${display.slot.name} ${unit.label}`}>
-          修改
-        </button>
-      </span>
+    <li className="rounded-xl" data-testid="logged-unit">
+      <SwipeRow className="rounded-xl" onDelete={() => void deleteSetLog(log.id)}>
+        <div className="flex min-h-11 items-center justify-between rounded-xl bg-emerald-50 px-3 text-sm">
+          <span className="text-emerald-800">✓ {unit.label === '完成' ? '' : unit.label}</span>
+          <span className="flex items-center gap-2">
+            <span className="font-semibold tabular-nums text-ink">{logText(log, display)}</span>
+            <button type="button" onClick={onEdit} className="press min-h-11 px-2 text-xs text-slate-500" aria-label={`修改 ${display.slot.name} ${unit.label}`}>
+              修改
+            </button>
+          </span>
+        </div>
+      </SwipeRow>
     </li>
   );
 }
