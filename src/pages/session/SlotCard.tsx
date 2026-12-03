@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { program } from '../../data/program';
 import { addSetLog, deleteSetLog, updateSession, updateSetLog } from '../../db';
 import { SwipeRow } from '../../components/Gestures';
-import { REMOVED_LABEL } from '../../domain/adjust';
+import { removedLabel } from '../../domain/adjust';
 import { formatRange } from '../../domain/format';
 import { resolveDay } from '../../domain/program';
 import { incrementFor, suggestLoad, type Suggestion } from '../../domain/progression';
@@ -133,7 +133,7 @@ export function SlotCard({
           </span>
           <span className="block text-sm text-slate-600 tabular-nums">
             <Diff from={t.originalVolume} to={t.volume} />
-            {slot.removed && <span className="ml-2 text-xs text-slate-500">{REMOVED_LABEL[slot.removed]}</span>}
+            {slot.removed && <span className="ml-2 text-xs text-slate-500">{removedLabel(program, slot.removed)}</span>}
             {!slot.removed && finishedState && <span className="ml-2 text-xs text-slate-500">{status.label}</span>}
           </span>
         </span>

@@ -60,7 +60,7 @@ function BasketballForm({ opts, onClose }: { opts: OpenOptions; onClose: () => v
     });
     const notes: string[] = [];
     const ff = rules.intenseFullCourtNextDay;
-    if (log.intenseFullCourt && weekdayOf(date) === ff.triggerWeekday) notes.push('明天（周六）的 RSA 与对抗会自动取消，改为恢复内容。');
+    if (log.intenseFullCourt && weekdayOf(date) === ff.triggerWeekday) notes.push(ff.notice ?? '明天（周六）的 RSA 与对抗会自动取消，改为恢复内容。');
 
     // 训练日已记高强度队训或比赛 → 提示替换本日
     const moves = await db.dayMoves.toArray();

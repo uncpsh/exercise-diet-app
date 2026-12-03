@@ -341,6 +341,8 @@ export const RulesSchema = z.strictObject({
       cancelTags: z.array(z.string()),
       replacementSlots: z.array(SlotSchema),
       message: z.string(),
+      /** 记篮球时给的提示（说明明天会怎么调整）；旧计划文件没有这一项时用周六 RSA 的说法 */
+      notice: z.string().optional(),
       src: z.string().optional(),
     }),
     plyoWarning: z.strictObject({

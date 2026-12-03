@@ -43,7 +43,7 @@ export function PlanPage() {
       <header className="pt-4">
         <LargeTitle title={program.name} />
         <p className="text-sm text-slate-500">
-          {shortDate(program.startDate)} – {shortDate(program.endDate)} · 比赛日 {program.gameDate ? shortDate(program.gameDate) : '—'}
+          {shortDate(program.startDate)} – {shortDate(program.endDate)}{program.gameDate ? ` · 比赛日 ${shortDate(program.gameDate)}` : ''}
         </p>
       </header>
       <div className="grid grid-cols-[2.25rem_repeat(7,minmax(0,1fr))] gap-1 text-center text-xs text-slate-500">

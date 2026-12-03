@@ -1,6 +1,6 @@
 /** 处方文字：调整后的写在原处方旁，原处方用删除线（SPEC 4.3） */
 import { program } from '../data/program';
-import { REMOVED_LABEL, type PlannedSlot } from '../domain/adjust';
+import { removedLabel, type PlannedSlot } from '../domain/adjust';
 import { formatIntensity, formatRest, formatVolume } from '../domain/format';
 
 export function Diff({ from, to }: { from: string; to: string }) {
@@ -61,7 +61,7 @@ export function SlotSummaryRow({ slot, extra }: { slot: PlannedSlot; extra?: Rea
       {long && volume}
       {(t.intensity || t.rest || removed) && (
         <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
-          {removed && <span className="rounded bg-slate-100 px-1.5 py-0.5 font-medium text-slate-600 no-underline">{REMOVED_LABEL[slot.removed!]}</span>}
+          {removed && <span className="rounded bg-slate-100 px-1.5 py-0.5 font-medium text-slate-600 no-underline">{removedLabel(program, slot.removed!)}</span>}
           {t.intensity && (
             <span>
               <Diff from={t.originalIntensity} to={t.intensity} />

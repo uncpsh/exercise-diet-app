@@ -8,7 +8,7 @@ import { copyText, useLongPress } from '../components/Gestures';
 import { RollNum } from '../components/RollNum';
 import { useToday } from '../hooks/useToday';
 import { useDayData, type DayData } from '../hooks/useDayData';
-import { isValidIsoDate, monthDayLabel, shortDate, weekdayLabel } from '../lib/date';
+import { isValidIsoDate, monthDayLabel, shortDate, weekdayLabel, type Weekday } from '../lib/date';
 import { activeSlots, type PlannedSlot } from '../domain/adjust';
 import { DAY_STATUS_LABEL } from '../domain/calendar';
 import { basketballLoad, sessionLoad, totalJumpContacts } from '../domain/stats';
@@ -17,6 +17,8 @@ import type { LoadType } from '../schema/program';
 import type { Session } from '../schema/userData';
 import { useBasketballSheet } from '../components/BasketballSheet';
 import { MoveDaySheet } from '../components/MoveDaySheet';
+import { availablePresets, PresetImportSheet } from '../components/PresetImport';
+import type { Preset } from '../data/presets';
 import { SlotSummaryRow } from '../components/SlotText';
 import { TodayGrid } from '../components/TodayCards';
 import { HeroRings, TodayHeader } from '../components/TodayHero';
@@ -26,6 +28,7 @@ import { Button, Card, ColorChip, Collapsible } from '../ui/primitives';
 
 /** 今天页训练卡片先显示前几个动作，其余点「展开全部」，让下面的卡片网格一屏能看到 */
 const PREVIEW_SLOTS = 4;
+const WEEKDAY_NAME: Record<Weekday, string> = { mon: '周一', tue: '周二', wed: '周三', thu: '周四', fri: '周五', sat: '周六', sun: '周日' };
 
 export const LOAD_LABEL: Record<LoadType, string> = { high: '高负荷', low: '低负荷', rest: '休息', taper: '赛前减量', game: '比赛' };
 
@@ -73,7 +76,7 @@ function DayBody({ data, today, trainingRef }: { data: DayData; today: string; t
         <>
           {data.fullCourt && data.day?.kind === 'training' && data.plan?.banners.length ? (
             <div role="status" className="rise rounded-[22px] bg-ball-soft p-4 text-sm text-ink ring-1 ring-ball/30" data-testid="fullcourt-banner">
-              <p className="font-semibold">周五打了激烈全场</p>
+              <p className="font-semibold">{WEEKDAY_NAME[program.rules.basketball.intenseFullCourtNextDay.triggerWeekday]}打了激烈全场</p>
               <p className="mt-0.5">{data.plan.banners.join(' ')}</p>
             </div>
           ) : null}
@@ -445,6 +448,8 @@ function BasketballList({ data, onAdd }: { data: DayData; onAdd: () => void }) {
 }
 
 function PlanEnded() {
+  const presets = availablePresets();
+  const [preset, setPreset] = useState<Preset | null>(null);
   const stats = useLiveQuery(async () => {
     const [sessions, basketball, logs] = await Promise.all([db.sessions.toArray(), db.basketballLogs.toArray(), db.setLogs.toArray()]);
     const inPlan = sessions.filter((s) => s.date >= program.startDate && s.date <= program.endDate);
@@ -481,9 +486,15 @@ function PlanEnded() {
           ))}
         </dl>
       )}
-      <Link to="/settings#program" className="flex min-h-11 items-center justify-center rounded-xl bg-ink font-medium text-white">
-        导入新计划
+      {presets.map((p) => (
+        <Button key={p.id} variant="primary" block onClick={() => setPreset(p)}>
+          开始「{p.name}」
+        </Button>
+      ))}
+      <Link to="/settings#program" className={`flex min-h-11 items-center justify-center rounded-xl font-medium ${presets.length ? 'text-slate-600' : 'bg-ink text-white'}`}>
+        {presets.length ? '其他计划…' : '导入新计划'}
       </Link>
+      <PresetImportSheet key={preset?.id ?? 'none'} preset={preset} onClose={() => setPreset(null)} />
     </Card>
   );
 }

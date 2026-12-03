@@ -13,6 +13,8 @@ import { GOAL_LABEL, LOAD_LABEL } from '../domain/diet';
 import { incrementFor } from '../domain/progression';
 import { parseProgram, ProgramValidationError } from '../schema/validateProgram';
 import { ProfileForm } from '../components/ProfileForm';
+import { availablePresets, PresetImportSheet } from '../components/PresetImport';
+import type { Preset } from '../data/presets';
 import { LargeTitle } from '../components/LargeTitle';
 import type { LoadType } from '../schema/program';
 import type { Backup, Profile, Settings } from '../schema/userData';
@@ -366,6 +368,7 @@ function DataSection() {
 function ProgramSection({ settings }: { settings: Settings }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
+  const [preset, setPreset] = useState<Preset | null>(null);
   const usingBundled = program.id === bundledProgram.id;
 
   async function onFile(file: File | undefined) {
@@ -390,8 +393,13 @@ function ProgramSection({ settings }: { settings: Settings }) {
       <p className="text-sm text-slate-600">
         当前：{program.name}（{shortDate(program.startDate)} – {shortDate(program.endDate)}，{program.weeks.length} 周）
       </p>
+      {availablePresets().map((p) => (
+        <Button key={p.id} variant="primary" block onClick={() => setPreset(p)}>
+          导入「{p.name}」
+        </Button>
+      ))}
       <Button block onClick={() => fileRef.current?.click()}>
-        导入新计划
+        从文件导入计划
       </Button>
       {!usingBundled && (
         <Button
@@ -407,6 +415,7 @@ function ProgramSection({ settings }: { settings: Settings }) {
       )}
       <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" aria-label="选择计划文件" onChange={(e) => onFile(e.target.files?.[0])} />
       {error && <p className="text-sm text-rose-700">{error}</p>}
+      <PresetImportSheet key={preset?.id ?? 'none'} preset={preset} onClose={() => setPreset(null)} />
       <p className="text-xs text-slate-500">计划文件格式见项目里的 src/data/program.json；导入前会完整校验。{settings.activeProgramId !== program.id && ' （设置里的计划没有找到，正在用内置计划）'}</p>
     </Section>
   );

@@ -8,6 +8,7 @@ import { resolveDay } from './program';
 /** basketball 不由处方生成产生，是今天页「篮球跳跃多，一键删除」写进 slotStates 的 */
 export type RemovedReason = 'timeShort' | 'yellow' | 'fullCourt' | 'red' | 'basketball';
 
+/** 被删掉的原因。fullCourt 里的「周五」按计划规则里打球的那天替换，用 removedLabel() 取 */
 export const REMOVED_LABEL: Record<RemovedReason, string> = {
   timeShort: '时间不够，已删',
   yellow: 'YELLOW 取消',
@@ -196,4 +197,12 @@ export function buildSessionPlan(ctx: PlanContext): SessionPlan {
 /** 当天要做的槽位（去掉被删除的） */
 export function activeSlots(plan: SessionPlan): PlannedSlot[] {
   return plan.slots.filter((s) => !s.removed);
+}
+
+const WEEKDAY_SHORT = { mon: '周一', tue: '周二', wed: '周三', thu: '周四', fri: '周五', sat: '周六', sun: '周日' } as const;
+
+/** 界面上显示的删除原因（激烈全场那一条跟着计划规则走） */
+export function removedLabel(program: Program, reason: RemovedReason): string {
+  if (reason === 'fullCourt') return `${WEEKDAY_SHORT[program.rules.basketball.intenseFullCourtNextDay.triggerWeekday]}全场后取消`;
+  return REMOVED_LABEL[reason];
 }

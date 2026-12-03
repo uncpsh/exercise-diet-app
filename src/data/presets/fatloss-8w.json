@@ -1,0 +1,2186 @@
+{
+  "schemaVersion": 1,
+  "id": "fatloss-8w",
+  "name": "8 周减脂训练",
+  "startDate": "2026-12-07",
+  "endDate": "2027-01-31",
+  "gameDate": null,
+  "notes": [
+    "每周 4 次力量 + 周三游泳 + 周六打篮球。减脂靠饮食缺口，力量训练负责保住肌肉和现在的深蹲、卧推水平。",
+    "主项保持大重量（4–6 次），每组留 1–3 次余力（RPE 7–8）；辅助动作做到只剩 1–2 次。",
+    "主项只在上周所有组都完成、且 RPE 不超过 8 时才按表加重；没做到就同重量再练一周。",
+    "辅助动作用双进阶：先把次数加到范围上限，下周再加重、回到下限。",
+    "每次力量训练前做 5 分钟核心激活。腰背刺痛、放射到腿或第二天更重，就停掉硬拉类动作并找医生或物理治疗师。",
+    "每天 8,000–10,000 步，不够就饭后走 15–20 分钟。",
+    "训练时间不固定没关系：两次下肢之间隔 48 小时以上，打全场篮球尽量别放在练腿前一天。",
+    "连续几天睡不好、关节不舒服或腰酸持续到第二天 → 把减载周提前。",
+    "出差：只要练 2–3 次，回来接着原计划走，不用补课。"
+  ],
+  "exercises": {
+    "box_jump": {
+      "name": "跳箱",
+      "type": "plyo",
+      "jumpContacts": 1,
+      "tags": [
+        "jump"
+      ],
+      "cues": [
+        "选能稳稳落住的高度",
+        "跳上去后走下来"
+      ]
+    },
+    "broad_jump": {
+      "name": "立定跳远",
+      "type": "plyo",
+      "jumpContacts": 1,
+      "tags": [
+        "jump"
+      ],
+      "cues": [
+        "落地屈膝缓冲",
+        "站稳再跳下一次"
+      ]
+    },
+    "hex_bar_jump": {
+      "name": "六角杠负重跳",
+      "type": "plyo",
+      "jumpContacts": 1,
+      "tags": [
+        "jump"
+      ],
+      "requiresEquipment": [
+        "hex_bar"
+      ],
+      "weightNote": "填总重量（含杠）",
+      "cues": [
+        "用硬拉工作重量的 20–30%"
+      ]
+    },
+    "ankle_pogo": {
+      "name": "原地快速踮脚跳",
+      "type": "plyo",
+      "jumpContacts": 1,
+      "tags": [
+        "jump"
+      ],
+      "cues": [
+        "膝盖微屈，脚踝发力",
+        "触地越短越好"
+      ]
+    },
+    "back_squat": {
+      "name": "杠铃后蹲",
+      "type": "strength",
+      "bodyRegion": "lower",
+      "requiresEquipment": [
+        "barbell",
+        "rack"
+      ]
+    },
+    "bulgarian_split_squat": {
+      "name": "哑铃保加利亚分腿蹲",
+      "type": "strength",
+      "bodyRegion": "lower",
+      "perSide": true,
+      "autoProgress": true,
+      "weightNote": "填单只哑铃重量",
+      "cues": [
+        "两侧都做完再休息"
+      ]
+    },
+    "seated_leg_curl": {
+      "name": "坐姿腿弯举",
+      "type": "strength",
+      "bodyRegion": "lower",
+      "autoProgress": true
+    },
+    "leg_extension": {
+      "name": "腿屈伸",
+      "type": "strength",
+      "bodyRegion": "lower",
+      "autoProgress": true
+    },
+    "standing_calf_raise": {
+      "name": "站姿提踵",
+      "type": "strength",
+      "bodyRegion": "lower",
+      "autoProgress": true
+    },
+    "hex_bar_deadlift": {
+      "name": "六角杠硬拉",
+      "type": "strength",
+      "bodyRegion": "lower",
+      "requiresEquipment": [
+        "hex_bar"
+      ],
+      "cues": [
+        "重心落在身体中间",
+        "这 8 周不练传统硬拉"
+      ]
+    },
+    "hip_thrust": {
+      "name": "杠铃臀推",
+      "type": "strength",
+      "bodyRegion": "lower",
+      "autoProgress": true
+    },
+    "leg_press": {
+      "name": "腿举",
+      "type": "strength",
+      "bodyRegion": "lower",
+      "autoProgress": true,
+      "cues": [
+        "下放到腰离开靠背前停"
+      ]
+    },
+    "db_walking_lunge": {
+      "name": "哑铃箭步走",
+      "type": "strength",
+      "bodyRegion": "lower",
+      "perSide": true,
+      "autoProgress": true,
+      "weightNote": "填单只哑铃重量"
+    },
+    "bench_press": {
+      "name": "杠铃卧推",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "requiresEquipment": [
+        "barbell",
+        "bench"
+      ]
+    },
+    "chest_supported_row": {
+      "name": "胸托划船",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "autoProgress": true,
+      "cues": [
+        "器械或哑铃都行，腰不用一直撑着"
+      ]
+    },
+    "incline_db_press": {
+      "name": "上斜哑铃卧推",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "autoProgress": true,
+      "weightNote": "填单只哑铃重量"
+    },
+    "seated_cable_row": {
+      "name": "坐姿绳索划船",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "autoProgress": true
+    },
+    "lateral_raise": {
+      "name": "侧平举",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "autoProgress": true,
+      "weightNote": "填单只哑铃重量"
+    },
+    "cable_pushdown": {
+      "name": "绳索下压",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "autoProgress": true,
+      "cues": [
+        "超级组：和哑铃弯举连着做"
+      ]
+    },
+    "db_curl": {
+      "name": "哑铃弯举",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "autoProgress": true,
+      "weightNote": "填单只哑铃重量",
+      "cues": [
+        "超级组：做完两项再休息"
+      ]
+    },
+    "seated_db_press": {
+      "name": "坐姿哑铃推举（有靠背）",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "autoProgress": true,
+      "weightNote": "填单只哑铃重量"
+    },
+    "pull_up": {
+      "name": "引体向上",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "isBodyweight": true,
+      "cues": [
+        "能做 10 个以上就负重"
+      ]
+    },
+    "dips": {
+      "name": "双杠臂屈伸",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "isBodyweight": true,
+      "cues": [
+        "自重或负重"
+      ]
+    },
+    "neutral_pulldown": {
+      "name": "对握高位下拉",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "autoProgress": true
+    },
+    "face_pull": {
+      "name": "面拉",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "autoProgress": true
+    },
+    "hammer_curl": {
+      "name": "锤式弯举",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "autoProgress": true,
+      "weightNote": "填单只哑铃重量",
+      "cues": [
+        "超级组：和过头臂屈伸连着做"
+      ]
+    },
+    "overhead_triceps_ext": {
+      "name": "过头臂屈伸",
+      "type": "strength",
+      "bodyRegion": "upper",
+      "autoProgress": true,
+      "cues": [
+        "超级组：做完两项再休息"
+      ]
+    },
+    "dead_bug": {
+      "name": "死虫",
+      "type": "strength",
+      "bodyRegion": "core",
+      "perSide": true,
+      "isBodyweight": true,
+      "cues": [
+        "自重，慢做"
+      ]
+    },
+    "side_plank": {
+      "name": "侧平板",
+      "type": "strength",
+      "bodyRegion": "core",
+      "perSide": true,
+      "isBodyweight": true
+    },
+    "bird_dog": {
+      "name": "鸟狗",
+      "type": "strength",
+      "bodyRegion": "core",
+      "perSide": true,
+      "isBodyweight": true,
+      "cues": [
+        "每次停 5 秒"
+      ]
+    },
+    "pallof_press": {
+      "name": "绳索 Pallof 推",
+      "type": "strength",
+      "bodyRegion": "core",
+      "perSide": true,
+      "cues": [
+        "中等重量，身体不转"
+      ]
+    },
+    "hanging_knee_raise": {
+      "name": "悬垂屈膝举腿",
+      "type": "strength",
+      "bodyRegion": "core",
+      "isBodyweight": true
+    },
+    "bike_intervals": {
+      "name": "单车间歇",
+      "type": "conditioning",
+      "tags": [
+        "hiit"
+      ],
+      "cues": [
+        "20 秒冲刺 + 40 秒慢骑 × 10 轮",
+        "打球那周腿累就跳过"
+      ]
+    },
+    "swim": {
+      "name": "游泳",
+      "type": "conditioning",
+      "cues": [
+        "对腰最友好"
+      ]
+    },
+    "incline_walk": {
+      "name": "坡度快走",
+      "type": "conditioning",
+      "cues": [
+        "坡度 8–12%，速度 5–5.5 km/h",
+        "能说话但不轻松"
+      ]
+    },
+    "basketball": {
+      "name": "打篮球",
+      "type": "skill",
+      "cues": [
+        "用首页「+ 记一笔」记录这场球，就能算作今天的训练"
+      ]
+    }
+  },
+  "days": {
+    "LA": {
+      "kind": "training",
+      "label": "下肢 A",
+      "title": "深蹲为主",
+      "loadType": "high",
+      "durationMin": [
+        60,
+        70
+      ],
+      "src": "p2",
+      "warmup": {
+        "durationMin": 10,
+        "steps": [
+          "单车或划船机 5 分钟",
+          "核心激活 1 轮：改良卷腹 3 次×保持 8 秒、侧平板 20 秒/侧、鸟狗 6 次/侧（每次停 5 秒）",
+          "主项再做 2–3 组递增热身组"
+        ]
+      },
+      "slots": [
+        {
+          "id": "box_jump",
+          "exerciseId": "box_jump",
+          "priority": "main",
+          "prescription": {
+            "sets": 4,
+            "reps": 3,
+            "intensity": {
+              "text": "每一跳都全力"
+            },
+            "restSec": [
+              90,
+              120
+            ]
+          }
+        },
+        {
+          "id": "broad_jump",
+          "exerciseId": "broad_jump",
+          "priority": "main",
+          "prescription": {
+            "sets": 3,
+            "reps": 3,
+            "intensity": {
+              "text": "每一跳都全力"
+            },
+            "restSec": [
+              90,
+              120
+            ]
+          }
+        },
+        {
+          "id": "squat",
+          "exerciseId": "back_squat",
+          "priority": "main",
+          "prescription": {
+            "sets": 4,
+            "reps": 5,
+            "intensity": {
+              "rpe": [
+                7,
+                8
+              ],
+              "text": "205 lb（约 93 kg）"
+            },
+            "restSec": 180
+          }
+        },
+        {
+          "id": "split_squat",
+          "exerciseId": "bulgarian_split_squat",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": 8,
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "每手 16–20 kg"
+            },
+            "restSec": 90
+          }
+        },
+        {
+          "id": "leg_curl",
+          "exerciseId": "seated_leg_curl",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": [
+              10,
+              12
+            ],
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "留 1–2 次"
+            },
+            "restSec": 60
+          }
+        },
+        {
+          "id": "leg_ext",
+          "exerciseId": "leg_extension",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 2,
+            "reps": [
+              12,
+              15
+            ],
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "留 1–2 次"
+            },
+            "restSec": 60
+          }
+        },
+        {
+          "id": "calf",
+          "exerciseId": "standing_calf_raise",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": [
+              12,
+              15
+            ],
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "留 1–2 次"
+            },
+            "restSec": 60
+          }
+        },
+        {
+          "id": "dead_bug",
+          "exerciseId": "dead_bug",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": 8,
+            "intensity": {
+              "text": "慢做"
+            },
+            "restSec": 45
+          }
+        }
+      ],
+      "cooldown": [
+        "走路 5 分钟"
+      ],
+      "notes": [
+        "跳跃在热身后、深蹲前做，10–15 分钟：每一跳都全力，组间休 1.5–2 分钟，别练到喘。",
+        "深蹲每组留 1–3 次余力（RPE 7–8）；辅助动作做到只剩 1–2 次。",
+        "腰背：练后酸可以；刺痛、放射到腿或第二天更重，就停掉硬拉类动作并找医生或物理治疗师。"
+      ]
+    },
+    "UA": {
+      "kind": "training",
+      "label": "上肢 A",
+      "title": "卧推 + 划船",
+      "loadType": "high",
+      "durationMin": [
+        60,
+        70
+      ],
+      "src": "p3",
+      "warmup": {
+        "durationMin": 10,
+        "steps": [
+          "单车或划船机 5 分钟",
+          "核心激活 1 轮：改良卷腹 3 次×保持 8 秒、侧平板 20 秒/侧、鸟狗 6 次/侧（每次停 5 秒）",
+          "主项再做 2–3 组递增热身组"
+        ]
+      },
+      "slots": [
+        {
+          "id": "bench",
+          "exerciseId": "bench_press",
+          "priority": "main",
+          "prescription": {
+            "sets": 4,
+            "reps": 5,
+            "intensity": {
+              "rpe": [
+                7,
+                8
+              ],
+              "text": "175 lb（约 79.5 kg）"
+            },
+            "restSec": 180
+          }
+        },
+        {
+          "id": "cs_row",
+          "exerciseId": "chest_supported_row",
+          "priority": "main",
+          "prescription": {
+            "sets": 4,
+            "reps": 8,
+            "intensity": {
+              "rpe": 8,
+              "text": "留 2 次"
+            },
+            "restSec": 120
+          }
+        },
+        {
+          "id": "incline_press",
+          "exerciseId": "incline_db_press",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": [
+              8,
+              10
+            ],
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "每手 26–30 kg"
+            },
+            "restSec": 90
+          }
+        },
+        {
+          "id": "cable_row",
+          "exerciseId": "seated_cable_row",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": [
+              10,
+              12
+            ],
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "留 1–2 次"
+            },
+            "restSec": 90
+          }
+        },
+        {
+          "id": "lateral_raise",
+          "exerciseId": "lateral_raise",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": [
+              12,
+              15
+            ],
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "留 1–2 次"
+            },
+            "restSec": 60
+          }
+        },
+        {
+          "id": "pushdown",
+          "exerciseId": "cable_pushdown",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": 12,
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "留 1–2 次，和弯举做超级组"
+            },
+            "restSec": 60
+          }
+        },
+        {
+          "id": "curl",
+          "exerciseId": "db_curl",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": 12,
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "留 1–2 次"
+            },
+            "restSec": 60
+          }
+        },
+        {
+          "id": "bike_hiit",
+          "exerciseId": "bike_intervals",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 1,
+            "durationMin": 10,
+            "intensity": {
+              "text": "20 秒冲刺 + 40 秒慢骑 × 10 轮"
+            }
+          }
+        }
+      ],
+      "cooldown": [
+        "走路 5 分钟"
+      ],
+      "notes": [
+        "胸托划船代替俯身杠铃划船，腰不用一直撑着。",
+        "绳索下压 + 哑铃弯举是超级组：两项连着做，做完再休息 60 秒。",
+        "单车间歇是选做：时间够再加，每周最多 2 次，避开练腿前一天。"
+      ]
+    },
+    "SW": {
+      "kind": "training",
+      "label": "游泳日",
+      "title": "游泳 + 10 分钟核心",
+      "loadType": "low",
+      "durationMin": [
+        45,
+        75
+      ],
+      "src": "p4",
+      "slots": [
+        {
+          "id": "swim",
+          "exerciseId": "swim",
+          "priority": "main",
+          "prescription": {
+            "sets": 1,
+            "durationMin": [
+              30,
+              45
+            ],
+            "intensity": {
+              "text": "轻松到中等，能连续游"
+            }
+          }
+        },
+        {
+          "id": "dead_bug",
+          "exerciseId": "dead_bug",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 2,
+            "reps": 8,
+            "intensity": {
+              "text": "慢做"
+            },
+            "restSec": 30
+          }
+        },
+        {
+          "id": "side_plank",
+          "exerciseId": "side_plank",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 2,
+            "holdSec": [
+              20,
+              30
+            ],
+            "intensity": {
+              "text": "身体成一条直线"
+            },
+            "restSec": 30
+          }
+        },
+        {
+          "id": "bird_dog",
+          "exerciseId": "bird_dog",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 2,
+            "reps": 6,
+            "intensity": {
+              "text": "每次停 5 秒"
+            },
+            "restSec": 30
+          }
+        }
+      ],
+      "notes": [
+        "游完泳再做 10 分钟核心。",
+        "酒店有泳池的话，出差时也可以用游泳 30–45 分钟代替。"
+      ]
+    },
+    "LB": {
+      "kind": "training",
+      "label": "下肢 B",
+      "title": "六角杠硬拉 + 臀推",
+      "loadType": "high",
+      "durationMin": [
+        60,
+        70
+      ],
+      "src": "p3",
+      "warmup": {
+        "durationMin": 10,
+        "steps": [
+          "单车或划船机 5 分钟",
+          "核心激活 1 轮：改良卷腹 3 次×保持 8 秒、侧平板 20 秒/侧、鸟狗 6 次/侧（每次停 5 秒）",
+          "主项再做 2–3 组递增热身组"
+        ]
+      },
+      "slots": [
+        {
+          "id": "hex_jump",
+          "exerciseId": "hex_bar_jump",
+          "priority": "main",
+          "prescription": {
+            "sets": 4,
+            "reps": 3,
+            "intensity": {
+              "text": "第 1 周还没测出硬拉重量，先用约 90 lb（约 41 kg）"
+            },
+            "restSec": [
+              90,
+              120
+            ]
+          }
+        },
+        {
+          "id": "pogo",
+          "exerciseId": "ankle_pogo",
+          "priority": "main",
+          "prescription": {
+            "sets": 3,
+            "holdSec": 15,
+            "intensity": {
+              "text": "触地越短越好"
+            },
+            "restSec": [
+              90,
+              120
+            ]
+          }
+        },
+        {
+          "id": "hex_dl",
+          "exerciseId": "hex_bar_deadlift",
+          "priority": "main",
+          "prescription": {
+            "sets": 3,
+            "reps": 5,
+            "intensity": {
+              "rpe": 7,
+              "text": "测试：从 175 lb（约 79.5 kg）起每组加 20 lb，到 RPE 7 就定为工作重量 W"
+            },
+            "restSec": 180
+          }
+        },
+        {
+          "id": "hip_thrust",
+          "exerciseId": "hip_thrust",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": [
+              8,
+              10
+            ],
+            "intensity": {
+              "rpe": 8,
+              "text": "从 80 kg 起，留 2 次"
+            },
+            "restSec": 120
+          }
+        },
+        {
+          "id": "leg_press",
+          "exerciseId": "leg_press",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": [
+              10,
+              12
+            ],
+            "intensity": {
+              "rpe": 8,
+              "text": "留 2 次"
+            },
+            "restSec": 120
+          }
+        },
+        {
+          "id": "lunge",
+          "exerciseId": "db_walking_lunge",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 2,
+            "reps": 10,
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "每手 14–18 kg"
+            },
+            "restSec": 90
+          }
+        },
+        {
+          "id": "pallof",
+          "exerciseId": "pallof_press",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": 10,
+            "intensity": {
+              "text": "中等"
+            },
+            "restSec": 45
+          }
+        },
+        {
+          "id": "knee_raise",
+          "exerciseId": "hanging_knee_raise",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": [
+              10,
+              12
+            ],
+            "intensity": {
+              "text": "自重"
+            },
+            "restSec": 60
+          }
+        }
+      ],
+      "cooldown": [
+        "走路 5 分钟"
+      ],
+      "notes": [
+        "跳跃在热身后、硬拉前做：每一跳都全力，组间休 1.5–2 分钟。",
+        "六角杠让重心落在身体中间，比传统硬拉对腰友好；这 8 周先不练传统硬拉。",
+        "两次下肢之间隔 48 小时以上；打全场篮球尽量别放在练腿前一天。"
+      ]
+    },
+    "UB": {
+      "kind": "training",
+      "label": "上肢 B",
+      "title": "推举 + 引体",
+      "loadType": "high",
+      "durationMin": [
+        60,
+        70
+      ],
+      "src": "p3",
+      "warmup": {
+        "durationMin": 10,
+        "steps": [
+          "单车或划船机 5 分钟",
+          "核心激活 1 轮：改良卷腹 3 次×保持 8 秒、侧平板 20 秒/侧、鸟狗 6 次/侧（每次停 5 秒）",
+          "主项再做 2–3 组递增热身组"
+        ]
+      },
+      "slots": [
+        {
+          "id": "db_press",
+          "exerciseId": "seated_db_press",
+          "priority": "main",
+          "prescription": {
+            "sets": 4,
+            "reps": [
+              6,
+              8
+            ],
+            "intensity": {
+              "rpe": [
+                7,
+                8
+              ],
+              "text": "每手 22–26 kg"
+            },
+            "restSec": [
+              120,
+              180
+            ]
+          }
+        },
+        {
+          "id": "pull_up",
+          "exerciseId": "pull_up",
+          "priority": "main",
+          "prescription": {
+            "sets": 4,
+            "reps": [
+              6,
+              8
+            ],
+            "intensity": {
+              "rpe": [
+                7,
+                8
+              ],
+              "text": "自重；能做 10 个以上就负重"
+            },
+            "restSec": 120
+          }
+        },
+        {
+          "id": "dips",
+          "exerciseId": "dips",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": [
+              8,
+              10
+            ],
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "自重或负重"
+            },
+            "restSec": 90
+          }
+        },
+        {
+          "id": "pulldown",
+          "exerciseId": "neutral_pulldown",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": [
+              10,
+              12
+            ],
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "留 1–2 次"
+            },
+            "restSec": 90
+          }
+        },
+        {
+          "id": "face_pull",
+          "exerciseId": "face_pull",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": 15,
+            "intensity": {
+              "text": "轻"
+            },
+            "restSec": 60
+          }
+        },
+        {
+          "id": "hammer_curl",
+          "exerciseId": "hammer_curl",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": 12,
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "留 1–2 次，和过头臂屈伸做超级组"
+            },
+            "restSec": 60
+          }
+        },
+        {
+          "id": "oh_ext",
+          "exerciseId": "overhead_triceps_ext",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 3,
+            "reps": 12,
+            "intensity": {
+              "rpe": [
+                8,
+                9
+              ],
+              "text": "留 1–2 次"
+            },
+            "restSec": 60
+          }
+        },
+        {
+          "id": "bike_hiit",
+          "exerciseId": "bike_intervals",
+          "priority": "accessory",
+          "prescription": {
+            "sets": 1,
+            "durationMin": 10,
+            "intensity": {
+              "text": "20 秒冲刺 + 40 秒慢骑 × 10 轮"
+            }
+          }
+        }
+      ],
+      "cooldown": [
+        "走路 5 分钟"
+      ],
+      "notes": [
+        "锤式弯举 + 过头臂屈伸是超级组：两项连着做，做完再休息 60 秒。",
+        "单车间歇是选做：明天打球、腿累就跳过。"
+      ]
+    },
+    "BB": {
+      "kind": "training",
+      "label": "篮球日",
+      "title": "打篮球（不打就游泳或快走）",
+      "loadType": "high",
+      "durationMin": [
+        45,
+        90
+      ],
+      "src": "p4",
+      "slots": [
+        {
+          "id": "ball",
+          "exerciseId": "basketball",
+          "priority": "main",
+          "prescription": {
+            "sets": 1,
+            "durationMin": [
+              60,
+              90
+            ],
+            "intensity": {
+              "text": "照常打"
+            }
+          },
+          "alternatives": [
+            "swim",
+            "incline_walk"
+          ]
+        }
+      ],
+      "notes": [
+        "打球用首页「+ 记一笔」记录，保存时选「替换本日训练」，今天就算练完了。",
+        "没人打球：游泳 30–45 分钟，或坡度快走 30–40 分钟（坡度 8–12%，速度 5–5.5 km/h）。"
+      ]
+    },
+    "REST": {
+      "kind": "rest",
+      "label": "休息日",
+      "title": "休息",
+      "loadType": "rest",
+      "src": "p1",
+      "notes": [
+        "照常走路，每天 8,000–10,000 步。"
+      ]
+    }
+  },
+  "schedules": {
+    "regular": {
+      "mon": "LA",
+      "tue": "UA",
+      "wed": "SW",
+      "thu": "LB",
+      "fri": "UB",
+      "sat": "BB",
+      "sun": "REST"
+    }
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "startDate": "2026-12-07",
+      "schedule": "regular",
+      "label": "积累周",
+      "notes": [
+        "第 1 周：记下每组 RPE；周四测出六角杠硬拉的工作重量 W。"
+      ]
+    },
+    {
+      "week": 2,
+      "startDate": "2026-12-14",
+      "schedule": "regular",
+      "label": "积累周"
+    },
+    {
+      "week": 3,
+      "startDate": "2026-12-21",
+      "schedule": "regular",
+      "label": "积累周"
+    },
+    {
+      "week": 4,
+      "startDate": "2026-12-28",
+      "schedule": "regular",
+      "label": "减载周",
+      "notes": [
+        "减载周：所有动作组数减半，打球照常；不做单车间歇。"
+      ]
+    },
+    {
+      "week": 5,
+      "startDate": "2027-01-04",
+      "schedule": "regular",
+      "label": "推进周"
+    },
+    {
+      "week": 6,
+      "startDate": "2027-01-11",
+      "schedule": "regular",
+      "label": "推进周"
+    },
+    {
+      "week": 7,
+      "startDate": "2027-01-18",
+      "schedule": "regular",
+      "label": "推进周"
+    },
+    {
+      "week": 8,
+      "startDate": "2027-01-25",
+      "schedule": "regular",
+      "label": "复测周",
+      "notes": [
+        "复测周：主项用第 1 周重量，对比 RPE；量体重、腰围、拍照。"
+      ]
+    }
+  ],
+  "weekOverrides": [
+    {
+      "weeks": [
+        2
+      ],
+      "dayId": "LA",
+      "slotId": "squat",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "215 lb（约 97.5 kg）"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        3
+      ],
+      "dayId": "LA",
+      "slotId": "squat",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "220 lb（约 100 kg）"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        5
+      ],
+      "dayId": "LA",
+      "slotId": "squat",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "215 lb（约 97.5 kg）"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        6
+      ],
+      "dayId": "LA",
+      "slotId": "squat",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "220 lb（约 100 kg）"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        7
+      ],
+      "dayId": "LA",
+      "slotId": "squat",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "225 lb（约 102 kg）"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        8
+      ],
+      "dayId": "LA",
+      "slotId": "squat",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "205 lb（约 93 kg），复测：对比第 1 周的 RPE"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        2
+      ],
+      "dayId": "UA",
+      "slotId": "bench",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "180 lb（约 81.5 kg）"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        3
+      ],
+      "dayId": "UA",
+      "slotId": "bench",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "180 lb（约 81.5 kg）"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        5
+      ],
+      "dayId": "UA",
+      "slotId": "bench",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "180 lb（约 81.5 kg）"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        6
+      ],
+      "dayId": "UA",
+      "slotId": "bench",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "185 lb（约 84 kg）"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        7
+      ],
+      "dayId": "UA",
+      "slotId": "bench",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "185 lb（约 84 kg）"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        8
+      ],
+      "dayId": "UA",
+      "slotId": "bench",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "175 lb（约 79.5 kg），复测：对比第 1 周的 RPE"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        2
+      ],
+      "dayId": "LB",
+      "slotId": "hex_dl",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "W + 10 lb；W 是第 1 周测出的工作重量"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        3
+      ],
+      "dayId": "LB",
+      "slotId": "hex_dl",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "W + 20 lb；W 是第 1 周测出的工作重量"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        5
+      ],
+      "dayId": "LB",
+      "slotId": "hex_dl",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "W + 20 lb；W 是第 1 周测出的工作重量"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        6
+      ],
+      "dayId": "LB",
+      "slotId": "hex_dl",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "W + 30 lb；W 是第 1 周测出的工作重量"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        7
+      ],
+      "dayId": "LB",
+      "slotId": "hex_dl",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "W + 40 lb；W 是第 1 周测出的工作重量"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        8
+      ],
+      "dayId": "LB",
+      "slotId": "hex_dl",
+      "prescription": {
+        "intensity": {
+          "rpe": [
+            7,
+            8
+          ],
+          "text": "W（复测：对比第 1 周的 RPE）；W 是第 1 周测出的工作重量"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        2
+      ],
+      "dayId": "LB",
+      "slotId": "hex_jump",
+      "prescription": {
+        "intensity": {
+          "text": "硬拉工作重量 W 的 20–30%"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        3
+      ],
+      "dayId": "LB",
+      "slotId": "hex_jump",
+      "prescription": {
+        "intensity": {
+          "text": "硬拉工作重量 W 的 20–30%"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        5
+      ],
+      "dayId": "LB",
+      "slotId": "hex_jump",
+      "prescription": {
+        "intensity": {
+          "text": "硬拉工作重量 W 的 20–30%"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        6
+      ],
+      "dayId": "LB",
+      "slotId": "hex_jump",
+      "prescription": {
+        "intensity": {
+          "text": "硬拉工作重量 W 的 20–30%"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        7
+      ],
+      "dayId": "LB",
+      "slotId": "hex_jump",
+      "prescription": {
+        "intensity": {
+          "text": "硬拉工作重量 W 的 20–30%"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        8
+      ],
+      "dayId": "LB",
+      "slotId": "hex_jump",
+      "prescription": {
+        "intensity": {
+          "text": "硬拉工作重量 W 的 20–30%"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LA",
+      "slotId": "squat",
+      "prescription": {
+        "sets": 3,
+        "intensity": {
+          "rpe": [
+            6,
+            7
+          ],
+          "text": "185 lb（约 84 kg），减载周"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UA",
+      "slotId": "bench",
+      "prescription": {
+        "sets": 3,
+        "intensity": {
+          "rpe": [
+            6,
+            7
+          ],
+          "text": "160 lb（约 72.5 kg），减载周"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LB",
+      "slotId": "hex_dl",
+      "prescription": {
+        "sets": 2,
+        "intensity": {
+          "rpe": [
+            6,
+            7
+          ],
+          "text": "W，减载周"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LB",
+      "slotId": "hex_jump",
+      "prescription": {
+        "sets": 2,
+        "intensity": {
+          "text": "硬拉工作重量 W 的 20–30%"
+        }
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LA",
+      "slotId": "box_jump",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LA",
+      "slotId": "broad_jump",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LA",
+      "slotId": "split_squat",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LA",
+      "slotId": "leg_curl",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LA",
+      "slotId": "leg_ext",
+      "prescription": {
+        "sets": 1
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LA",
+      "slotId": "calf",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LA",
+      "slotId": "dead_bug",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UA",
+      "slotId": "cs_row",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UA",
+      "slotId": "incline_press",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UA",
+      "slotId": "cable_row",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UA",
+      "slotId": "lateral_raise",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UA",
+      "slotId": "pushdown",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UA",
+      "slotId": "curl",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UA",
+      "slotId": "bike_hiit",
+      "enabled": false,
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "SW",
+      "slotId": "dead_bug",
+      "prescription": {
+        "sets": 1
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "SW",
+      "slotId": "side_plank",
+      "prescription": {
+        "sets": 1
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "SW",
+      "slotId": "bird_dog",
+      "prescription": {
+        "sets": 1
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LB",
+      "slotId": "pogo",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LB",
+      "slotId": "hip_thrust",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LB",
+      "slotId": "leg_press",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LB",
+      "slotId": "lunge",
+      "prescription": {
+        "sets": 1
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LB",
+      "slotId": "pallof",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "LB",
+      "slotId": "knee_raise",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UB",
+      "slotId": "db_press",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UB",
+      "slotId": "pull_up",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UB",
+      "slotId": "dips",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UB",
+      "slotId": "pulldown",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UB",
+      "slotId": "face_pull",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UB",
+      "slotId": "hammer_curl",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UB",
+      "slotId": "oh_ext",
+      "prescription": {
+        "sets": 2
+      },
+      "src": "p6"
+    },
+    {
+      "weeks": [
+        4
+      ],
+      "dayId": "UB",
+      "slotId": "bike_hiit",
+      "enabled": false,
+      "src": "p6"
+    }
+  ],
+  "rules": {
+    "jumpBudget": {
+      "byWeek": {},
+      "countsBasketball": false,
+      "note": "跳跃练习追求每一跳的质量，别练到喘；深跳这类冲击大的动作等 8 周练完再加。",
+      "src": "p2"
+    },
+    "readiness": {
+      "red": {
+        "sorenessAtLeast": 7,
+        "onPainOrLimp": true,
+        "onIllnessOrSevereFatigue": true
+      },
+      "yellow": {
+        "sorenessAtLeast": 4,
+        "onPoorSleep": true,
+        "onHeavyWarmup": true,
+        "onWatchAlert": true
+      },
+      "descriptions": {
+        "GREEN": "睡眠接近平时、酸痛 0–3/10、腰背没有刺痛 → 正常练。",
+        "YELLOW": "睡眠明显不足、酸痛 4–6/10 或热身沉重 → 跳跃减量；力量减约 1/3 组、RPE ≤ 7；跳过单车间歇。",
+        "RED": "腰背刺痛或放射到腿、生病或严重疲劳 → 停掉硬拉类和跳跃；无痛可以轻松游泳或快走，否则休息。"
+      },
+      "src": "p1"
+    },
+    "adjustments": {
+      "yellow": {
+        "volume": {
+          "types": [
+            "plyo"
+          ],
+          "targetReducePct": 40,
+          "minReducePct": 30,
+          "maxReducePct": 50,
+          "reduceFirst": "sets",
+          "minSets": 1
+        },
+        "strength": {
+          "setsFactor": 0.6667,
+          "rounding": "nearest",
+          "minSets": 1,
+          "rpeCap": 7
+        },
+        "cancelTags": [
+          "hiit"
+        ],
+        "unchangedTypes": [
+          "conditioning",
+          "skill",
+          "mobility"
+        ]
+      },
+      "red": {
+        "note": "停掉硬拉类和跳跃；疼痛持续就找医生或物理治疗师。",
+        "options": [
+          {
+            "id": "easy_cardio",
+            "label": "无痛轻松游泳或快走 20–30 分钟",
+            "sessionStatus": "completed",
+            "dietLoadType": "low",
+            "slots": [
+              {
+                "id": "red_walk",
+                "exerciseId": "incline_walk",
+                "priority": "main",
+                "prescription": {
+                  "sets": 1,
+                  "durationMin": [
+                    20,
+                    30
+                  ],
+                  "intensity": {
+                    "text": "轻松，全程无痛"
+                  }
+                },
+                "name": "轻松快走或游泳",
+                "alternatives": [
+                  "swim"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rest",
+            "label": "休息",
+            "sessionStatus": "rested",
+            "dietLoadType": "rest",
+            "slots": []
+          }
+        ]
+      },
+      "src": "p6"
+    },
+    "toggles": [
+      {
+        "id": "timeShort",
+        "label": "时间不够",
+        "dropPriority": "accessory",
+        "note": "删掉所有辅助动作，主项和跳跃照常。"
+      }
+    ],
+    "substitutions": [],
+    "progression": {
+      "increase": {
+        "maxLastSetRpe": 8,
+        "requireReadiness": "GREEN",
+        "requireAllSetsAtTarget": true
+      },
+      "repRange": {
+        "increaseAt": "max",
+        "holdAt": "min"
+      },
+      "holdLastSetRpe": 9,
+      "decrease": {
+        "minLastSetRpe": 10,
+        "loadPct": 7.5,
+        "options": [
+          "reduceLoad",
+          "dropSet"
+        ],
+        "default": "reduceLoad",
+        "roundToIncrement": true
+      },
+      "noIncreaseWeeks": [
+        4,
+        8
+      ],
+      "noIncreaseWhenSetsIncreasedVsPrevWeek": true,
+      "incrementKg": {
+        "upper": {
+          "min": 1,
+          "max": 2.5,
+          "default": 2.5
+        },
+        "lower": {
+          "min": 2.5,
+          "max": 5,
+          "default": 2.5
+        }
+      },
+      "src": "p6"
+    },
+    "sprintStop": {
+      "types": [
+        "sprint"
+      ],
+      "consecutive": 2,
+      "slowerThanBestPct": 3,
+      "message": "连续两次明显变慢，结束该项目。"
+    },
+    "rsaStop": {
+      "tag": "hiit",
+      "dropPct": 5,
+      "message": "冲刺明显掉速，提前结束间歇。"
+    },
+    "lossOfControl": {
+      "types": [
+        "plyo"
+      ],
+      "label": "落地不稳或腰背不适，结束该项",
+      "src": "p2"
+    },
+    "basketball": {
+      "types": [
+        {
+          "id": "pickup",
+          "label": "野球"
+        },
+        {
+          "id": "team_practice",
+          "label": "队训"
+        },
+        {
+          "id": "game",
+          "label": "比赛"
+        }
+      ],
+      "replaceTrainingDay": {
+        "types": [
+          "pickup",
+          "team_practice",
+          "game"
+        ],
+        "rpeAtLeast": 1,
+        "orIntenseFullCourt": true,
+        "message": "周六篮球日（或用打球代替游泳）就点「替换本日训练」；力量训练日照常练。",
+        "src": "p4"
+      },
+      "intenseFullCourtNextDay": {
+        "triggerWeekday": "sun",
+        "targetWeekday": "mon",
+        "cancelTags": [
+          "jump"
+        ],
+        "replacementSlots": [],
+        "message": "昨天打了激烈全场：今天先删跳跃练习，力量照常，主项按 RPE 走。",
+        "notice": "明天（周一）的跳跃练习会自动删掉，力量照常。",
+        "src": "p1"
+      },
+      "plyoWarning": {
+        "withinHours": 24,
+        "rpeAtLeast": 7,
+        "message": "篮球跳得多，可以先删跳跃练习。",
+        "src": "p2"
+      },
+      "countsTowardWeeklyLoad": true,
+      "countsTowardJumpBudget": false,
+      "dietLoadType": "high"
+    }
+  }
+}
