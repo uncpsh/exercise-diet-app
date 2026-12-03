@@ -83,7 +83,7 @@ test('设置页和计划页截图', async ({ page }) => {
   await page.waitForTimeout(1200);
   await page.screenshot({ path: out('31-plan') });
   await page.goto('/');
-  await page.getByRole('button', { name: '记篮球' }).click();
+  await page.getByRole('button', { name: '+ 记一笔' }).click();
   await page.waitForTimeout(700);
   await page.screenshot({ path: out('32-sheet') });
 });

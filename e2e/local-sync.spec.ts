@@ -19,11 +19,11 @@ test('curl 发的数据 → App 拉取 → 今天页显示睡眠和步数 → �
   await expect(page.getByTestId('sync-times')).not.toContainText('还没有');
 
   await page.goto(`${URL}/`);
-  await expect(page.getByTestId('sleep-value')).toHaveText('6小时0分');
-  await expect(page.getByTestId('sleep-card').getByTestId('sync-corner')).toContainText('上次同步');
+  await expect(page.getByTestId('sleep-value')).toHaveText('6:00');
+  await expect(page.getByRole('link', { name: /手表数据上次同步/ })).toBeVisible();
   // 步数卡片以昨天全天为主，下面是今天截至上次同步
   await expect(page.getByTestId('steps-value')).toHaveText('9,412');
-  await expect(page.getByTestId('steps-today')).toContainText(/今天截至 \d{2}:\d{2} 812 步/);
+  await expect(page.getByTestId('steps-today')).toHaveText('今天 812 步');
   await page.screenshot({ path: 'test-results/screens/15-local-sync-today.png', fullPage: true });
 
   await page.goto(`${URL}/progress`);

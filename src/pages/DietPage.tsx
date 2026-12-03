@@ -128,7 +128,7 @@ function BigRing({ diet }: { diet: DietDay }) {
           <div className="text-xs text-slate-500">千卡</div>
         </div>
         <div data-testid="diet-ring">
-          <Ring value={eaten} max={t.kcal} color="var(--color-kcal)" size={188} stroke={14} ariaLabel={`还可以吃 ${Math.max(0, left)} 千卡，目标 ${t.kcal}`}>
+          <Ring value={eaten} max={t.kcal} size={188} stroke={10} ariaLabel={`还可以吃 ${Math.max(0, left)} 千卡，目标 ${t.kcal}`}>
             <span className="text-xs text-slate-500">{left >= 0 ? '还可以吃' : '比目标多'}</span>
             <span className="num text-[52px] leading-none font-bold text-ink" data-testid="diet-left">
               {Math.round(leftShown)}
@@ -149,15 +149,12 @@ function BigRing({ diet }: { diet: DietDay }) {
       </p>
       <div className="space-y-1">
         <div className="flex items-baseline justify-between text-sm">
-          <span className="caps flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-protein shadow-[0_0_8px_var(--color-protein)]" aria-hidden />
-            蛋白质
-          </span>
+          <span className="caps">蛋白质</span>
           <span className="num text-lg text-slate-700" data-testid="diet-protein">
             {diet.totals.proteinG} / {t.proteinG} g
           </span>
         </div>
-        <GlowBar value={diet.totals.proteinG} target={t.proteinG} label="蛋白质进度" color="var(--color-protein)" className="mt-1" />
+        <GlowBar value={diet.totals.proteinG} target={t.proteinG} label="蛋白质进度" className="mt-1" />
         <div className="flex gap-4 pt-1 text-xs text-slate-500">
           <span>碳水 {diet.totals.carbsG} g</span>
           <span>脂肪 {diet.totals.fatG} g</span>

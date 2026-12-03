@@ -105,7 +105,7 @@ test('6. RED：选择休息，当天记为休息', async ({ page }) => {
 
 test('7. 周五记激烈全场 → 周六今天页显示取消 RSA 和对抗及原因', async ({ page }) => {
   await openAt(page, '2026-10-16', '20:30');
-  await page.getByRole('button', { name: '记篮球' }).click();
+  await page.getByRole('button', { name: '+ 记一笔' }).click();
   const sheet = page.getByRole('dialog', { name: '记一笔篮球' });
   await sheet.getByRole('radio', { name: '野球' }).click();
   await sheet.getByRole('spinbutton', { name: '时长（分钟）' }).fill('90');

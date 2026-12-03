@@ -48,7 +48,7 @@ test('14. 喝水：点三次 +250ml → 显示 750ml → 撤销 → 500ml', asyn
   await card.getByRole('button', { name: '撤销' }).click();
   await expect(page.getByTestId('water-today')).toHaveText('500');
   // 训练日提示一句多喝水
-  await expect(page.getByTestId('water-reminder')).toHaveText('💧 训练日记得多喝水');
+  await expect(page.getByTestId('water-reminder')).toHaveText('训练日记得多喝水');
   // 详情页能看到两条记录
   await card.getByRole('link').click();
   await expect(page.getByTestId('water-row')).toHaveCount(2);
@@ -69,18 +69,18 @@ test('15. 模拟同步一晚 6 小时睡眠（基线 7.5 小时）→ 今天页�
   const auth = await mockHealth(page, () => days);
 
   await openAt(page, '2026-10-14', '07:30');
-  await expect(page.getByTestId('sync-corner').first()).toHaveText('今日未同步');
-  await expect(page.getByRole('link', { name: '手动同步帮助' })).toBeVisible();
+  // 还没同步：右上角显示「未同步」，点它是手动同步帮助
+  await expect(page.getByRole('link', { name: '今日未同步，手动同步帮助' })).toHaveText(/未同步/);
   await saveToken(page);
   expect(auth.every((a) => a === `Bearer ${TOKEN}`)).toBe(true);
 
   await page.goto('/');
-  await expect(page.getByTestId('sleep-value')).toHaveText('6小时0分');
-  await expect(page.getByTestId('sleep-card')).toContainText('00:30–06:30');
-  await expect(page.getByTestId('sleep-card').getByTestId('sync-corner')).toHaveText('上次同步 06:30');
+  await expect(page.getByTestId('sleep-value')).toHaveText('6:00');
+  await expect(page.getByTestId('sleep-edit')).toContainText('平时 7:30');
+  await expect(page.getByRole('link', { name: '手表数据上次同步 06:30' })).toBeVisible();
   // 步数卡片以昨天全天为主，下面是今天截至上次同步
   await expect(page.getByTestId('steps-value')).toHaveText('9,412');
-  await expect(page.getByTestId('steps-today')).toHaveText('今天截至 06:30 812 步');
+  await expect(page.getByTestId('steps-today')).toHaveText('今天 812 步');
 
   await page.getByRole('button', { name: '开始训练' }).click();
   await expect(page.getByTestId('sleep-prefill')).toContainText('昨晚睡了 6 小时（平时 7 小时 30 分），比平时少 1 小时 30 分');
@@ -99,7 +99,7 @@ test('16. 手动改睡眠后再次同步，手动值不变', async ({ page }) =>
   await openAt(page, '2026-10-14', '08:00');
   await saveToken(page);
   await page.goto('/');
-  await expect(page.getByTestId('sleep-value')).toHaveText('7小时0分');
+  await expect(page.getByTestId('sleep-value')).toHaveText('7:00');
 
   // 手表把午夜醒来的时间也算进去了，我改成实际的 23:30–07:15
   await page.getByTestId('sleep-edit').click();
@@ -107,8 +107,8 @@ test('16. 手动改睡眠后再次同步，手动值不变', async ({ page }) =>
   await page.getByLabel('起床时间').fill('07:15');
   await expect(page.getByTestId('sleep-preview')).toContainText('睡了 7 小时 45 分');
   await page.getByRole('button', { name: '保存', exact: true }).click();
-  await expect(page.getByTestId('sleep-value')).toHaveText('7小时45分');
-  await expect(page.getByTestId('sleep-card')).toContainText('手动');
+  await expect(page.getByTestId('sleep-value')).toHaveText('7:45');
+  await expect(page.getByTestId('sleep-edit')).toContainText('手动');
 
   // 快捷指令又发了一次（数据变了），再同步
   version = 2;
@@ -116,13 +116,13 @@ test('16. 手动改睡眠后再次同步，手动值不变', async ({ page }) =>
   await page.getByRole('button', { name: '立即同步' }).click();
   await expect(page.getByTestId('sync-message')).toContainText('同步完成');
   await page.goto('/');
-  await expect(page.getByTestId('sleep-value')).toHaveText('7小时45分');
-  await expect(page.getByTestId('sleep-card')).toContainText('23:30–07:15');
+  await expect(page.getByTestId('sleep-value')).toHaveText('7:45');
+  await expect(page.getByTestId('sleep-edit')).toContainText('手动');
 
   // 改回手表数据 → 用最新的同步值
   await page.getByTestId('sleep-edit').click();
   await page.getByRole('button', { name: '改回手表数据' }).click();
-  await expect(page.getByTestId('sleep-value')).toHaveText('7小时40分');
+  await expect(page.getByTestId('sleep-value')).toHaveText('7:40');
 });
 
 test('截图：今天页卡片网格、喝水页、开练问卷（SCREENS=1 时才跑）', async ({ page }) => {

@@ -45,7 +45,8 @@ test('9. 拍照记一餐（mock AI）→ 确认页改份量 → 保存 → 今�
   await page.goto('/');
   // C 日高负荷：1780 × 1.8 = 3204 kcal；蛋白质 80 × 1.8 = 144 g
   await expect(page.getByTestId('diet-reason')).toHaveText('高负荷日（C 日）');
-  await expect(page.getByRole('img', { name: '热量 0 / 3204 kcal' })).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: '热量进度' })).toHaveAttribute('aria-valuemax', '3204');
+  await expect(page.getByRole('progressbar', { name: '热量进度' })).toHaveAttribute('aria-valuenow', '0');
 
   await page.getByRole('button', { name: '记一餐' }).click();
   await expect(page.getByRole('radiogroup', { name: '餐次' }).getByRole('radio', { name: '午餐' })).toHaveAttribute('aria-checked', 'true');
@@ -66,7 +67,7 @@ test('9. 拍照记一餐（mock AI）→ 确认页改份量 → 保存 → 今�
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId('ring-kcal-value')).toHaveText('1020');
   await expect(page.getByTestId('ring-protein-value')).toHaveText('46');
-  await expect(page.getByRole('img', { name: '热量 1020 / 3204 kcal' })).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: '热量进度' })).toHaveAttribute('aria-valuenow', '1020');
 
   // 照片不保存，只有缩略图
   await page.goto('/diet');
@@ -237,7 +238,8 @@ test('17. 导出 JSON → 清除数据 → 导入 → 数据完全一致', async
   await page.getByRole('spinbutton', { name: '体重（kg）' }).fill('79.5');
   await page.getByRole('button', { name: '记录', exact: true }).click();
   await expect(page.getByTestId('weight-value')).toHaveText('79.5');
-  await page.getByRole('button', { name: '记篮球' }).click();
+  // 记篮球的入口在今天页最下面的「篮球」卡片
+  await page.getByRole('button', { name: '+ 记一笔' }).click();
   await page.getByRole('dialog', { name: '记一笔篮球' }).getByRole('radio', { name: '篮球 RPE 6', exact: true }).click();
   await page.getByRole('dialog', { name: '记一笔篮球' }).getByRole('button', { name: '保存' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -255,7 +257,7 @@ test('17. 导出 JSON → 清除数据 → 导入 → 数据完全一致', async
   await page.getByLabel('入睡时间').fill('23:15');
   await page.getByLabel('起床时间').fill('07:00');
   await page.getByRole('button', { name: '保存', exact: true }).click();
-  await expect(page.getByTestId('sleep-value')).toHaveText('7小时45分');
+  await expect(page.getByTestId('sleep-value')).toHaveText('7:45');
   await page.route('**/api/health-sync**', (route) => route.fulfill({ json: { days: [], lastReceivedAt: null } }));
   await page.goto('/settings');
   await page.getByLabel('同步令牌').fill('e2e-token-should-not-be-exported');
@@ -297,6 +299,6 @@ test('17. 导出 JSON → 清除数据 → 导入 → 数据完全一致', async
   await page.goto('/');
   await expect(page.getByTestId('weight-value')).toHaveText('79.5');
   await expect(page.getByTestId('water-today')).toHaveText('500');
-  await expect(page.getByTestId('sleep-value')).toHaveText('7小时45分');
+  await expect(page.getByTestId('sleep-value')).toHaveText('7:45');
   await expect(page.getByTestId('ring-kcal-value')).toHaveText('320');
 });

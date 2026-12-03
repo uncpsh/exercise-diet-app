@@ -1,5 +1,5 @@
 /** 「今天」页，也用于查看任意一天（/day/:date）——SPEC 4.1 */
-import { useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { useRef, useState, type RefObject } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { program } from '../data/program';
@@ -17,9 +17,8 @@ import { useBasketballSheet } from '../components/BasketballSheet';
 import { MoveDaySheet } from '../components/MoveDaySheet';
 import { SlotSummaryRow } from '../components/SlotText';
 import { TodayGrid } from '../components/TodayCards';
-import { Ambient, HeroRings, READINESS_VAR, TodayHeader } from '../components/TodayHero';
+import { HeroRings, TodayHeader } from '../components/TodayHero';
 import { useHealth } from '../hooks/useHealth';
-import { appDefaults } from '../schema/appDefaults';
 import { Button, Card, ColorChip, Collapsible } from '../ui/primitives';
 
 /** 今天页训练卡片先显示前几个动作，其余点「展开全部」，让下面的卡片网格一屏能看到 */
@@ -34,10 +33,8 @@ export function DayPage() {
   const data = useDayData(date, today);
   const health = useHealth(date);
   const trainingRef = useRef<HTMLDivElement>(null);
-  const readiness = data?.session?.readiness;
   return (
     <main className="relative space-y-4 px-4 pt-safe pb-4">
-      <Ambient color={readiness ? READINESS_VAR[readiness] : 'var(--color-accent)'} />
       <TodayHeader date={date} today={today} data={data} line={dayLine(data, date)} />
       {data && <HeroRings data={data} health={health} onTraining={() => trainingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />}
       {data && <DayBody data={data} today={today} trainingRef={trainingRef} />}
@@ -58,7 +55,6 @@ function dayLine(data: DayData | undefined, date: string): string {
 
 function DayBody({ data, today, trainingRef }: { data: DayData; today: string; trainingRef: RefObject<HTMLDivElement | null> }) {
   const openBasketball = useBasketballSheet();
-  const trainingDay = data.pos.status === 'in' && (data.day?.kind === 'training' || data.day?.kind === 'game');
   return (
     <>
       {data.pos.status === 'before' ? (
@@ -81,11 +77,6 @@ function DayBody({ data, today, trainingRef }: { data: DayData; today: string; t
           <div ref={trainingRef} className="scroll-mt-4">
             <TrainingCard data={data} today={today} />
           </div>
-          {trainingDay && (
-            <p className="rise -mt-1 inline-flex items-center gap-1.5 rounded-full bg-water/10 px-3 py-1 text-sm text-water ring-1 ring-water/20" style={{ '--i': 4 } as CSSProperties} data-testid="water-reminder">
-              💧 {appDefaults.water.trainingDayReminder}
-            </p>
-          )}
         </>
       )}
       <TodayGrid data={data} today={today} />
@@ -195,11 +186,11 @@ function TrainingCard({ data, today }: { data: DayData; today: string }) {
   );
 
   return (
-    <Card className="space-y-3" i={3}>
+    <Card className="space-y-5 p-5" i={3}>
       <div className="flex items-start justify-between gap-2">
         <div>
           <TrainingKicker />
-          <h2 className="mt-1 text-[22px] leading-tight font-bold text-ink">
+          <h2 className="mt-1.5 text-[24px] leading-tight font-bold text-ink">
             {day.label} · {day.title}
           </h2>
           <p className="text-sm text-slate-500">
@@ -229,7 +220,7 @@ function TrainingCard({ data, today }: { data: DayData; today: string }) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggle(t.id)}
-                className={`min-h-9 rounded-full px-3 text-sm ring-1 ${on ? 'bg-ink text-white ring-ink' : 'bg-white text-slate-600 ring-slate-200'}`}
+                className={`press min-h-9 rounded-full px-3.5 text-sm font-medium ring-1 ${on ? 'bg-ink text-white ring-ink' : 'bg-slate-100 text-slate-800 ring-slate-300'}`}
               >
                 {t.label}
               </button>
@@ -273,7 +264,7 @@ function TrainingCard({ data, today }: { data: DayData; today: string }) {
         </Collapsible>
       )}
 
-      <div className="space-y-2 pt-1">
+      <div className="space-y-2 pt-2">
         {inProgress ? (
           <Button variant="primary" size="lg" block onClick={() => navigate(`/session/${session!.id}`)}>
             继续训练
@@ -300,8 +291,7 @@ function TrainingCard({ data, today }: { data: DayData; today: string }) {
 /** 训练卡片左上角的小标题 */
 function TrainingKicker() {
   return (
-    <p className="caps flex items-center gap-1.5">
-      <span className="h-1.5 w-1.5 rounded-full bg-train shadow-[0_0_8px_var(--color-train)]" aria-hidden />
+    <p className="caps">
       今天的训练
     </p>
   );
@@ -387,8 +377,7 @@ function BasketballList({ data, onAdd }: { data: DayData; onAdd: () => void }) {
   return (
     <Card i={10}>
       <div className="flex items-center justify-between">
-        <h2 className="caps flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-ball shadow-[0_0_8px_var(--color-ball)]" aria-hidden />
+        <h2 className="caps">
           篮球
         </h2>
         <Button size="sm" variant="ghost" onClick={onAdd}>

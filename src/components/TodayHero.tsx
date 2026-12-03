@@ -1,6 +1,6 @@
 /**
- * 今天页顶部：周数徽章 + 日期切换胶囊 + 手表同步状态；下面三个发光圆环（睡眠 / 状态 / 训练），
- * 页面顶部有一层随当天状态颜色变化的光晕。
+ * 今天页顶部：周数徽章 + 日期切换胶囊 + 手表同步状态；下面三个圆环（睡眠 / 状态 / 训练），
+ * 三个圆环几何完全一样（同样粗细的实线弧 + 灰色底圈），睡眠和训练是白色弧，状态弧用当天的颜色。
  */
 import { useState, type CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -19,20 +19,6 @@ import { Ring } from './Ring';
 import { SleepEditSheet } from './HealthSheets';
 
 export const READINESS_VAR: Record<ReadinessColor, string> = { GREEN: 'var(--color-green)', YELLOW: 'var(--color-yellow)', RED: 'var(--color-red)' };
-
-/**
- * 页面顶部的光晕：今天状态的颜色；还没检查时是青色。
- * z-index 为负、父元素不建层叠上下文，所以光晕画在内容后面，又不会把页面里的弹层压到底部导航下面。
- */
-export function Ambient({ color }: { color: string }) {
-  return (
-    <div
-      className="pointer-events-none absolute inset-x-0 -top-10 -z-10 h-80 transition-[background] duration-700"
-      style={{ background: `radial-gradient(60% 55% at 50% 0%, color-mix(in oklab, ${color} 30%, transparent), transparent 72%)` }}
-      aria-hidden
-    />
-  );
-}
 
 export function TodayHeader({ date, today, data, line }: { date: string; today: string; data: DayData | undefined; line: string }) {
   const navigate = useNavigate();
@@ -89,14 +75,14 @@ function SyncBadge({ today }: { today: string }) {
     <Link
       to={fresh ? '/settings#sync' : '/help/sync'}
       className={`press flex h-11 items-center gap-1.5 rounded-full px-3 text-xs font-medium ring-1 ring-white/[0.06] ${fresh ? 'bg-slate-100 text-slate-700' : 'bg-slate-100/60 text-slate-500'}`}
-      aria-label={fresh ? `手表数据上次同步 ${clockTime(last!)}` : '手表数据今天未同步'}
+      aria-label={fresh ? `手表数据上次同步 ${clockTime(last!)}` : '今日未同步，手动同步帮助'}
     >
       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden>
         <rect x="6.5" y="6" width="11" height="12" rx="3" />
         <path d="M9 6l.6-3h4.8l.6 3M9 18l.6 3h4.8l.6-3" />
       </svg>
       <span className="num text-sm">{fresh ? clockTime(last!) : '未同步'}</span>
-      {fresh && <span className="h-1.5 w-1.5 rounded-full bg-green shadow-[0_0_6px_var(--color-green)]" aria-hidden />}
+      {fresh && <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden />}
     </Link>
   );
 }
@@ -137,22 +123,24 @@ export function HeroRings({ data, health, onTraining }: { data: DayData; health:
   const size = 104;
   return (
     <section className="grid grid-cols-3 gap-1 pt-1" aria-label="今日概览">
-      <button type="button" onClick={() => setSleepOpen(true)} className="press rise flex flex-col items-center" style={{ '--i': 0 } as CSSProperties}>
-        <Ring value={sleep?.minutes ?? 0} max={sleepMax} color="var(--color-sleep)" size={size} dim={!sleep} ariaLabel={sleep ? `睡眠 ${hm(sleep.minutes)}，平时 ${hm(sleepMax)}` : '睡眠：没有数据'}>
-          <span className="num text-[30px] leading-none font-bold text-ink">{sleep ? hm(sleepShown) : '—'}</span>
-          <span className="mt-1 text-[11px] text-slate-500">{sleep ? (baseline ? `平时 ${hm(baseline)}` : '小时') : '没有数据'}</span>
+      <button type="button" onClick={() => setSleepOpen(true)} className="press rise flex flex-col items-center" style={{ '--i': 0 } as CSSProperties} data-testid="sleep-edit">
+        <Ring value={sleep?.minutes ?? 0} max={sleepMax} size={size} dim={!sleep} ariaLabel={sleep ? `睡眠 ${hm(sleep.minutes)}，平时 ${hm(sleepMax)}` : '睡眠：没有数据'}>
+          <span className="num text-[30px] leading-none font-bold text-ink" data-testid="sleep-value">
+            {sleep ? hm(sleepShown) : '—'}
+          </span>
+          <span className="mt-1 text-[11px] text-slate-500">{sleep ? (sleep.source === 'manual' ? '手动' : baseline ? `平时 ${hm(baseline)}` : '小时') : '点这里填'}</span>
         </Ring>
         <RingLabel>睡眠</RingLabel>
       </button>
 
       <button type="button" onClick={onTraining} className="press rise flex flex-col items-center" style={{ '--i': 1 } as CSSProperties}>
-        <Ring value={readiness ? 1 : 0} max={1} color={readiness ? READINESS_VAR[readiness] : hint ? 'var(--color-yellow)' : 'var(--color-slate-500)'} size={size} dim={!readiness} tick={false} ariaLabel={readiness ? `今天状态 ${readiness}` : '今天状态：还没检查'}>
+        <Ring value={readiness ? 1 : 0} max={1} color={readiness ? READINESS_VAR[readiness] : undefined} size={size} dim={!readiness} ariaLabel={readiness ? `今天状态 ${readiness}` : '今天状态：还没检查'}>
           {readiness ? (
             <span className="num text-[24px] leading-none font-bold tracking-wide" style={{ color: READINESS_VAR[readiness] }}>
               {readiness}
             </span>
           ) : (
-            <span className="num text-[30px] leading-none font-bold text-slate-500">{data.day?.kind === 'rest' ? '休' : '—'}</span>
+            <span className="num text-[30px] leading-none font-bold text-slate-600">{data.day?.kind === 'rest' ? '休' : '—'}</span>
           )}
           <span className={`mt-1 text-[11px] ${hint ? 'text-amber-700' : 'text-slate-500'}`}>{readiness ? '已确认' : (hint ?? (isTraining ? '开练前检查' : data.day?.kind === 'rest' ? '休息日' : ''))}</span>
         </Ring>
@@ -197,8 +185,8 @@ interface TrainingRing {
 
 function trainingRing(data: DayData): TrainingRing {
   const { day, session, plan } = data;
-  const blue = 'var(--color-train)';
-  const ball = 'var(--color-ball)';
+  const blue = 'var(--color-ink)';
+  const ball = blue;
   if (!day) return { value: 0, color: blue, dim: true, number: null, text: '—', sub: data.eff ? '已挪走' : '计划外', aria: '训练：今天没有训练' };
   if (day.kind === 'rest') return { value: 0, color: blue, dim: true, number: null, text: '休', sub: '休息日', aria: '训练：休息日' };
   if (day.kind === 'game') {

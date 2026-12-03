@@ -1,73 +1,45 @@
 /**
- * 发光圆环：打开时从 0 转到当前值，弧线带渐变和外发光，末端有一个亮点。
- * 超过目标也只是满环（不用红色表示「超标」）。
+ * 圆环和进度条。三个圆环用完全一样的几何：同样粗细的实线弧 + 低透明度灰色底圈；
+ * 没有数据时只剩灰色底圈（不用虚线）。超过目标也只是满环（不用红色表示「超标」）。
+ * 动效只用 transform 和 opacity：圆弧打开时转进来并淡入，进度条用 scaleX 伸长。
  */
-import { useId, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useMounted } from '../hooks/useCountUp';
+
+export const RING_TRACK = 'rgb(255 255 255 / 0.08)';
 
 export function Ring({
   value,
   max,
-  color,
+  color = 'var(--color-ink)',
   size = 112,
-  stroke = 9,
+  stroke = 8,
   ariaLabel,
   children,
-  tick = true,
   dim = false,
-  duration = 1200,
 }: {
   value: number;
   max: number;
-  /** CSS 颜色，如 var(--color-sleep) */
-  color: string;
+  /** CSS 颜色；默认是主文字色（白） */
+  color?: string;
   size?: number;
   stroke?: number;
   ariaLabel: string;
   children?: ReactNode;
-  /** 弧线末端的小亮点 */
-  tick?: boolean;
-  /** 没有数据：只画底圈（虚线） */
+  /** 没有数据：只画灰色底圈 */
   dim?: boolean;
-  /** 弧线变化的过渡时间（毫秒）；倒计时这类每秒都变的用短一点的匀速过渡 */
-  duration?: number;
 }) {
-  const id = useId().replace(/:/g, '');
-  const mounted = useMounted();
-  const r = (size - stroke) / 2 - 3;
+  const r = (size - stroke) / 2 - 1;
   const c = 2 * Math.PI * r;
   const pct = dim || max <= 0 ? 0 : Math.max(0, Math.min(1, value / max));
-  const shown = mounted ? pct : 0;
-  const ease = duration < 600 ? 'linear' : 'cubic-bezier(0.22, 1, 0.36, 1)';
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
-      <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} className="-rotate-90 overflow-visible" role="img" aria-label={ariaLabel}>
-        <defs>
-          <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor={color} />
-            <stop offset="100%" stopColor={`color-mix(in oklab, ${color} 78%, white)`} />
-          </linearGradient>
-        </defs>
-        {/* 底圈带一点这项指标的颜色，值为 0 时也看得出是哪一项 */}
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={`color-mix(in oklab, ${color} ${dim ? 22 : 16}%, rgb(255 255 255 / 0.05))`} strokeWidth={stroke} strokeDasharray={dim ? '2 6' : undefined} />
-        {!dim && (
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={r}
-            fill="none"
-            stroke={`url(#g${id})`}
-            strokeWidth={stroke}
-            strokeLinecap="round"
-            strokeDasharray={`${c * shown} ${c}`}
-            // 值为 0 时隐藏（圆头线帽会画出一个点）
-            opacity={pct === 0 ? 0 : 1}
-            style={{ transition: `stroke-dasharray ${duration}ms ${ease}`, filter: `drop-shadow(0 0 6px color-mix(in oklab, ${color} 55%, transparent))` }}
-          />
-        )}
-        {!dim && tick && pct > 0.02 && (
-          <g style={{ transform: `rotate(${shown * 360}deg)`, transformOrigin: 'center', transformBox: 'view-box', transition: `transform ${duration}ms ${ease}` }}>
-            <circle cx={size / 2 + r} cy={size / 2} r={stroke / 2 - 2.5} fill="white" opacity={0.9} />
+      <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} className="-rotate-90" role="img" aria-label={ariaLabel}>
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={RING_TRACK} strokeWidth={stroke} />
+        {pct > 0 && (
+          // 圆弧本身不做长度动画（那会逐帧重绘），打开时整段弧转进来并淡入
+          <g className="arc-in">
+            <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={`${c * pct} ${c}`} />
           </g>
         )}
       </svg>
@@ -76,15 +48,15 @@ export function Ring({
   );
 }
 
-/** 发光进度条：打开时从 0 长到当前值 */
-export function GlowBar({ value, target, label, color, className = 'mt-3' }: { value: number; target: number; label: string; color: string; className?: string }) {
+/** 进度条：打开时从 0 伸长到当前值（scaleX，不改宽度，不引起重新布局） */
+export function GlowBar({ value, target, label, color = 'var(--color-ink)', className = 'mt-3' }: { value: number; target: number; label: string; color?: string; className?: string }) {
   const mounted = useMounted();
-  const pct = Math.min(100, target > 0 ? (value / target) * 100 : 0);
+  const pct = Math.min(1, target > 0 ? value / target : 0);
   return (
-    <div className={`h-2 rounded-full bg-white/[0.07] ${className}`} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={target} aria-valuenow={value}>
+    <div className={`h-1.5 overflow-hidden rounded-full bg-white/[0.08] ${className}`} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={target} aria-valuenow={value}>
       <div
-        className="h-full rounded-full transition-[width] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
-        style={{ width: `${mounted ? pct : 0}%`, background: `linear-gradient(90deg, color-mix(in oklab, ${color} 70%, transparent), ${color})`, boxShadow: pct > 0 ? `0 0 12px -1px ${color}` : undefined }}
+        className="h-full w-full origin-left rounded-full transition-transform duration-[var(--spring-sheet-ms)] ease-[var(--spring-sheet)]"
+        style={{ transform: `scaleX(${mounted ? pct : 0})`, background: color }}
       />
     </div>
   );

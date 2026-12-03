@@ -24,18 +24,14 @@
   /* 文字：ink 是主文字色，也是主按钮的底色（亮色按钮 + 深色文字） */
   --color-ink: #f1f4f8;
   --color-ink-soft: #c9d0da;
-  --color-accent: #2dd4bf;
-  --color-accent-soft: #0f2d2a;
-  --color-ball: #ff7a2f;
-  --color-ball-soft: #2b1a0e;
-
-  /* 各项指标的颜色（圆环、进度条、活动标签） */
-  --color-sleep: #a5b4fc;
-  --color-train: #4c9aff;
-  --color-kcal: #ff9a3c;
-  --color-protein: #c084fc;
-  --color-water: #22d3ee;
-  --color-steps: #a3e635;
+  /*
+   * 克制的色板：全站只有一个强调色——高对比的白（主按钮、选中态、链接）。
+   * 篮球等也不再单独配色；只有开练前状态的绿 / 黄 / 红保留颜色，因为它们表示含义。
+   */
+  --color-accent: #e8ecf1;
+  --color-accent-soft: #1f2329;
+  --color-ball: #e8ecf1;
+  --color-ball-soft: #1c1f24;
   --color-green: #34d399;
   --color-yellow: #fbbf24;
   --color-red: #fb7185;
@@ -74,6 +70,23 @@
   --color-red-700: #fca5a5;
   --color-teal-50: #0c2624;
   --color-teal-800: #99f6e4;
+}
+
+/*
+ * 弹簧曲线：src/lib/motion.ts 启动时会换成精确的 linear() 曲线（--spring-<名字> 和时长 --spring-<名字>-ms）；
+ * 浏览器不支持 linear() 时用这里的近似值。
+ */
+:root {
+  --spring-press: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-press-ms: 420ms;
+  --spring-nav: cubic-bezier(0.2, 0.9, 0.25, 1.05);
+  --spring-nav-ms: 400ms;
+  --spring-sheet: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --spring-sheet-ms: 380ms;
+  --spring-page: cubic-bezier(0.2, 0.85, 0.25, 1);
+  --spring-page-ms: 440ms;
+  --spring-pop: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --spring-pop-ms: 360ms;
 }
 
 :root {
@@ -163,6 +176,12 @@ input[type='number'] {
   .press:active:not(:disabled) {
     transform: scale(0.97);
   }
+  /* 圆环打开时：整段弧从左边转进来并淡入（只动 transform 和 opacity） */
+  .arc-in {
+    animation: arc-in var(--spring-pop-ms) var(--spring-pop) backwards;
+    transform-box: view-box;
+    transform-origin: center;
+  }
   /* 数值变化时轻轻一跳 */
   .pop {
     animation: pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -185,6 +204,12 @@ input[type='number'] {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+@keyframes arc-in {
+  from {
+    opacity: 0;
+    transform: rotate(-40deg);
   }
 }
 @keyframes sheet-in {

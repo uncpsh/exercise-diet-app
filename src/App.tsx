@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { activeSession, ensureSettings } from './db';
-import { BasketballProvider, useBasketballSheet } from './components/BasketballSheet';
+import { BasketballProvider } from './components/BasketballSheet';
 import { DayPage } from './pages/DayPage';
 import { SessionPage } from './pages/session/SessionPage';
 import { PlanPage } from './pages/PlanPage';
@@ -49,21 +49,6 @@ function BottomNav() {
   );
 }
 
-function BasketballFab() {
-  const open = useBasketballSheet();
-  return (
-    <button
-      type="button"
-      onClick={() => open()}
-      className="press fixed right-4 z-30 flex h-14 items-center gap-2 rounded-full bg-ball px-5 font-semibold text-canvas shadow-[0_10px_30px_-6px_var(--color-ball)] active:brightness-95"
-      style={{ bottom: 'calc(env(safe-area-inset-bottom) + 72px)' }}
-    >
-      <span aria-hidden className="text-xl">🏀</span>
-      记篮球
-    </button>
-  );
-}
-
 /** 打开 App 时如果有进行中的训练，直接回到训练页 */
 function useResumeActiveSession() {
   const navigate = useNavigate();
@@ -104,7 +89,8 @@ export default function App() {
   const inSession = location.pathname.startsWith('/session/') || location.pathname.startsWith('/meal/') || location.pathname.endsWith('/new');
   return (
     <BasketballProvider>
-      <div className={`mx-auto min-h-dvh max-w-md ${inSession ? '' : 'pb-36'}`}>
+      {/* 底部留出导航栏高度 + 安全区域，最下面的卡片不会被导航栏挡住 */}
+      <div className="mx-auto min-h-dvh max-w-md" style={inSession ? undefined : { paddingBottom: 'calc(env(safe-area-inset-bottom) + 96px)' }}>
         {/* 换到另一个页面时整页淡入上推；同一页面里切日期不重播 */}
         <div key={location.pathname.split('/')[1] ?? ''} className="page-enter">
           <Routes>
@@ -127,8 +113,6 @@ export default function App() {
       </div>
       {!inSession && (
         <>
-          {/* 饮食页底部有自己的快捷栏，不放篮球按钮 */}
-          {!/^\/(diet|water|help)/.test(location.pathname) && <BasketballFab />}
           <BottomNav />
         </>
       )}
