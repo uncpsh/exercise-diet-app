@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { activeSession, ensureSettings } from './db';
 import { BasketballProvider } from './components/BasketballSheet';
@@ -12,6 +12,7 @@ import { EditMealPage, NewMealPage } from './pages/MealPages';
 import { SyncHelpPage } from './pages/SyncHelpPage';
 import { WaterPage } from './pages/WaterPage';
 import { syncHealth } from './lib/healthSync';
+import { animate, reducedMotion, SPRINGS } from './lib/motion';
 
 const NAV = [
   { to: '/', label: '今天', icon: 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z' },
@@ -21,10 +22,71 @@ const NAV = [
   { to: '/settings', label: '设置', icon: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1' },
 ];
 
+/**
+ * 底部导航。选中态是一枚胶囊，两条边各由一根弹簧驱动：前沿先出发，后沿晚约 70ms、弹簧更软，
+ * 所以中途胶囊会像水滴一样拉长、同时压扁约 7%，到位后再收拢。只改 transform（平移 + 缩放），不改宽度。
+ */
 function BottomNav() {
+  const location = useLocation();
+  const navRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const st = useRef({ l: 0, r: 0, rest: 1, ready: false, stop: [] as (() => void)[] });
+
+  useLayoutEffect(() => {
+    const navEl = navRef.current;
+    const pill = pillRef.current;
+    if (!navEl || !pill) return;
+    const s = st.current;
+    const paint = () => {
+      const w = Math.max(8, s.r - s.l);
+      const stretch = Math.max(0, w - s.rest) / s.rest; // 静止时 0，跨过一整格约 1
+      const sy = 1 - 0.07 * Math.min(1, stretch);
+      pill.style.transform = `translateX(${s.l.toFixed(2)}px) scaleX(${(w / s.rest).toFixed(4)}) scaleY(${sy.toFixed(4)})`;
+    };
+    const place = (animateIt: boolean) => {
+      const active = navEl.querySelector<HTMLElement>('a[aria-current="page"]');
+      s.stop.forEach((f) => f());
+      s.stop = [];
+      pill.style.opacity = active ? '1' : '0';
+      if (!active) return;
+      const nr = navEl.getBoundingClientRect();
+      const br = active.getBoundingClientRect();
+      const inset = 8;
+      const L = br.left - nr.left + inset;
+      const R = br.right - nr.left - inset;
+      s.rest = R - L;
+      pill.style.width = `${s.rest}px`; // 静止宽度只在布局时设一次，动画只改 transform
+      if (!animateIt || !s.ready || reducedMotion()) {
+        s.l = L;
+        s.r = R;
+        s.ready = true;
+        paint();
+        return;
+      }
+      const goingRight = L > s.l;
+      const lead: 'l' | 'r' = goingRight ? 'r' : 'l';
+      const trail: 'l' | 'r' = goingRight ? 'l' : 'r';
+      const target = { l: L, r: R };
+      s.stop.push(animate(s[lead], target[lead], SPRINGS.nav, (x) => ((s[lead] = x), paint())));
+      const t = window.setTimeout(() => {
+        s.stop.push(animate(s[trail], target[trail], SPRINGS.navTrail, (x) => ((s[trail] = x), paint())));
+      }, 70);
+      s.stop.push(() => clearTimeout(t));
+    };
+    place(true);
+    const onResize = () => place(false);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [location.pathname]);
+
   return (
     <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-white/[0.06] bg-canvas/80 backdrop-blur-xl backdrop-saturate-150" aria-label="主导航">
-      <div className="mx-auto grid max-w-md grid-cols-5">
+      <div ref={navRef} className="relative mx-auto grid max-w-md grid-cols-5">
+        <span
+          ref={pillRef}
+          className="pointer-events-none absolute top-1.5 left-0 h-[calc(100%-12px)] origin-left rounded-full bg-white/[0.09] opacity-0 ring-1 ring-white/[0.06] ring-inset will-change-transform"
+          aria-hidden
+        />
         {NAV.map((n) => (
           <NavLink
             key={n.to}
@@ -34,8 +96,6 @@ function BottomNav() {
           >
             {({ isActive }) => (
               <>
-                {/* 当前页：图标上方一道发光的短线 */}
-                <span className={`absolute top-0 h-0.5 w-6 rounded-full bg-accent shadow-[0_0_10px_2px_var(--color-accent)] transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}`} aria-hidden />
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={isActive ? 2.1 : 1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d={n.icon} />
                 </svg>
