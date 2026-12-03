@@ -14,7 +14,7 @@ import { sessionLoad } from '../domain/stats';
 import type { ReadinessColor } from '../schema/program';
 import type { DayData } from '../hooks/useDayData';
 import type { HealthView } from '../hooks/useHealth';
-import { useCountUp } from '../hooks/useCountUp';
+import { RollNum } from './RollNum';
 import { Ring } from './Ring';
 import { SleepEditSheet } from './HealthSheets';
 
@@ -108,7 +108,6 @@ export function HeroRings({ data, health, onTraining }: { data: DayData; health:
   const history = health?.history ?? [];
   const baseline = sleepBaseline(history, data.date, cfg)?.minutes ?? null;
   const sleepMax = baseline ?? 480;
-  const sleepShown = useCountUp(sleep?.minutes ?? 0, 1100);
 
   // 状态
   const session = data.session;
@@ -118,7 +117,6 @@ export function HeroRings({ data, health, onTraining }: { data: DayData; health:
 
   // 训练
   const t = trainingRing(data);
-  const tShown = useCountUp(t.number ?? 0, 1100);
 
   const size = 104;
   return (
@@ -126,7 +124,7 @@ export function HeroRings({ data, health, onTraining }: { data: DayData; health:
       <button type="button" onClick={() => setSleepOpen(true)} className="press rise flex flex-col items-center" style={{ '--i': 0 } as CSSProperties} data-testid="sleep-edit">
         <Ring value={sleep?.minutes ?? 0} max={sleepMax} size={size} dim={!sleep} ariaLabel={sleep ? `睡眠 ${hm(sleep.minutes)}，平时 ${hm(sleepMax)}` : '睡眠：没有数据'}>
           <span className="num text-[30px] leading-none font-bold text-ink" data-testid="sleep-value">
-            {sleep ? hm(sleepShown) : '—'}
+            {sleep ? <RollNum k={`sleep:${data.date}`} value={sleep.minutes} format={hm} /> : '—'}
           </span>
           <span className="mt-1 text-[11px] text-slate-500">{sleep ? (sleep.source === 'manual' ? '手动' : baseline ? `平时 ${hm(baseline)}` : '小时') : '点这里填'}</span>
         </Ring>
@@ -150,7 +148,7 @@ export function HeroRings({ data, health, onTraining }: { data: DayData; health:
       <button type="button" onClick={onTraining} className="press rise flex flex-col items-center" style={{ '--i': 2 } as CSSProperties}>
         <Ring value={t.value} max={1} color={t.color} size={size} dim={t.dim} ariaLabel={t.aria}>
           <span className="num text-[30px] leading-none font-bold text-ink">
-            {t.number !== null ? Math.round(tShown) : t.text}
+            {t.number !== null ? <RollNum k={`train:${data.date}:${t.unit ?? 'load'}`} value={t.number} /> : t.text}
             {t.number !== null && t.unit && <span className="ml-0.5 text-base text-slate-500">{t.unit}</span>}
           </span>
           <span className="mt-1 text-[11px] text-slate-500">{t.sub}</span>

@@ -12,6 +12,7 @@ import { Legend, LineChart, StackedColumns } from '../components/charts';
 import { Button, Card, ColorChip } from '../ui/primitives';
 import { useToday } from '../hooks/useToday';
 import { LargeTitle } from '../components/LargeTitle';
+import { Skeleton } from '../components/Skeleton';
 
 interface ExerciseHistory {
   exerciseId: string;
@@ -52,6 +53,7 @@ export function ProgressPage() {
       <WeeklyLoadCard />
       <section className="space-y-2">
         <h2 className="px-1 font-semibold text-ink">力量动作</h2>
+        {history === undefined && <ChartSkeleton title="" />}
         {history && history.length === 0 && <Card><p className="text-sm text-slate-500">还没有力量记录。练完第一次后，这里会显示每个动作每次训练的最大重量。</p></Card>}
         {history?.map((h) => <ExerciseCard key={h.exerciseId} history={h} />)}
       </section>
@@ -146,11 +148,21 @@ export function ExerciseHistoryPage() {
   );
 }
 
+/** 图表第一次读数据时的骨架：标题 + 一块和图差不多高的占位 */
+function ChartSkeleton({ title }: { title: string }) {
+  return (
+    <Card className="space-y-3">
+      {title && <h2 className="font-semibold text-ink">{title}</h2>}
+      <Skeleton className="h-40 w-full" label={`${title || '图表'}加载中`} />
+    </Card>
+  );
+}
+
 function WeeklyLoadCard() {
   const [table, setTable] = useState(false);
   const today = useToday();
   const data = useLiveQuery(async () => ({ sessions: await db.sessions.toArray(), basketball: await db.basketballLogs.toArray() }));
-  if (!data) return null;
+  if (!data) return <ChartSkeleton title="每周总负荷" />;
   const loads = weeklyLoads(program, data.sessions, data.basketball);
   const current = program.weeks.findIndex((w) => today >= w.startDate && today <= addDays(w.startDate, 6));
   const highlight = current >= 0 ? current : loads.length - 1;
@@ -210,7 +222,7 @@ function WeeklyLoadCard() {
 
 function BodyWeightCard() {
   const weights = useLiveQuery(() => db.bodyWeights.orderBy('date').toArray());
-  if (!weights) return null;
+  if (!weights) return <ChartSkeleton title="体重" />;
   const daily = weights.map((w) => ({ x: toDayNumber(w.date), y: w.weightKg }));
   const avg = weights.map((w) => {
     const from = addDays(w.date, -6);
@@ -249,7 +261,7 @@ function BodyWeightCard() {
 function HealthTrendsCard() {
   const today = useToday();
   const days = useLiveQuery(() => db.healthDaily.where('date').between(addDays(today, -(appDefaults.health.trendDays - 1)), today, true, true).toArray(), [today]);
-  if (!days) return null;
+  if (!days) return <ChartSkeleton title="睡眠与手表" />;
   const pts = (pick: (d: HealthDaily) => number | null | undefined) =>
     days.flatMap((d) => {
       const y = pick(d);

@@ -13,7 +13,7 @@ import type { DayData } from '../hooks/useDayData';
 import { addDays, localTimestamp } from '../lib/date';
 import { StepsEditSheet } from './HealthSheets';
 import { GlowBar } from './Ring';
-import { useCountUp } from '../hooks/useCountUp';
+import { auto, RollNum } from './RollNum';
 import { Button, NumberInput, Sheet } from '../ui/primitives';
 import { appDefaults } from '../schema/appDefaults';
 
@@ -30,18 +30,11 @@ function TileHead({ title, corner }: { title: string; corner?: ReactNode }) {
   );
 }
 
-/** 会滚动的数字：小数位和目标值一样 */
-function Rolling({ value, format }: { value: number; format?: (n: number) => string }) {
-  const shown = useCountUp(value, 700);
-  const fmt = format ?? ((n: number) => (Number.isInteger(value) ? String(Math.round(n)) : n.toFixed(1)));
-  return <>{fmt(shown)}</>;
-}
-
 function Big({ value, unit, testId, size = 'text-[40px]' }: { value: ReactNode; unit?: ReactNode; testId?: string; size?: string }) {
   return (
     <p className="mt-2 leading-none">
       <span className={`num ${size} font-bold tracking-tight text-ink`} data-testid={testId}>
-        {typeof value === 'number' ? <Rolling value={value} /> : value}
+        {value}
       </span>
       {unit && (
         <>
@@ -94,13 +87,13 @@ function DietSection({ diet, data, future }: { diet: DietDay; data: DayData; fut
       <div className="grid grid-cols-2 gap-3">
         <Link to={`/diet/${data.date}`} className={`${TILE} press`} style={order(5)} data-testid="ring-kcal">
           <TileHead title="热量" />
-          {t ? <Big value={Math.round(diet.totals.kcal)} unit={`/ ${t.kcal}`} testId="ring-kcal-value" /> : <Big value="—" />}
+          {t ? <Big value={<RollNum k={`kcal:${data.date}`} value={Math.round(diet.totals.kcal)} />} unit={`/ ${t.kcal}`} testId="ring-kcal-value" /> : <Big value="—" />}
           {t && <GlowBar value={Math.round(diet.totals.kcal)} target={t.kcal} label="热量进度" />}
           <p className="mt-2 text-xs text-slate-500">{t ? <span data-testid="diet-reason">{t.reason}</span> : '填个人信息后按训练负荷算目标'}</p>
         </Link>
         <Link to={`/diet/${data.date}`} className={`${TILE} press`} style={order(6)} data-testid="ring-protein">
           <TileHead title="蛋白质" />
-          {t ? <Big value={Math.round(diet.totals.proteinG)} unit={`/ ${t.proteinG} g`} testId="ring-protein-value" /> : <Big value="—" />}
+          {t ? <Big value={<RollNum k={`protein:${data.date}`} value={Math.round(diet.totals.proteinG)} />} unit={`/ ${t.proteinG} g`} testId="ring-protein-value" /> : <Big value="—" />}
           {t && <GlowBar value={Math.round(diet.totals.proteinG)} target={t.proteinG} label="蛋白质进度" />}
           <p className="mt-2 text-xs text-slate-500">
             碳水 {Math.round(diet.totals.carbsG)} g · 脂肪 {Math.round(diet.totals.fatG)} g
@@ -121,7 +114,7 @@ function WaterTile({ water, date, today, future, trainingDay }: { water: WaterDa
     <section className={TILE} style={order(7)} data-testid="water-card">
       <Link to={`/water/${date}`} className="block">
         <TileHead title="喝水" corner={<span className="text-xs text-slate-500">详情 ›</span>} />
-        <Big value={water.total} unit={target ? `/ ${target} ml` : 'ml'} testId="water-today" />
+        <Big value={<RollNum k={`water:${date}`} value={water.total} />} unit={target ? `/ ${target} ml` : 'ml'} testId="water-today" />
         {target && <GlowBar value={water.total} target={target} label="喝水进度" />}
         {(reason || trainingDay) && (
           <p className="mt-2 text-xs text-slate-500">
@@ -174,7 +167,7 @@ function OverviewBar({ data, diet, health, today, future }: { data: DayData; die
       <button type="button" className={CELL} disabled={future} onClick={() => setStepsOpen(true)} data-testid="steps-edit">
         <span className="caps">{isToday ? '步数 · 昨天' : '步数'}</span>
         <span className="num mt-1 text-2xl leading-none font-bold text-ink" data-testid="steps-value">
-          {main ? <Rolling value={main.count} format={(n) => fmt(Math.round(n))} /> : '—'}
+          {main ? <RollNum k={`steps:${isToday ? yesterdayDate : date}`} value={main.count} format={(n) => fmt(Math.round(n))} /> : '—'}
         </span>
         <span className="mt-1 truncate text-[11px] text-slate-500" data-testid="steps-today">
           {isToday && (own ? `今天 ${fmt(own.count)} 步` : '今天无数据')}
@@ -186,7 +179,7 @@ function OverviewBar({ data, diet, health, today, future }: { data: DayData; die
         <span className="caps">体重</span>
         <span className="mt-1 leading-none">
           <span className="num text-2xl font-bold text-ink" data-testid="weight-value">
-            {weight !== null ? <Rolling value={weight} /> : '—'}
+            {weight !== null ? <RollNum k={`weight:${date}`} value={weight} format={auto(weight)} /> : '—'}
           </span>
           {weight !== null && <span className="num ml-0.5 text-sm text-slate-500">kg</span>}
         </span>
@@ -198,7 +191,7 @@ function OverviewBar({ data, diet, health, today, future }: { data: DayData; die
           <span className="caps">本周跳跃</span>
           <span className="mt-1 leading-none">
             <span className="num text-2xl font-bold text-ink">
-              <Rolling value={done} />
+              <RollNum k={`jumps:${data.eff.week}`} value={done} />
             </span>
             <span className="num text-sm text-slate-500">{budget !== null ? ` / ${budget}` : ' 次'}</span>
           </span>

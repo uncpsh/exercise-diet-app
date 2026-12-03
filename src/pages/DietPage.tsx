@@ -17,7 +17,8 @@ import { ProfileForm } from '../components/ProfileForm';
 import { Button, Card } from '../ui/primitives';
 import { GlowBar, Ring } from '../components/Ring';
 import { LargeTitle } from '../components/LargeTitle';
-import { useCountUp } from '../hooks/useCountUp';
+import { RollNum } from '../components/RollNum';
+import { Photo } from '../components/Skeleton';
 import type { Meal } from '../schema/userData';
 
 const WEEK = ['一', '二', '三', '四', '五', '六', '日'];
@@ -54,7 +55,7 @@ export function DietPage() {
         </Card>
       )}
 
-      {diet?.target && <BigRing diet={diet} />}
+      {diet?.target && <BigRing diet={diet} date={date} />}
 
       {diet?.settings?.profile && (
         <>
@@ -113,19 +114,17 @@ function WeekStrip({ date, today, onPick }: { date: string; today: string; onPic
 }
 
 /** 大圆环：还可以吃多少千卡（超过目标也只是满环，写「比目标多」，不用红色） */
-function BigRing({ diet }: { diet: DietDay }) {
+function BigRing({ diet, date }: { diet: DietDay; date: string }) {
   const t = diet.target!;
   const eaten = diet.totals.kcal;
   const left = t.kcal - eaten;
-  const leftShown = useCountUp(Math.abs(left), 900);
-  const eatenShown = useCountUp(eaten, 900);
   return (
     <Card className="space-y-4" i={1}>
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-1">
         <div className="text-center">
           <div className="caps">已摄入</div>
           <div className="num mt-1 text-3xl font-bold text-ink" data-testid="diet-eaten">
-            {Math.round(eatenShown)}
+            <RollNum k={`kcal:${date}`} value={Math.round(eaten)} />
           </div>
           <div className="text-xs text-slate-500">千卡</div>
         </div>
@@ -133,7 +132,7 @@ function BigRing({ diet }: { diet: DietDay }) {
           <Ring value={eaten} max={t.kcal} size={188} stroke={10} ariaLabel={`还可以吃 ${Math.max(0, left)} 千卡，目标 ${t.kcal}`}>
             <span className="text-xs text-slate-500">{left >= 0 ? '还可以吃' : '比目标多'}</span>
             <span className="num text-[52px] leading-none font-bold text-ink" data-testid="diet-left">
-              {Math.round(leftShown)}
+              <RollNum k={`left:${date}`} value={Math.round(Math.abs(left))} />
             </span>
             <span className="text-xs text-slate-500">千卡</span>
           </Ring>
@@ -217,7 +216,7 @@ function MealRow({ meal }: { meal: Meal }) {
   return (
     <Link to={`/meal/${meal.id}`} className="press flex items-center gap-3 rounded-xl p-2 active:bg-slate-50" data-testid="meal-row" {...longPress}>
       {meal.thumbnail ? (
-        <img src={meal.thumbnail} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
+        <Photo src={meal.thumbnail} className="h-12 w-12 shrink-0 rounded-xl" />
       ) : (
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-lg" aria-hidden>
           🍽

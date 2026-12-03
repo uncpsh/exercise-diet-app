@@ -4,7 +4,7 @@
  * 动效只用 transform 和 opacity：圆弧打开时转进来并淡入，进度条用 scaleX 伸长。
  */
 import type { ReactNode } from 'react';
-import { useMounted } from '../hooks/useCountUp';
+import { useMounted } from '../hooks/useMounted';
 
 export const RING_TRACK = 'rgb(255 255 255 / 0.08)';
 

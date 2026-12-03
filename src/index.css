@@ -255,6 +255,23 @@ input[type='number'] {
   .lift.closing .lift-menu {
     animation: menu-out 160ms ease-in forwards;
   }
+  /* 数字 ±1：旧的滑走、新的滑进来（增加往上，减少往下） */
+  .roll .r-new {
+    animation: roll-in-up 460ms var(--spring-sheet) both;
+  }
+  .roll .r-old {
+    animation: roll-out-up 260ms ease-in forwards;
+  }
+  .roll.down .r-new {
+    animation-name: roll-in-down;
+  }
+  .roll.down .r-old {
+    animation-name: roll-out-down;
+  }
+  /* 骨架屏：高光条横向扫过 */
+  .skel::after {
+    animation: shimmer 1200ms linear infinite;
+  }
   .toast-in {
     animation: toast-in var(--spring-pop-ms) var(--spring-pop) both;
   }
@@ -279,6 +296,28 @@ input[type='number'] {
   border: 1px solid rgb(241 244 248 / 0.25);
   opacity: 0;
   pointer-events: none;
+}
+
+/* 滚动的数字：新旧两个数字叠在同一格里 */
+.roll {
+  display: inline-grid;
+  vertical-align: baseline;
+}
+.roll > span {
+  grid-area: 1 / 1;
+}
+/* 骨架屏底色和高光条 */
+.skel {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-slate-50);
+}
+.skel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
 }
 
 /* 长按抬起的卡片：没有动画时也停在抬起后的位置 */
@@ -401,6 +440,35 @@ input[type='number'] {
   from {
     opacity: 0;
     transform: translateY(12px) scale(0.9);
+  }
+}
+@keyframes roll-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.7em);
+  }
+}
+@keyframes roll-out-up {
+  to {
+    opacity: 0;
+    transform: translateY(-0.7em);
+  }
+}
+@keyframes roll-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-0.7em);
+  }
+}
+@keyframes roll-out-down {
+  to {
+    opacity: 0;
+    transform: translateY(0.7em);
+  }
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
   }
 }
 @keyframes vt-front-in {

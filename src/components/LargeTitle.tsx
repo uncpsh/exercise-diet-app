@@ -4,6 +4,7 @@
  */
 import { useRef } from 'react';
 import { useScrollLinks } from '../lib/motion';
+import { Photo } from './Skeleton';
 
 export function LargeTitle({ title, className = '' }: { title: string; className?: string }) {
   const big = useRef<HTMLHeadingElement>(null);
@@ -53,7 +54,9 @@ export function ParallaxHero({ src, height = 200 }: { src: string; height?: numb
         {/* 缩略图很小：放大模糊作底，中间放清晰的原图 */}
         <img src={src} alt="" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl" aria-hidden />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/50" aria-hidden />
-        <img src={src} alt="这一餐的照片" className="absolute top-1/2 left-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-2xl object-cover shadow-[0_12px_32px_-8px_rgb(0_0_0/0.8)] ring-1 ring-white/10" />
+        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 shadow-[0_12px_32px_-8px_rgb(0_0_0/0.8)]">
+          <Photo src={src} alt="这一餐的照片" className="h-32 w-32 rounded-2xl ring-1 ring-white/10" />
+        </span>
       </div>
     </div>
   );

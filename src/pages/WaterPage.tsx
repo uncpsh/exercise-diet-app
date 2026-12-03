@@ -9,6 +9,7 @@ import { isValidIsoDate, localTimestamp, monthDayLabel, weekdayLabel } from '../
 import { clockTime } from '../domain/health';
 import type { WaterLog } from '../schema/userData';
 import { Button, Card, Field, NumberInput, Sheet } from '../ui/primitives';
+import { RollNum } from '../components/RollNum';
 
 export function WaterPage() {
   const params = useParams();
@@ -41,7 +42,9 @@ export function WaterPage() {
       {w && (
         <Card className="space-y-3">
           <p className="tabular-nums" data-testid="water-total">
-            <span className="text-4xl font-bold text-ink">{w.total}</span>
+            <span className="num text-5xl font-bold text-ink">
+              <RollNum k={`water:${date}`} value={w.total} />
+            </span>
             <span className="ml-1 text-slate-500">{target ? `/ ${target} ml` : 'ml'}</span>
           </p>
           {target && (

@@ -18,7 +18,7 @@ test('1. GREEN 完成一整节周一训练，今天页显示完成', async ({ pa
   await finishSession(page, { minutes: 85, rpe: 7, soreness: 3 });
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId('day-status')).toHaveText('A 日 · 完成');
-  await expect(page.getByText('595')).toBeVisible(); // 负荷 = 85 × 7
+  await expect(page.locator('dl').getByText('595')).toBeVisible(); // 负荷 = 85 × 7（训练圆环中间也会显示）
   await expect(page.getByTestId('jump-budget')).toContainText('26 / 58'); // 16 + 6 + 4
 });
 

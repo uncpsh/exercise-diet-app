@@ -1,6 +1,7 @@
 /** 通用小组件：按钮、底部弹层、选择器。训练中的按钮至少 44px 高。 */
 import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
-import { animate, reducedMotion, releaseVelocity, SPRINGS } from '../lib/motion';
+import { animate, bump, reducedMotion, releaseVelocity, SPRINGS } from '../lib/motion';
+import { auto, RollNum } from '../components/RollNum';
 import type { ReadinessColor } from '../schema/program';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'danger' | 'ball';
@@ -252,14 +253,22 @@ export function ScorePicker({ value, onChange, label, min = 0, max = 10 }: { val
   );
 }
 
+/** 步进器：数字 +1 时往上滚、整个胶囊弹一下；-1 时往下滚 */
 export function Stepper({ value, onChange, label, step = 1, min = 0, unit }: { value: number; onChange: (v: number) => void; label: string; step?: number; min?: number; unit?: string }) {
+  const id = useId();
+  const box = useRef<HTMLDivElement>(null);
   return (
-    <div className="flex items-center rounded-xl bg-slate-50 ring-1 ring-white/5" aria-label={label} role="group">
+    <div ref={box} className="flex items-center rounded-xl bg-slate-50 ring-1 ring-white/5" aria-label={label} role="group">
       <button type="button" className="press min-h-11 min-w-11 rounded-xl text-xl text-slate-600 active:bg-slate-100" aria-label={`${label}减少`} onClick={() => onChange(Math.max(min, value - step))}>
         −
       </button>
-      <span className="num min-w-10 text-center text-xl font-semibold" aria-live="polite">
-        {value}
+      <span className="num min-w-10 text-center text-xl font-semibold">
+        <span className="sr-only" aria-live="polite">
+          {value}
+        </span>
+        <span aria-hidden>
+          <RollNum k={`stepper:${id}`} value={value} format={auto(value)} fromZero={false} onUp={() => bump(box.current, 1.6)} />
+        </span>
         {unit && <span className="ml-0.5 text-xs font-normal text-slate-500">{unit}</span>}
       </span>
       <button type="button" className="press min-h-11 min-w-11 rounded-xl text-xl text-slate-600 active:bg-slate-100" aria-label={`${label}增加`} onClick={() => onChange(value + step)}>

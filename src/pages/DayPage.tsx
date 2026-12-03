@@ -5,6 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { program } from '../data/program';
 import { db, deleteBasketballLog, deleteSession, getOrCreatePlannedSession, startSession, undoMove, updateSession } from '../db';
 import { copyText, useLongPress } from '../components/Gestures';
+import { RollNum } from '../components/RollNum';
 import { useToday } from '../hooks/useToday';
 import { useDayData, type DayData } from '../hooks/useDayData';
 import { isValidIsoDate, monthDayLabel, shortDate, weekdayLabel } from '../lib/date';
@@ -345,15 +346,19 @@ function SessionSummary({ session, data }: { session: Session; data: DayData }) 
       )}
       {(session.status === 'completed' || session.status === 'partial') && (
         <dl className="grid grid-cols-4 gap-2 text-center">
-          {[
-            ['时长', session.durationMin !== null ? `${session.durationMin}′` : '—'],
-            ['sRPE', session.sessionRpe ?? '—'],
-            ['负荷', load ?? '—'],
-            ['腿酸', session.legSoreness ?? '—'],
-          ].map(([k, v]) => (
+          {(
+            [
+              ['时长', session.durationMin, '′'],
+              ['sRPE', session.sessionRpe, ''],
+              ['负荷', load, ''],
+              ['腿酸', session.legSoreness, ''],
+            ] as const
+          ).map(([k, v, unit]) => (
             <div key={k} className="rounded-xl bg-slate-50 py-2">
               <dt className="text-xs text-slate-500">{k}</dt>
-              <dd className="num text-2xl font-semibold text-ink">{v}</dd>
+              <dd className="num text-2xl font-semibold text-ink">
+                {v === null ? '—' : <RollNum k={`session:${session.id}:${k}`} value={v} format={(n) => `${Math.round(n)}${unit}`} />}
+              </dd>
             </div>
           ))}
         </dl>
