@@ -162,7 +162,7 @@ export function FoodSearch({
               type="button"
               data-testid="food-result"
               onClick={() => onPick(toPickable(r))}
-              className="flex w-full items-center gap-3 rounded-2xl bg-white p-3 text-left shadow-sm ring-1 ring-slate-200/70 active:bg-slate-50"
+              className="press tile flex w-full items-center gap-3 rounded-2xl p-3 text-left"
             >
               <span className="min-w-0 flex-1">
                 <span className="block font-medium text-ink">

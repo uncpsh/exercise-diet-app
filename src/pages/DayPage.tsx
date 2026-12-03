@@ -19,6 +19,7 @@ import { SlotSummaryRow } from '../components/SlotText';
 import { TodayGrid } from '../components/TodayCards';
 import { HeroRings, TodayHeader } from '../components/TodayHero';
 import { useHealth } from '../hooks/useHealth';
+import { reducedMotion } from '../lib/motion';
 import { Button, Card, ColorChip, Collapsible } from '../ui/primitives';
 
 /** 今天页训练卡片先显示前几个动作，其余点「展开全部」，让下面的卡片网格一屏能看到 */
@@ -36,7 +37,7 @@ export function DayPage() {
   return (
     <main className="relative space-y-4 px-4 pt-safe pb-4">
       <TodayHeader date={date} today={today} data={data} line={dayLine(data, date)} />
-      {data && <HeroRings data={data} health={health} onTraining={() => trainingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />}
+      {data && <HeroRings data={data} health={health} onTraining={() => trainingRef.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' })} />}
       {data && <DayBody data={data} today={today} trainingRef={trainingRef} />}
     </main>
   );

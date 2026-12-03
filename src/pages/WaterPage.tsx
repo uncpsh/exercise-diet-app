@@ -27,7 +27,7 @@ export function WaterPage() {
   return (
     <main className="space-y-4 px-4 pt-safe pb-4">
       <header className="flex items-center gap-2 pt-4">
-        <button type="button" onClick={() => navigate(-1)} className="min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
+        <button type="button" onClick={() => navigate(-1)} className="press min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
           ‹
         </button>
         <h1 className="text-2xl font-bold text-ink">
@@ -84,7 +84,7 @@ export function WaterPage() {
           <ul className="divide-y divide-slate-100" aria-label="喝水记录">
             {w.logs.map((l) => (
               <li key={l.id}>
-                <button type="button" onClick={() => setEditing(l)} className="flex min-h-12 w-full items-center justify-between text-left" data-testid="water-row">
+                <button type="button" onClick={() => setEditing(l)} className="press flex min-h-12 w-full items-center justify-between text-left" data-testid="water-row">
                   <span className="tabular-nums text-slate-600">{clockTime(l.at)}</span>
                   <span className="font-semibold tabular-nums text-ink">{l.ml} ml</span>
                 </button>

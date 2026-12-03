@@ -58,7 +58,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
           <h2 id={titleId} className="text-lg font-semibold text-ink">
             {title}
           </h2>
-          <button type="button" onClick={onClose} className="-mr-2 min-h-11 min-w-11 rounded-full text-2xl leading-none text-slate-500" aria-label="关闭">
+          <button type="button" onClick={onClose} className="press -mr-2 min-h-11 min-w-11 rounded-full text-2xl leading-none text-slate-500" aria-label="关闭">
             ×
           </button>
         </div>
@@ -124,14 +124,14 @@ export function ScorePicker({ value, onChange, label, min = 0, max = 10 }: { val
 export function Stepper({ value, onChange, label, step = 1, min = 0, unit }: { value: number; onChange: (v: number) => void; label: string; step?: number; min?: number; unit?: string }) {
   return (
     <div className="flex items-center rounded-xl bg-slate-50 ring-1 ring-white/5" aria-label={label} role="group">
-      <button type="button" className="min-h-11 min-w-11 text-xl text-slate-600 active:bg-slate-100" aria-label={`${label}减少`} onClick={() => onChange(Math.max(min, value - step))}>
+      <button type="button" className="press min-h-11 min-w-11 rounded-xl text-xl text-slate-600 active:bg-slate-100" aria-label={`${label}减少`} onClick={() => onChange(Math.max(min, value - step))}>
         −
       </button>
       <span className="num min-w-10 text-center text-xl font-semibold" aria-live="polite">
         {value}
         {unit && <span className="ml-0.5 text-xs font-normal text-slate-500">{unit}</span>}
       </span>
-      <button type="button" className="min-h-11 min-w-11 text-xl text-slate-600 active:bg-slate-100" aria-label={`${label}增加`} onClick={() => onChange(value + step)}>
+      <button type="button" className="press min-h-11 min-w-11 rounded-xl text-xl text-slate-600 active:bg-slate-100" aria-label={`${label}增加`} onClick={() => onChange(value + step)}>
         +
       </button>
     </div>

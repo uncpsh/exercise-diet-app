@@ -121,7 +121,7 @@ export function SlotCard({
 
   return (
     <section className={`tile rounded-[22px] transition-shadow duration-300 ${expanded ? 'shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16),0_16px_40px_-20px_rgb(0_0_0/0.9)]' : ''} ${removed ? 'opacity-60' : ''}`} data-testid={`slot-${slot.slotId}`} data-progress={progress} data-logged={done.size}>
-      <button type="button" onClick={onToggle} aria-expanded={expanded} className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left">
+      <button type="button" onClick={onToggle} aria-expanded={expanded} className="press flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left">
         {/* 状态变化时换 key，让新图标轻轻弹一下 */}
         <span key={progress} className={`pop w-5 text-center text-lg ${status.cls}`} aria-label={status.label}>
           {status.icon}

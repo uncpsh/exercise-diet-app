@@ -65,7 +65,7 @@ function ExerciseCard({ history }: { history: ExerciseHistory }) {
   const points = history.sessions.filter((s) => s.maxWeight !== null).map((s) => ({ x: toDayNumber(s.date), y: s.maxWeight! }));
   const last = history.sessions[history.sessions.length - 1]!;
   return (
-    <Link to={`/progress/${history.exerciseId}`} className="block rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 active:bg-slate-50">
+    <Link to={`/progress/${history.exerciseId}`} className="press tile block rounded-[22px] p-4">
       <div className="flex items-baseline justify-between">
         <span className="font-semibold text-ink">{ex.name}</span>
         <span className="text-sm text-slate-500">
@@ -102,7 +102,7 @@ export function ExerciseHistoryPage() {
   return (
     <main className="space-y-4 px-4 pt-safe pb-4">
       <header className="flex items-center gap-2 pt-4">
-        <button type="button" onClick={() => navigate('/progress')} className="min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
+        <button type="button" onClick={() => navigate('/progress')} className="press min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
           ‹
         </button>
         <h1 className="text-xl font-bold text-ink">{ex.name}</h1>

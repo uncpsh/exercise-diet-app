@@ -14,7 +14,7 @@ export function SyncHelpPage() {
   return (
     <main className="space-y-4 px-4 pt-safe pb-4">
       <header className="flex items-center gap-2 pt-4">
-        <button type="button" onClick={() => navigate(-1)} className="min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
+        <button type="button" onClick={() => navigate(-1)} className="press min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
           ‹
         </button>
         <h1 className="text-2xl font-bold text-ink">手动同步</h1>

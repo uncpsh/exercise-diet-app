@@ -5,9 +5,12 @@ import { registerSW } from 'virtual:pwa-register';
 import { db } from './db';
 import { bundledProgram, setActiveProgram } from './data/program';
 import { parseProgram } from './schema/validateProgram';
+import { installSpringVars } from './lib/motion';
 import './index.css';
 
 registerSW({ immediate: true });
+// 弹簧曲线写成 CSS 变量（linear()），按钮回弹、弹层、换页都用它
+installSpringVars();
 
 /** 设置里导入过别的计划时，先切换到那份计划，再加载界面 */
 async function loadActiveProgram() {

@@ -53,7 +53,7 @@ function SessionView({ data }: { data: SessionData }) {
     <div className={`min-h-dvh ${session.restTimer && session.stage !== 'done' ? 'pb-32' : 'pb-10'}`}>
       <header className="pt-safe sticky top-0 z-20 border-b border-slate-200 bg-slate-50/95 backdrop-blur">
         <div className="flex items-center gap-2 px-2 py-2">
-          <button type="button" onClick={back} className="min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
+          <button type="button" onClick={back} className="press min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
             ‹
           </button>
           <div className="min-w-0 flex-1">

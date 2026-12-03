@@ -81,7 +81,7 @@ function WeekStrip({ date, today, onPick }: { date: string; today: string; onPic
   const logged = useLiveQuery(async () => new Set((await db.meals.where('date').between(start, days[6]!, true, true).toArray()).map((m) => m.date)), [start]);
   return (
     <nav className="flex items-center gap-1" aria-label="选择日期">
-      <button type="button" onClick={() => onPick(addDays(start, -7))} className="min-h-14 w-8 shrink-0 text-xl text-slate-500" aria-label="上一周">
+      <button type="button" onClick={() => onPick(addDays(start, -7))} className="press min-h-14 w-8 shrink-0 text-xl text-slate-500" aria-label="上一周">
         ‹
       </button>
       <div className="grid flex-1 grid-cols-7 gap-1">
@@ -103,7 +103,7 @@ function WeekStrip({ date, today, onPick }: { date: string; today: string; onPic
           );
         })}
       </div>
-      <button type="button" onClick={() => onPick(addDays(start, 7))} className="min-h-14 w-8 shrink-0 text-xl text-slate-500" aria-label="下一周">
+      <button type="button" onClick={() => onPick(addDays(start, 7))} className="press min-h-14 w-8 shrink-0 text-xl text-slate-500" aria-label="下一周">
         ›
       </button>
     </nav>
@@ -185,7 +185,7 @@ function MealSection({ type, meals, onAdd }: { type: Meal['mealType']; meals: Me
             const t = itemTotals(m.items);
             return (
               <li key={m.id}>
-                <Link to={`/meal/${m.id}`} className="flex items-center gap-3 rounded-xl p-2 active:bg-slate-50" data-testid="meal-row">
+                <Link to={`/meal/${m.id}`} className="press flex items-center gap-3 rounded-xl p-2 active:bg-slate-50" data-testid="meal-row">
                   {m.thumbnail ? (
                     <img src={m.thumbnail} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
                   ) : (

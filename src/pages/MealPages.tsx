@@ -226,7 +226,7 @@ export function NewMealPage() {
 
   const header = (
     <header className="flex items-center gap-2 pt-4">
-      <button type="button" onClick={mode === 'choose' ? back : () => setMode('choose')} className="min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
+      <button type="button" onClick={mode === 'choose' ? back : () => setMode('choose')} className="press min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
         ‹
       </button>
       <h1 className="text-xl font-bold text-ink">记一餐</h1>
@@ -449,7 +449,7 @@ function ReuseList({ date, onPick, onBack }: { date: string; onPick: (m: Meal) =
             type="button"
             onClick={() => onPick(m)}
             data-testid="reuse-row"
-            className="flex w-full items-center gap-3 rounded-2xl bg-white p-3 text-left shadow-sm ring-1 ring-slate-200/70 active:bg-slate-50"
+            className="press tile flex w-full items-center gap-3 rounded-2xl p-3 text-left"
           >
             <span className="min-w-0 flex-1">
               <span className="block truncate font-medium">
@@ -520,7 +520,7 @@ function MealEditor({ initial, isNew, onSaved, onCancel }: { initial: Draft; isN
   return (
     <main className="space-y-4 px-4 pt-safe pb-28">
       <header className="flex items-center gap-2 pt-4">
-        <button type="button" onClick={onCancel} className="min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
+        <button type="button" onClick={onCancel} className="press min-h-11 min-w-11 rounded-xl text-2xl text-slate-600" aria-label="返回">
           ‹
         </button>
         <h1 className="flex-1 text-xl font-bold text-ink">{isNew ? '确认这一餐' : '编辑这一餐'}</h1>
@@ -566,13 +566,13 @@ function MealEditor({ initial, isNew, onSaved, onCancel }: { initial: Draft; isN
                   className="min-h-11 min-w-0 flex-1 rounded-xl bg-white px-3 text-sm ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-accent"
                 />
                 <div className="flex items-center rounded-xl ring-1 ring-slate-200" role="group" aria-label={`第 ${idx + 1} 项份量倍数`}>
-                  <button type="button" className="min-h-11 min-w-10 text-lg text-slate-600" aria-label={`第 ${idx + 1} 项少一点`} onClick={() => setItems((l) => l.map((i) => (i.id === item.id ? scaleItem(i, Math.max(0.25, i.servings - 0.25)) : i)))}>
+                  <button type="button" className="press min-h-11 min-w-10 text-lg text-slate-600" aria-label={`第 ${idx + 1} 项少一点`} onClick={() => setItems((l) => l.map((i) => (i.id === item.id ? scaleItem(i, Math.max(0.25, i.servings - 0.25)) : i)))}>
                     −
                   </button>
                   <span className="min-w-12 text-center text-sm font-semibold tabular-nums" data-testid="servings">
                     ×{item.servings}
                   </span>
-                  <button type="button" className="min-h-11 min-w-10 text-lg text-slate-600" aria-label={`第 ${idx + 1} 项多一点`} onClick={() => setItems((l) => l.map((i) => (i.id === item.id ? scaleItem(i, i.servings + 0.25) : i)))}>
+                  <button type="button" className="press min-h-11 min-w-10 text-lg text-slate-600" aria-label={`第 ${idx + 1} 项多一点`} onClick={() => setItems((l) => l.map((i) => (i.id === item.id ? scaleItem(i, i.servings + 0.25) : i)))}>
                     +
                   </button>
                 </div>
