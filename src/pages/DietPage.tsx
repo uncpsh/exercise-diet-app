@@ -15,6 +15,7 @@ import { setPendingPhoto } from '../lib/foodData';
 import { ProfileForm } from '../components/ProfileForm';
 import { Button, Card } from '../ui/primitives';
 import { GlowBar, Ring } from '../components/Ring';
+import { LargeTitle } from '../components/LargeTitle';
 import { useCountUp } from '../hooks/useCountUp';
 import type { Meal } from '../schema/userData';
 
@@ -34,7 +35,7 @@ export function DietPage() {
   return (
     <main className="space-y-4 px-4 pt-safe" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 150px)' }}>
       <header className="flex items-center justify-between pt-4">
-        <h1 className="text-2xl font-bold text-ink">饮食</h1>
+        <LargeTitle title="饮食" />
         <label className="relative flex min-h-11 items-center gap-1 rounded-xl px-3 text-sm text-slate-600 ring-1 ring-slate-200">
           {p.y} 年 {p.m} 月
           <span aria-hidden>▾</span>

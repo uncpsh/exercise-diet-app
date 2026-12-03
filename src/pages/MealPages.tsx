@@ -18,6 +18,7 @@ import type { FoodItem, FoodSource, Meal } from '../schema/userData';
 import { BarcodeScanner } from '../components/BarcodeScanner';
 import { FoodAmount, FoodSearch, LabelForm, type PickableFood } from '../components/FoodPicker';
 import { Button, Card, Field, Segmented, Sheet } from '../ui/primitives';
+import { ParallaxHero } from '../components/LargeTitle';
 
 type MealType = Meal['mealType'];
 type Mode = 'choose' | 'text' | 'reuse' | 'search' | 'scan' | 'label' | 'labelCheck' | 'amount' | 'busy' | 'failed' | 'confirm';
@@ -528,6 +529,8 @@ function MealEditor({ initial, isNew, onSaved, onCancel }: { initial: Draft; isN
           {favorite ? '★ 已收藏' : '☆ 收藏'}
         </button>
       </header>
+
+      {!isNew && initial.thumbnail && <ParallaxHero src={initial.thumbnail} />}
 
       {aiSourced && <p className="rounded-xl bg-accent-soft/60 p-3 text-sm text-ink">AI 估算结果，确认或修改后才会保存。{initial.note}</p>}
 

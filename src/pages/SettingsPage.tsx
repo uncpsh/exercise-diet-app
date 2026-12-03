@@ -13,6 +13,7 @@ import { GOAL_LABEL, LOAD_LABEL } from '../domain/diet';
 import { incrementFor } from '../domain/progression';
 import { parseProgram, ProgramValidationError } from '../schema/validateProgram';
 import { ProfileForm } from '../components/ProfileForm';
+import { LargeTitle } from '../components/LargeTitle';
 import type { LoadType } from '../schema/program';
 import type { Backup, Profile, Settings } from '../schema/userData';
 import { Button, Card, NumberInput, Sheet } from '../ui/primitives';
@@ -38,7 +39,7 @@ export function SettingsPage() {
   return (
     <main className="space-y-4 px-4 pt-safe pb-4">
       <header className="pt-4">
-        <h1 className="text-2xl font-bold text-ink">设置</h1>
+        <LargeTitle title="设置" />
       </header>
       {settings ? <SettingsSections settings={settings} ai={ai} /> : <p className="text-slate-500">加载中…</p>}
       <DataSection />

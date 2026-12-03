@@ -11,6 +11,7 @@ import { appDefaults } from '../schema/appDefaults';
 import { Legend, LineChart, StackedColumns } from '../components/charts';
 import { Button, Card, ColorChip } from '../ui/primitives';
 import { useToday } from '../hooks/useToday';
+import { LargeTitle } from '../components/LargeTitle';
 
 interface ExerciseHistory {
   exerciseId: string;
@@ -46,7 +47,7 @@ export function ProgressPage() {
   return (
     <main className="space-y-4 px-4 pt-safe pb-4">
       <header className="pt-4">
-        <h1 className="text-2xl font-bold text-ink">进度</h1>
+        <LargeTitle title="进度" />
       </header>
       <WeeklyLoadCard />
       <section className="space-y-2">

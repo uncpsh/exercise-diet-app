@@ -7,6 +7,7 @@ import { useToday } from '../hooks/useToday';
 import { dayStatus, effectiveDay, primarySession, type DayStatus } from '../domain/calendar';
 import { diffDays, shortDate, weekdayLabel } from '../lib/date';
 import { weekDates } from '../domain/calendar';
+import { LargeTitle } from '../components/LargeTitle';
 
 const STATUS_STYLE: Record<DayStatus, string> = {
   completed: 'bg-emerald-100 text-emerald-800',
@@ -40,7 +41,7 @@ export function PlanPage() {
   return (
     <main className="space-y-4 px-4 pt-safe pb-4">
       <header className="pt-4">
-        <h1 className="text-2xl font-bold text-ink">{program.name}</h1>
+        <LargeTitle title={program.name} />
         <p className="text-sm text-slate-500">
           {shortDate(program.startDate)} – {shortDate(program.endDate)} · 比赛日 {program.gameDate ? shortDate(program.gameDate) : '—'}
         </p>
