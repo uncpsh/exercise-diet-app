@@ -167,8 +167,15 @@ input[type='number'] {
     animation: rise var(--spring-sheet-ms) var(--spring-sheet) backwards;
     animation-delay: calc(var(--i, 0) * 45ms);
   }
+  /* 弹层：弹簧进入，加速滑出；遮罩淡入淡出 */
   .sheet-in {
-    animation: sheet-in 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: sheet-in var(--spring-sheet-ms) var(--spring-sheet);
+  }
+  .sheet-out {
+    animation: sheet-out 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+  .sheet-scrim-out {
+    animation: fade-out 220ms ease forwards;
   }
   .backdrop-in {
     animation: fade-in 240ms ease-out both;
@@ -293,6 +300,16 @@ input[type='number'] {
 @keyframes fade-in {
   from {
     opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
   }
 }
 @keyframes vt-front-in {

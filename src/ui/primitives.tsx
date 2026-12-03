@@ -1,5 +1,6 @@
 /** 通用小组件：按钮、底部弹层、选择器。训练中的按钮至少 44px 高。 */
-import { useEffect, useId, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
+import { animate, reducedMotion, releaseVelocity, SPRINGS } from '../lib/motion';
 import type { ReadinessColor } from '../schema/program';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'danger' | 'ball';
@@ -40,29 +41,159 @@ export function Card({ children, className = '', i }: { children: ReactNode; cla
   );
 }
 
+/**
+ * 底部弹层。弹簧进入、滑出退场。按住顶部（小横条或标题行）往下拉：跟手移动，
+ * 松手时拉过 1/3 或快速一甩就带着速度滑走关闭，否则按松手速度弹回原位；往上拉有阻尼。
+ * 只动 transform 和 opacity。
+ */
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
   const titleId = useId();
+  const [mounted, setMounted] = useState(open);
+  const [closing, setClosing] = useState(false);
+  const [entered, setEntered] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const scrim = useRef<HTMLDivElement>(null);
+  const flungAway = useRef(false);
+  const stop = useRef<(() => void) | null>(null);
+  const drag = useRef<{ id: number; y0: number; dy: number; active: boolean; samples: [number, number][] } | null>(null);
+  const eatClick = useRef(false);
+
+  // 打开：挂上；关闭：播完退场动画再卸下（被甩走的已经在屏幕外，直接卸下）
+  useEffect(() => {
+    if (open) {
+      stop.current?.();
+      flungAway.current = false;
+      setMounted(true);
+      setClosing(false);
+      setEntered(false);
+      return;
+    }
+    if (!mounted) return;
+    if (flungAway.current || reducedMotion()) {
+      setMounted(false);
+      return;
+    }
+    setClosing(true);
+    const t = setTimeout(() => setMounted(false), 230);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+  useEffect(() => () => stop.current?.(), []);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
-  if (!open) return null;
+
+  if (!mounted) return null;
+
+  const setY = (y: number) => {
+    const el = panel.current;
+    if (!el) return;
+    el.style.transform = Math.abs(y) > 0.01 ? `translateY(${y}px)` : '';
+    if (scrim.current) scrim.current.style.opacity = String(1 - Math.min(1, Math.max(0, y) / (el.offsetHeight || 1)));
+  };
+  const end = () => {
+    const g = drag.current;
+    drag.current = null;
+    if (!g?.active) return;
+    eatClick.current = true;
+    setTimeout(() => (eatClick.current = false), 0);
+    const v = releaseVelocity(g.samples);
+    const h = panel.current?.offsetHeight ?? 0;
+    if (g.dy > h / 3 || v > 600) {
+      let gone = false;
+      stop.current = animate(
+        g.dy,
+        h + 40,
+        SPRINGS.sheet,
+        (y) => {
+          setY(y);
+          if (!gone && y >= h) {
+            gone = true;
+            stop.current?.();
+            flungAway.current = true;
+            onClose();
+          }
+        },
+        {
+          velocity: Math.max(v, 500),
+          onDone: () => {
+            if (gone) return;
+            flungAway.current = true;
+            onClose();
+          },
+        },
+      );
+    } else {
+      stop.current = animate(g.dy, 0, SPRINGS.sheet, setY, { velocity: v });
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center">
-      <div className="backdrop-in absolute inset-0 bg-black/65 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="sheet-in pb-safe relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[28px] bg-[#171a20] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.07]">
-        <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-slate-300" aria-hidden />
-        <div className="sticky top-0 z-10 flex items-center justify-between bg-[#171a20] px-5 pt-2 pb-2">
-          <h2 id={titleId} className="text-lg font-semibold text-ink">
-            {title}
-          </h2>
-          <button type="button" onClick={onClose} className="press -mr-2 min-h-11 min-w-11 rounded-full text-2xl leading-none text-slate-500" aria-label="关闭">
-            ×
-          </button>
+      <div ref={scrim} className={`absolute inset-0 bg-black/65 backdrop-blur-[2px] ${closing ? 'sheet-scrim-out pointer-events-none' : 'backdrop-in'}`} onClick={onClose} aria-hidden />
+      <div
+        ref={panel}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className={`pb-safe relative flex max-h-[88dvh] w-full max-w-md flex-col rounded-t-[28px] bg-[#171a20] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.07] ${closing ? 'sheet-out pointer-events-none' : entered ? '' : 'sheet-in'}`}
+        onAnimationEnd={(e) => {
+          if (e.target === e.currentTarget && !closing) setEntered(true);
+        }}
+        onPointerDown={(e) => {
+          const el = panel.current!;
+          const t = e.target as Element;
+          if (closing || t.closest('input, textarea, select')) return;
+          // 只有顶部（小横条 + 标题行）能拖
+          if (!t.closest('[data-sheet-handle]') && e.clientY - el.getBoundingClientRect().top > 64) return;
+          drag.current = { id: e.pointerId, y0: e.clientY, dy: 0, active: false, samples: [[e.timeStamp, e.clientY]] };
+        }}
+        onPointerMove={(e) => {
+          const g = drag.current;
+          if (!g || e.pointerId !== g.id) return;
+          const raw = e.clientY - g.y0;
+          if (!g.active) {
+            if (Math.abs(raw) < 6) return;
+            g.active = true;
+            stop.current?.();
+            setEntered(true);
+            try {
+              panel.current!.setPointerCapture(e.pointerId);
+            } catch {
+              /* 有的浏览器不支持就算了 */
+            }
+          }
+          g.dy = raw < 0 ? -Math.pow(-raw, 0.7) : raw; // 往上拉：阻尼
+          g.samples.push([e.timeStamp, e.clientY]);
+          if (g.samples.length > 8) g.samples.shift();
+          setY(g.dy);
+        }}
+        onPointerUp={end}
+        onPointerCancel={end}
+        onClickCapture={(e) => {
+          if (eatClick.current) {
+            e.stopPropagation();
+            e.preventDefault();
+          }
+        }}
+      >
+        {/* 盖住弹层底下的缝：弹簧过冲或往上拉时不露出页面 */}
+        <div className="pointer-events-none absolute inset-x-0 top-full h-20 bg-[#171a20]" aria-hidden />
+        <div data-sheet-handle className="shrink-0 touch-none">
+          <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-slate-300" aria-hidden />
+          <div className="flex items-center justify-between px-5 pt-2 pb-2">
+            <h2 id={titleId} className="text-lg font-semibold text-ink">
+              {title}
+            </h2>
+            <button type="button" onClick={onClose} className="press -mr-2 min-h-11 min-w-11 rounded-full text-2xl leading-none text-slate-500" aria-label="关闭">
+              ×
+            </button>
+          </div>
         </div>
-        <div className="px-5 pb-6">{children}</div>
+        <div className="min-h-0 overflow-y-auto overscroll-contain px-5 pb-6">{children}</div>
       </div>
     </div>
   );
